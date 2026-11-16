@@ -1,0 +1,116 @@
+{
+  "status": "ALL_PASSED",
+  "confirmation": "Owner confirms stock screw row is centred, 2026-11-15",
+  "sites": [
+    {
+      "name": "BL",
+      "row_offset_mm": 0.0,
+      "move_inward_mm": 1.575,
+      "center_to_outer_face_mm": 4.0,
+      "bore_edge_to_outer_face_mm": 2.4,
+      "insert_od_edge_to_outer_face_mm": 2.25
+    },
+    {
+      "name": "BR",
+      "row_offset_mm": 0.0,
+      "move_inward_mm": 1.575,
+      "center_to_outer_face_mm": 4.15,
+      "bore_edge_to_outer_face_mm": 2.55,
+      "insert_od_edge_to_outer_face_mm": 2.4
+    },
+    {
+      "name": "FL",
+      "row_offset_mm": 0.0,
+      "move_inward_mm": 1.575,
+      "center_to_outer_face_mm": 4.11,
+      "bore_edge_to_outer_face_mm": 2.51,
+      "insert_od_edge_to_outer_face_mm": 2.36
+    },
+    {
+      "name": "FR",
+      "row_offset_mm": 0.0,
+      "move_inward_mm": 1.575,
+      "center_to_outer_face_mm": 4.11,
+      "bore_edge_to_outer_face_mm": 2.51,
+      "insert_od_edge_to_outer_face_mm": 2.36
+    }
+  ],
+  "parts": [
+    {
+      "part": "bottom-left",
+      "added_mm3": 68.53617135129669,
+      "removed_mm3": 68.5361344066303,
+      "changes_outside_old_and_new_bores_mm3": 0.0
+    },
+    {
+      "part": "bottom-right",
+      "added_mm3": 68.53611861915593,
+      "removed_mm3": 68.53612577303936,
+      "changes_outside_old_and_new_bores_mm3": 0.0
+    }
+  ],
+  "upper": [
+    {
+      "part": "left-half",
+      "difference_mm3": 0.0
+    },
+    {
+      "part": "right-half",
+      "difference_mm3": 0.0
+    }
+  ],
+  "centered_bore_negative_control": [
+    {
+      "site": "BL",
+      "blocked_before_mm3": 16.247249912839855,
+      "blocked_after_mm3": 0.0
+    },
+    {
+      "site": "BL",
+      "blocked_before_mm3": 16.247248656089344,
+      "blocked_after_mm3": 0.0
+    },
+    {
+      "site": "BR",
+      "blocked_before_mm3": 16.247248266175134,
+      "blocked_after_mm3": 0.0
+    },
+    {
+      "site": "BR",
+      "blocked_before_mm3": 16.247243490195707,
+      "blocked_after_mm3": 0.0
+    },
+    {
+      "site": "FL",
+      "blocked_before_mm3": 16.247239447626512,
+      "blocked_after_mm3": 0.0
+    },
+    {
+      "site": "FL",
+      "blocked_before_mm3": 16.247237014736747,
+      "blocked_after_mm3": 0.0
+    },
+    {
+      "site": "FR",
+      "blocked_before_mm3": 16.24723496554209,
+      "blocked_after_mm3": 0.0
+    },
+    {
+      "site": "FR",
+      "blocked_before_mm3": 16.247238746993347,
+      "blocked_after_mm3": 0.0
+    }
+  ],
+  "gasket_gap_mm": 4.8,
+  "catch_seat_depth_mm": 5.61,
+  "pitch_mm": 25.5,
+  "frozen_print02_unchanged": true,
+  "outputs": {
+    "print/manifest.json": "49926c8199d6b2b685ec363a0e8115180d3712abf8774b7a99339ef1b8013b39",
+    "print/maru60-bottom-centered-6095-stock-inserts-right.3mf": "6bbb156c2ec642d6ec0f752e9ce200d44470dec974c0138aedb4a7e57833adc2",
+    "print/maru60-bottom-centered-6095-stock-inserts-left.3mf": "dca41301b3a4647e87d738426b3749339ce508a7b9499fabdcc65cbb0dafeb42",
+    "print/README.txt": "da451c6a71c499edb17a0f66cdda1718c3d6735fc79946456f530758764f739f",
+    "print/maru60-bottom-centered-6095-stock-inserts-fit-coupon.3mf": "11964e2114a372379d8f44b14f9cdb653154c5c1e4d9414ac482b67106dc4776",
+    "maru60-bottom-centered-6095-stock-inserts.zip": "099bdb84292a4701783c7bacb1508780b83264268f607897a2da4cd8c0b7077a"
+  }
+}

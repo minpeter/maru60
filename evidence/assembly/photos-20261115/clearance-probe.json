@@ -1,0 +1,97 @@
+{
+  "purpose": "nominal sensitivity only; not measured print deviations",
+  "upper_mesh": "rendering/v7_15_6095_stock_inserts/geometry/halves-world.3mf",
+  "upper_sha256": "a1fd164e94a318359110cd95920e07c2c270edebd8552a7aa172b1bcbcd8f6e3",
+  "catch_envelope_source": "verify_bottomcase.py, stock photo-derived dimensions",
+  "catch_protruding_band_zp_mm": [
+    7.6,
+    9.68
+  ],
+  "pocket_width_mm": 7.25,
+  "catch_width_mm": 6.7,
+  "centered_planar_half_gap_mm": 0.275,
+  "housing_straight_wall_clearance_per_side_mm": 0.35,
+  "metal_vertical_gap_nominal_mm": 0.6,
+  "sites": [
+    {
+      "site": "BL",
+      "nominal_overlap_mm3": 0.0,
+      "toward_skirt": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.094316,
+        "0.300": 1.196716,
+        "0.350": 3.401516,
+        "0.400": 5.606316
+      },
+      "toward_interior": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.0,
+        "0.300": 0.0,
+        "0.350": 0.0,
+        "0.400": 0.0
+      }
+    },
+    {
+      "site": "BR",
+      "nominal_overlap_mm3": 0.0,
+      "toward_skirt": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.094309,
+        "0.300": 1.196709,
+        "0.350": 3.401509,
+        "0.400": 5.606309
+      },
+      "toward_interior": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.0,
+        "0.300": 0.0,
+        "0.350": 0.0,
+        "0.400": 0.0
+      }
+    },
+    {
+      "site": "FL",
+      "nominal_overlap_mm3": 0.0,
+      "toward_skirt": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.238118,
+        "0.300": 1.340518,
+        "0.350": 3.545318,
+        "0.400": 5.750118
+      },
+      "toward_interior": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.0,
+        "0.300": 0.0,
+        "0.350": 0.0,
+        "0.400": 0.0
+      }
+    },
+    {
+      "site": "FR",
+      "nominal_overlap_mm3": 0.0,
+      "toward_skirt": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.238118,
+        "0.300": 1.340518,
+        "0.350": 3.545318,
+        "0.400": 5.750118
+      },
+      "toward_interior": {
+        "0.200": 0.0,
+        "0.250": 0.0,
+        "0.275": 0.0,
+        "0.300": 0.0,
+        "0.350": 0.0,
+        "0.400": 0.0
+      }
+    }
+  ]
+}

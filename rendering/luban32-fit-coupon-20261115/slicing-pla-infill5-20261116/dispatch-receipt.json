@@ -1,0 +1,152 @@
+{
+  "status": "print_started",
+  "checked_at": "2026-11-16T01:10:55.533159+00:00",
+  "user_authorization": "출력걸자",
+  "user_approval_received": true,
+  "uploaded_to_printer": true,
+  "roundtrip_sha256_verified": true,
+  "print_started": true,
+  "remote_name": "maru60-luban32-coupon-white-pla-infill5.gcode_f6dc72cca8.3mf",
+  "remote_path": "/userdata/model/history/maru60-luban32-coupon-white-pla-infill5.gcode_f6dc72cca8.3mf",
+  "sha256": "f6dc72cca862f5b44bd45c845a84f9b5ca4b019ce6a48cd76b64275c43e2a78c",
+  "bytes": 324004,
+  "filament": "Bambu PLA Matte / white",
+  "ams_slot_1_based": 2,
+  "ams_mapping": [
+    1
+  ],
+  "ams_mapping2": [
+    {
+      "ams_id": 0,
+      "slot_id": 1
+    }
+  ],
+  "estimated_seconds": 2663.5693359375,
+  "filament_g": 10.119522094726562,
+  "blockers": {},
+  "printer_final": {
+    "gcode_state": "RUNNING",
+    "subtask_name": "maru60-luban32-coupon-white-pla-infill5",
+    "gcode_file": "/data/Metadata/plate_1.gcode",
+    "mc_percent": 0,
+    "mc_remaining_time": 44,
+    "mc_print_stage": "2",
+    "stg_cur": 4,
+    "layer_num": 0,
+    "total_layer_num": 199,
+    "print_error": 0,
+    "hms": [
+      {
+        "attr": 83886336,
+        "code": 196615,
+        "ts_boot": 7957973,
+        "ts_unix": "20261116090923"
+      }
+    ],
+    "nozzle_temper": 98.0,
+    "nozzle_target_temper": 250.0,
+    "bed_temper": 55.0,
+    "bed_target_temper": 55.0,
+    "fun": "40029FD1930F9CB7"
+  },
+  "temporary_gui_closed": true,
+  "printer_security_settings_changed": true,
+  "retry_after_drying": {
+    "receipt": "print-start-retry-after-drying-receipt.json",
+    "status": "printer_rejected_start",
+    "print_started": false,
+    "ams_drying_preflight": {
+      "dry_time": 0,
+      "dry_setting": {
+        "dry_duration": -1,
+        "dry_filament": "",
+        "dry_temperature": -1
+      },
+      "dry_sf_reason": [],
+      "temp": "25.7",
+      "info": "11001103"
+    },
+    "acknowledgements": [
+      {
+        "sequence_id": "794783505",
+        "command": "project_file",
+        "result": "failed",
+        "reason": "mqtt message verify failed",
+        "err_code": 84033543
+      }
+    ]
+  },
+  "diagnosis": {
+    "report": "auth-diagnosis-20261116.md",
+    "evidence": "auth-diagnosis-evidence.json",
+    "mqtt_signature_required": false,
+    "ams_drying_error_observed": false,
+    "direct_mqtt_failure": "Resolved after user changed LAN/developer settings; unsigned command accepted",
+    "official_sdk_failure_detail": "Not established by generic -4/-4030; earlier certificate probe invalid",
+    "resolution_receipt": "print-start-retry-after-lan-mode-receipt.json"
+  },
+  "previous_blocked_dispatch": {
+    "status": "transferred_verified_start_blocked_by_authentication",
+    "checked_at": "2026-11-15T22:59:11.479834+00:00",
+    "blockers": {
+      "direct_mqtt": {
+        "reason": "mqtt message verify failed",
+        "err_code": 84033543
+      },
+      "official_module": {
+        "generic_send_rc": -4,
+        "start_sdcard_print_rc": -4030,
+        "certificate_functions_available": null,
+        "certificate_probe_valid": false,
+        "certificate_probe_note": "The adapter queried bambu_network_check_cert instead of the public bambu_network_update_cert symbol; prior -999 does not establish API absence."
+      },
+      "official_studio_ui": "The printer has already been bound. No Bambu account logged into this temporary instance."
+    },
+    "diagnosis": {
+      "report": "auth-diagnosis-20261116.md",
+      "evidence": "auth-diagnosis-evidence.json",
+      "mqtt_signature_required": true,
+      "ams_drying_error_observed": false,
+      "direct_mqtt_failure": "unsigned command rejected by printer authentication",
+      "official_sdk_failure_detail": "Not established by generic -4/-4030; earlier certificate probe invalid"
+    },
+    "printer_final": {
+      "gcode_state": "IDLE",
+      "subtask_name": "",
+      "mc_percent": 0,
+      "mc_remaining_time": 0,
+      "print_error": 0,
+      "hms": [
+        {
+          "attr": 83887360,
+          "code": 65543,
+          "ts_boot": 101878,
+          "ts_unix": "20261116065827"
+        }
+      ],
+      "nozzle_target_temper": 0.0,
+      "bed_target_temper": 0.0
+    },
+    "printer_security_settings_changed": false
+  },
+  "print_start_confirmed_at": "2026-11-16T01:09:13.149821+00:00",
+  "printer_security_settings_changed_by": "user; reported 켰어; live MQTT_SIGNATURE_REQUIRED bit changed from set to clear",
+  "retry_after_lan_mode": {
+    "receipt": "print-start-retry-after-lan-mode-receipt.json",
+    "status": "printer_start_confirmed",
+    "print_started": true,
+    "authentication_preflight": {
+      "fun": "44029FD1930F9CB7",
+      "mqtt_signature_required": false
+    },
+    "acknowledgements": [
+      {
+        "sequence_id": "794791350",
+        "command": "project_file",
+        "result": "SUCCESS",
+        "reason": "SUCCESS",
+        "err_code": 0
+      }
+    ]
+  }
+}

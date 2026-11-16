@@ -12,8 +12,11 @@ increasing toward the skirt lip.
 
 The owner designated v7.15 with the 6095 tri-mode PCB, stock catches and CANOT
 inserts as the second physical build. The [build record](../../docs/print-history.md)
-links the exact print pair, its hashes, CAD checks and final render. Printing
-and assembly observations for this build have not yet been recorded.
+links the exact print pair, its hashes, CAD checks and final render. On
+2026-11-14 the owner reported printing complete. The highest central joint's
+thin orange socket end flexed and carried little load; v7.16 transfers that
+end to the blue half, as recorded in the [follow-up changes](../../docs/print-history.md).
+This revised geometry has not yet been physically printed or stiffness-tested.
 
 ## Caliper measurements
 
@@ -81,6 +84,12 @@ the values on this page in machine-readable form.
 
 ## Still to measure
 
+2026-11-15 correction: the owner confirms the stock lower catch screws are centred
+on the catch/strike axis. The former 1.575 mm outward offset inferred from the
+upper-pocket relief lobes was removed. This confirms row alignment; the 25.5 mm
+pitch and body dimensions below remain photo-derived.
+See the [geometry audit and corrected exports](../../rendering/bottom-catch-centered-20261115/README.md).
+
 Values the design uses that no caliper has confirmed yet, grouped by the
 [product line](../../docs/housing.md) that depends on them and in the order
 they matter. Each one names what to measure and what it would change.
@@ -141,7 +150,7 @@ strikes are nearly symmetric, so it could not reveal the v6.2 mirror image.
 | [../topcase-verification-usb-universal.json](../topcase-verification-usb-universal.json) | Same checks on the `--board universal` build (14.75 mm USB notch, only the right half differs) |
 | [../topcase-report.json](../topcase-report.json) | Build report: Z stack, pocket outlines, back seam, dovetails, USB-C notch |
 | [checks/as-printed-check.json](checks/as-printed-check.json) | v7.4: same checks on both halves rebuilt at the printed layer heights, plan clearances to the stock parts, slicer estimates. One finding: the wedge-key tip bears after ~0.15 mm of its 0.20 mm vertical glue line. v7.5–v7.10 changed only the wrist-rest bumpon pads and the USB-C notch position, away from every joint. |
-| [checks/seams-v7.10.png](checks/seams-v7.10.png) | Split line, back-seam plan at the BL strike, and sections through the 3 dovetails and the wedge key (joints unchanged since v7.4) |
+| [checks/seams-v7.10.png](checks/seams-v7.10.png) | Historical split line, back-seam plan at the BL strike, and sections through the 3 dovetails and wedge key; predates the v7.15 axis shift and v7.16 open front-joint end |
 
 `as-printed-check.json` and every figure under `analysis/`, `checks/` and
 [../bottomcase/](../bottomcase/) were produced during the design session, not

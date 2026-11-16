@@ -1,0 +1,23 @@
+{
+  "source_scene": "../maru60-v7.16-two-tone.blend",
+  "geometry_changes": false,
+  "device": "GPU",
+  "backend": "HIP",
+  "devices": [
+    {
+      "name": "AMD Ryzen Threadripper PRO 3945WX 12-Cores",
+      "type": "CPU",
+      "enabled": false
+    },
+    {
+      "name": "AMD Radeon RX 570 Series",
+      "type": "HIP",
+      "enabled": true
+    }
+  ],
+  "resolution": [
+    1800,
+    1100
+  ],
+  "seconds": 23.58
+}

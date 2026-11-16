@@ -1,0 +1,35 @@
+{
+  "version": "v7.16-blue-front-joint-end",
+  "board": "6095-trimode",
+  "catches": "stock",
+  "inserts": "CANOT M2 OD3.5 x L3; eight nominal sleeves",
+  "geometry": "Unmodified exported upper shell; no lower case, PCB or catch hardware shown",
+  "device": "GPU",
+  "backend": "HIP",
+  "devices": [
+    {
+      "name": "AMD Ryzen Threadripper PRO 3945WX 12-Cores",
+      "type": "CPU",
+      "enabled": false
+    },
+    {
+      "name": "AMD Radeon RX 570 Series",
+      "type": "HIP",
+      "enabled": true
+    }
+  ],
+  "blender": "5.2.2 LTS",
+  "samples": 256,
+  "resolution": [
+    2800,
+    2100
+  ],
+  "elapsed_seconds": 115.2,
+  "image": "maru60-v7.16-two-tone.png",
+  "sha256": "31c89d8179e62ebd3125fb785a6787d680343a4d92f41781222079e79ab9d295",
+  "input_hashes": {
+    "render.py": "e02ff12684428ef1fb2c8cde52d275c563f894451fcc3176305699dec6613457",
+    "shell-meshes.json": "a3318ff89f5655a353cb10c17bdfb444d36015118f1ace2dbcd9f4830cf84d40",
+    "insert-sites.json": "a5df95f3a60dc9b385e98f5cf5ef0ad660e28572b1e547e96618c90019001fa9"
+  }
+}

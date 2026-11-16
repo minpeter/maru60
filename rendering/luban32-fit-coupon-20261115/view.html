@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color:var(--foreground);font-family:var(--font-sans)}
+*{box-sizing:border-box}body{margin:0}button{font:inherit}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+button{color:var(--foreground);background:var(--secondary);border:1px solid var(--border);border-radius:var(--radius);padding:8px 13px;cursor:pointer}
+button[aria-selected="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+figure{margin:0}img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+figcaption{font-size:12px;color:var(--muted-foreground);line-height:1.6;margin:8px 0 14px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.part{background:var(--card);padding:16px;border-radius:var(--radius);line-height:1.7}
+.part strong{display:block;font-size:15px}.dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:7px}
+.blue{background:#2687cc}.orange{background:#eb7a2f}
+.dim{font-size:13px;color:var(--muted-foreground)}
+.fact{font-size:14px;line-height:1.8;margin:14px 0 0}.note{font-size:12px;color:var(--muted-foreground);line-height:1.7;margin:8px 0 0}
+@media(max-width:430px){.parts{gap:8px}.part{padding:12px}.part strong{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="tabs" role="tablist" aria-label="쿠폰 보기">
+<button id="pair" type="button" role="tab" aria-selected="true" aria-controls="figure">부품 두 개</button>
+<button id="assembly" type="button" role="tab" aria-selected="false" aria-controls="figure">결합 방향</button>
+</div>
+<figure id="figure" role="tabpanel" aria-labelledby="pair">
+<img id="render" src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/coupon-pair.png" alt="주황색 하판 쿠폰과 파란색 상판 쿠폰의 장착면">
+<figcaption id="caption">색상은 상·하판 구분용. 실제 파일은 PETG 한 재료로 출력하도록 준비했어.</figcaption>
+</figure>
+<div class="parts">
+<div class="part"><strong><span class="dot blue"></span>상판 · 걸쇠판</strong><div class="dim">나사 간격 11 mm<br>48 × 11.2 × 20.1 mm</div></div>
+<div class="part"><strong><span class="dot orange"></span>하판 · 볼캐치 본체</strong><div class="dim">나사 간격 25 mm<br>48 × 16.1 × 11.4 mm</div></div>
+</div>
+<p class="fact">LUBAN 32 mm 한 세트 + M2 인서트 4개<br>금속 안착 → 나사 정렬 → 잠금 후 뜸 확인<br>슬라이서 예상: PETG 9.35 g · 약 57분 · 서포트 없음</p>
+<p class="note">현재 하우징 장착부를 그대로 잘라냈어. 금속 폭 7.2 mm는 가정값이라 실물 확인이 필요해. 전체 케이스 휨은 이 쿠폰의 검증 범위에 포함되지 않아.</p>
+<img id="assembly-source" hidden style="display:none" src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/coupon-assembly.png" alt="">
+<script>
+const picture=document.getElementById('render');
+const pairSrc=picture.src;
+const assemblySrc=document.getElementById('assembly-source').src;
+for(const button of document.querySelectorAll('[role="tab"]')){
+  button.addEventListener('click',()=>{
+    const assembling=button.id==='assembly';
+    picture.src=assembling?assemblySrc:pairSrc;
+    picture.alt=assembling?'상판을 17 mm 들어 올린 분해 조립도. 회색은 단순 금속 외곽.':'주황색 하판 쿠폰과 파란색 상판 쿠폰의 장착면';
+    document.getElementById('caption').textContent=assembling?'상판을 17 mm 들어 올린 모습. 회색은 위치 설명용 외곽이며 실제 볼·스프링 형상을 생략했어.':'색상은 상·하판 구분용. 실제 파일은 PETG 한 재료로 출력하도록 준비했어.';
+    document.getElementById('figure').setAttribute('aria-labelledby',button.id);
+    for(const tab of document.querySelectorAll('[role="tab"]'))tab.setAttribute('aria-selected',String(tab===button));
+  });
+}
+</script>
+</body>
+</html>

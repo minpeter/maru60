@@ -1,0 +1,41 @@
+{
+  "user_authorization": "출력걸자",
+  "transport": "official Bambu network SDK 02.08.02.54",
+  "sha256": "f6dc72cca862f5b44bd45c845a84f9b5ca4b019ce6a48cd76b64275c43e2a78c",
+  "remote_path": "/userdata/model/history/maru60-luban32-coupon-white-pla-infill5.gcode_f6dc72cca8.3mf",
+  "roundtrip_verified": true,
+  "ams_slot": 2,
+  "filament": "Bambu PLA Matte / white",
+  "print_command_sent": false,
+  "status": "initializing",
+  "connection_events": [
+    0
+  ],
+  "acknowledgements": [],
+  "connect_rc": 0,
+  "updated_at": "2026-11-15T17:44:19.728980+00:00",
+  "printer_status": {
+    "gcode_state": "FINISH",
+    "subtask_name": "RightHalf",
+    "gcode_file": "/data/Metadata/plate_1.gcode",
+    "mc_percent": 100,
+    "mc_remaining_time": 0,
+    "stg_cur": -1,
+    "layer_num": 123,
+    "print_error": 0,
+    "hms": [
+      {
+        "attr": 83887360,
+        "code": 65543,
+        "ts_boot": 765745359,
+        "ts_unix": "20261116013520"
+      }
+    ],
+    "bed_temper": 28.0,
+    "bed_target_temper": 0.0,
+    "nozzle_temper": 31.0,
+    "nozzle_target_temper": 0.0
+  },
+  "certificate_check_rc": -999,
+  "error": "AssertionError: Official certificate initialization failed"
+}

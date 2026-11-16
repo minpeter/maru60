@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font-family:var(--font-sans)}
+img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+[hidden]{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 9px}
+button{font:inherit;font-size:13px;padding:8px 12px;color:var(--foreground);background:var(--secondary);border:1px solid var(--border);border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:var(--accent);border-color:var(--primary)}
+p{font-size:13px;line-height:1.6;color:var(--muted-foreground);margin:9px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metric{padding:12px;background:var(--card);border-radius:var(--radius)}.metric small{display:block;color:var(--muted-foreground);font-size:12px}.metric b{font-size:19px;font-variant-numeric:tabular-nums}
+@media(max-width:450px){.metrics{grid-template-columns:1fr}.metric{display:flex;justify-content:space-between;align-items:center}.metric b{font-size:17px}}
+</style>
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-screws-20261115/overview-marked.png" alt="현재 하판 내부 전체와 여덟 나사 축. BL 확대 영역 표시">
+<div class="tabs" role="group" aria-label="확대 방향"><button data-view="plan" aria-pressed="true">위에서 · 치수</button><button data-view="detail" aria-pressed="false">비스듬히 보기</button><button data-view="envelope" aria-pressed="false">볼캐치 기준 외형 겹치기</button></div>
+<img data-image="plan" src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-screws-20261115/plan-marked.png" alt="나사 중심에서 바깥면까지 2.425mm, 볼캐치 기준선과 나사열 사이 1.575mm">
+<img data-image="detail" src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-screws-20261115/detail.png" alt="절개 없는 하판의 볼캐치 자리와 인서트, 나사 축" hidden>
+<img data-image="envelope" src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-screws-20261115/envelope.png" alt="같은 나사 자리에 사진 추정 치수의 볼캐치 외형을 선으로 겹친 모습" hidden>
+<div class="metrics"><div class="metric"><small>BL 나사 중심 → 바깥면</small><b>2.425 mm</b></div><div class="metric"><small>Ø3.2 구멍 끝 → 바깥면</small><b>0.825 mm</b></div><div class="metric"><small>기준선에서 외곽 쪽 편심</small><b>1.575 mm</b></div></div>
+<p>하판 형상과 나사 축은 현재 CAD 그대로야. 금색 인서트와 선으로 표시한 볼캐치는 기준 외형이며, 정품 금속 부품을 정밀 측정한 모델은 아니야. 상판을 분리한 하판 내부를 보여주며 절개하지 않았어.</p>
+<p>1.575 mm 편심은 상판 포켓의 바깥쪽 나사 여유 형상에서 유도한 설계값이야. 실제 정품 볼캐치의 구멍 위치와 일치하는지는 별도 확인 대상이며, 이 렌더만으로 나사 위치가 잘못됐다고 확정할 수는 없어.</p>
+<script>document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));document.querySelectorAll('[data-image]').forEach(i=>i.hidden=i.dataset.image!==b.dataset.view)});</script></html>

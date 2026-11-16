@@ -1,0 +1,86 @@
+{
+  "user_authorization": "출력걸자",
+  "transport": "official Bambu network SDK 02.08.02.54",
+  "sha256": "f6dc72cca862f5b44bd45c845a84f9b5ca4b019ce6a48cd76b64275c43e2a78c",
+  "remote_path": "/userdata/model/history/maru60-luban32-coupon-white-pla-infill5.gcode_f6dc72cca8.3mf",
+  "roundtrip_verified": true,
+  "ams_slot": 2,
+  "filament": "Bambu PLA Matte / white",
+  "print_command_sent": false,
+  "status": "waiting_for_printer_confirmation",
+  "connection_events": [
+    0
+  ],
+  "acknowledgements": [],
+  "connect_rc": 0,
+  "updated_at": "2026-11-15T17:40:23.932037+00:00",
+  "printer_status": {
+    "gcode_state": "FINISH",
+    "subtask_name": "RightHalf",
+    "gcode_file": "/data/Metadata/plate_1.gcode",
+    "mc_percent": 100,
+    "mc_remaining_time": 0,
+    "stg_cur": -1,
+    "layer_num": 123,
+    "print_error": 0,
+    "hms": [
+      {
+        "attr": 83887360,
+        "code": 65543,
+        "ts_boot": 765745359,
+        "ts_unix": "20261116013520"
+      }
+    ],
+    "bed_temper": 28.0,
+    "bed_target_temper": 0.0,
+    "nozzle_temper": 31.0,
+    "nozzle_target_temper": 0.0
+  },
+  "preexisting_hms": [
+    {
+      "attr": 83887360,
+      "code": 65543,
+      "ts_boot": 765745359,
+      "ts_unix": "20261116013520"
+    }
+  ],
+  "ams_verified": {
+    "id": "1",
+    "tray_type": "PLA",
+    "tray_info_idx": "GFA01",
+    "tray_color": "FFFFFFFF",
+    "remain": 66
+  },
+  "request": {
+    "print": {
+      "sequence_id": "794764420",
+      "command": "project_file",
+      "param": "Metadata/plate_1.gcode",
+      "url": "file:///userdata/model/history/maru60-luban32-coupon-white-pla-infill5.gcode_f6dc72cca8.3mf",
+      "md5": "41ea6e51a80126a94cc0b9a8c3c61cc5",
+      "subtask_name": "maru60-luban32-coupon-white-pla-infill5",
+      "project_id": "0",
+      "profile_id": "0",
+      "task_id": "0",
+      "subtask_id": "0",
+      "bed_type": "textured_plate",
+      "timelapse": false,
+      "bed_leveling": true,
+      "flow_cali": true,
+      "vibration_cali": false,
+      "layer_inspect": true,
+      "use_ams": true,
+      "ams_mapping": [
+        1
+      ],
+      "ams_mapping2": [
+        {
+          "ams_id": 0,
+          "slot_id": 1
+        }
+      ]
+    }
+  },
+  "send_rc": -4,
+  "error": "AssertionError: Official send call rejected command"
+}

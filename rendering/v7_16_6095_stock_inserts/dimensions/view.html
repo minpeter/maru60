@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<style>
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+button{font:14px var(--font-sans);padding:8px 12px;background:var(--secondary);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer}
+button[aria-pressed="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+img{display:block;width:100%;height:auto;border-radius:var(--radius)}.hidden{display:none}#depth{margin-top:14px}
+</style>
+<div class="controls"><button id="internal-button" aria-pressed="true" onclick="show('internal')">하판 삽입 공간</button><button id="opening-button" aria-pressed="false" onclick="show('opening')">키캡 개구부</button></div>
+<img id="internal" src="/home/minpeter/github.com/minpeter/maru60/rendering/v7_16_6095_stock_inserts/dimensions/internal-dimensions.png" alt="상판 내부: 내벽 사이 좌우 폭 292.80 mm, 앞뒤 길이 112.12 mm, 모서리 R2.00">
+<img id="opening" class="hidden" src="/home/minpeter/github.com/minpeter/maru60/rendering/v7_16_6095_stock_inserts/dimensions/opening-dimensions.png" alt="별도 키캡 개구부 최대 범위: 286.80 × 95.45 mm">
+<img id="depth" src="/home/minpeter/github.com/minpeter/maru60/rendering/v7_16_6095_stock_inserts/dimensions/depth-dimension.png" alt="B 위치의 옆벽: 입구 끝에서 하판 결합면까지 깊이 10.32 mm">
+<script>function show(mode){for(const m of ['internal','opening']){document.getElementById(m).classList.toggle('hidden',m!==mode);document.getElementById(m+'-button').setAttribute('aria-pressed',m===mode)}document.getElementById('depth').classList.toggle('hidden',mode!=='internal')}</script>
+</html>

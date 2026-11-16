@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<style>
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+button{font:14px var(--font-sans);color:var(--foreground);background:var(--secondary);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+.detail{margin-top:14px}
+.hidden{display:none}
+p{font:13px/1.65 var(--font-sans);color:var(--muted-foreground);margin:10px 0}
+</style>
+<div class="controls"><button id="cut" aria-pressed="true" onclick="show('cutaway')">홈이 보이도록 절개</button><button id="whole" aria-pressed="false" onclick="show('intact')">절개 전 전체 외형</button></div>
+<img id="cutaway" src="/home/minpeter/github.com/minpeter/maru60/rendering/gasket-seat-section-20261114/overview-cutaway-annotated.png" alt="전체 하우징에서 손목받침 뒤 왼쪽 가스켓 홈 A를 빨간 박스로 표시한 설명용 절개 렌더">
+<img id="intact" class="hidden" src="/home/minpeter/github.com/minpeter/maru60/rendering/gasket-seat-section-20261114/overview-intact-annotated.png" alt="절개 전 전체 하우징, 같은 A 홈의 내부 위치를 표시">
+<img class="detail" src="/home/minpeter/github.com/minpeter/maru60/rendering/gasket-seat-section-20261114/detail-from-full-annotated.png" alt="위 전체 렌더의 A 부분을 크롭. 상판과 하판의 가스켓 접촉면 간 높이 4.44 mm">
+<p>절개는 내부를 보여주기 위한 표현입니다. 실제 출력 형상은 ‘절개 전 전체 외형’에서 확인할 수 있습니다.</p>
+<script>
+function show(mode){for(const m of ['cutaway','intact'])document.getElementById(m).classList.toggle('hidden',m!==mode);document.getElementById('cut').setAttribute('aria-pressed',mode==='cutaway');document.getElementById('whole').setAttribute('aria-pressed',mode==='intact')}
+</script></html>

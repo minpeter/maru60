@@ -1,0 +1,79 @@
+{
+    "error_string": "Success.",
+    "export_time": 82,
+    "layer_height": 0.10000000149011612,
+    "plate_index": 0,
+    "prepare_time": 12,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 38.60401916503906,
+                "Bridge": 56.743858337402344,
+                "Brim": 32.299293518066406,
+                "Custom": 286.5280456542969,
+                "Flush": 29.0,
+                "Gap infill": 133.95635986328125,
+                "Inner wall": 938.4642944335938,
+                "Internal solid infill": 395.51751708984375,
+                "Outer wall": 813.269287109375,
+                "Overhang wall": 28.842836380004883,
+                "Sparse infill": 169.4051055908203,
+                "Top surface": 69.67295837402344,
+                "Travel": 442.18133544921875,
+                "Undefined": 435.21533203125
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFG01",
+                    "id": 1,
+                    "main_used_g": 9.353981018066406,
+                    "total_used_g": 9.353981018066406
+                }
+            ],
+            "generate_support_material_time": 14,
+            "id": 1,
+            "infill_time": 89,
+            "layer_filament_change": 0,
+            "main_predication": 3090.139404296875,
+            "make_perimeters_time": 55,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 16.05666160583496,
+                        "height": 11.427775382995605,
+                        "width": 47.999996185302734,
+                        "x": 114.24999237060547,
+                        "y": 126.58164978027344,
+                        "z": 0.0
+                    },
+                    "id": 9,
+                    "name": "LowerCoupon",
+                    "triangle_count": 814
+                },
+                {
+                    "bbox": {
+                        "depth": 11.220001220703125,
+                        "height": 20.12019920349121,
+                        "width": 48.000003814697266,
+                        "x": 114.2499771118164,
+                        "y": 113.36167907714844,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "UpperCoupon",
+                    "triangle_count": 1106
+                }
+            ],
+            "sliced_time": 624,
+            "sliced_time_with_cache": 425,
+            "total_predication": 3427.701416015625,
+            "triangle_count": 1920,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 20.0,
+    "wall_loops": 4
+}

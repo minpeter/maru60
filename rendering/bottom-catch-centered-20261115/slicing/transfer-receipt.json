@@ -1,0 +1,44 @@
+{
+  "status": "transferred_and_verified_user_deferred_print",
+  "transport": "Bambu Studio FileTransfer API over authenticated LAN port 6000",
+  "storage": "emmc",
+  "plugin_version": "02.08.02.54",
+  "plugin_download_url": "https://public-cdn.bblmw.com/upgrade/studio/plugins/02.08.02.54/f1a94b8828/linux_02.08.02.54.zip",
+  "plugin_zip_sha256": "a7ea8ccec85ab5a7b8959a5697f7be957d58da82e67aad1cb0ad9b3cdf5baed6",
+  "print_command_sent": false,
+  "user_review_required_before_start": true,
+  "user_approval_received": false,
+  "verified_at": "2026-11-15T19:34:24.609459+09:00",
+  "jobs": {
+    "right": {
+      "file": "maru60-bottom-centered-right-petg.gcode.3mf",
+      "remote_name": "maru60-bottom-centered-right-petg.gcode_2d6b95af4f.3mf",
+      "remote_path": "/userdata/model/history/maru60-bottom-centered-right-petg.gcode_2d6b95af4f.3mf",
+      "bytes": 1847263,
+      "sha256": "2d6b95af4f7cd62589116efda3b5e7115567f0027c29f807dd12a2b05f2a49fa",
+      "downloaded_sha256": "2d6b95af4f7cd62589116efda3b5e7115567f0027c29f807dd12a2b05f2a49fa",
+      "roundtrip_verified": true,
+      "estimated_seconds": 12954.4609375
+    },
+    "left": {
+      "file": "maru60-bottom-centered-left-petg-pla.gcode.3mf",
+      "remote_name": "maru60-bottom-centered-left-petg-pla.gcode_8c17e150a5.3mf",
+      "remote_path": "/userdata/model/history/maru60-bottom-centered-left-petg-pla.gcode_8c17e150a5.3mf",
+      "bytes": 2489970,
+      "sha256": "8c17e150a54f28e615a96c7ce6708086b9a66fa20511cfc6631600d5abbaefdb",
+      "downloaded_sha256": "8c17e150a54f28e615a96c7ce6708086b9a66fa20511cfc6631600d5abbaefdb",
+      "roundtrip_verified": true,
+      "estimated_seconds": 20631.24609375
+    }
+  },
+  "printer_after_transfer": {
+    "gcode_state": "FINISH",
+    "subtask_name": "RightHalf",
+    "mc_percent": 100,
+    "nozzle_target_temper": 0.0,
+    "bed_target_temper": 0.0,
+    "print_error": 0,
+    "hms": []
+  },
+  "user_instruction": "2026-11-15: wait; prepare a compatible catch fit coupon instead. Explicit review still required before any printing."
+}

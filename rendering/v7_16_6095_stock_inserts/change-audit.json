@@ -1,0 +1,41 @@
+{
+  "status": "ALL_PASSED",
+  "before": "v7.15-centred-joint-axis",
+  "after": "v7.16-blue-front-joint-end",
+  "former_socket_end_min_thickness_mm": 0.9,
+  "front_joint_end_world_y": 82.8,
+  "former_head_end_world_y": 81.9,
+  "part_changes": {
+    "LeftHalf": {
+      "added_mm3": 173.96037095545287,
+      "removed_mm3": 6.021405993462979e-06,
+      "outside_front_joint_end_mm3": 6.068348801569617e-06
+    },
+    "RightHalf": {
+      "added_mm3": 5.902913284631407e-06,
+      "removed_mm3": 176.7452442507479,
+      "outside_front_joint_end_mm3": 0.0006607944551842893
+    }
+  },
+  "other_two_joints_difference_mm3": {
+    "LeftHalf-Y23.5": 0.0,
+    "LeftHalf-Y50.0": 0.0,
+    "RightHalf-Y23.5": 0.0,
+    "RightHalf-Y50.0": 0.0
+  },
+  "keyboard_interface_difference_mm3": 0.0,
+  "visible_top_skin_difference_mm3": 0.0,
+  "end_wall_owner_fraction": {
+    "before": {
+      "LeftHalf": 0.0,
+      "RightHalf": 1.0
+    },
+    "after": {
+      "LeftHalf": 1.0,
+      "RightHalf": 0.0
+    }
+  },
+  "lower_gasket_gap_mm": 4.8,
+  "top_verification": "geometry/verification.json",
+  "bottom_verification": "bottom-verification.json"
+}

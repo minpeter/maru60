@@ -1,0 +1,93 @@
+FFFFFFFF
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=False, site='BL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 12.142079950332606 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=False, site='BR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 12.14207995033275 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=False, site='FL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16.251340776443495 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=False, site='FR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16.251340776443524 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=True, site='BL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 12.142079950332606 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=True, site='BR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 12.14207995033275 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=True, site='FL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16.251340776443495 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+======================================================================
+FAIL: test_strike_seats_open_into_the_keycap_opening (tests.test_luban_catches.LubanCatchOptionTest.test_strike_seats_open_into_the_keycap_opening) (inserts=True, site='FR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minpeter/github.com/minpeter/maru60/tests/test_luban_catches.py", line 30, in test_strike_seats_open_into_the_keycap_opening
+    self.assertLess((case ^ insertion_path).volume(), 0.001,
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "Inner ledge blocks the strike above its 5.00 mm seat")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16.251340776443524 not less than 0.001 : Inner ledge blocks the strike above its 5.00 mm seat
+
+----------------------------------------------------------------------
+Ran 1 test in 1.254s
+
+FAILED (failures=8)

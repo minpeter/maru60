@@ -1,0 +1,234 @@
+{
+  "slicer": "Bambu Studio 02.08.02.61",
+  "physical_tested": false,
+  "print_started": false,
+  "jobs": {
+    "left": {
+      "file": "maru60-bottom-centered-left-petg-pla.gcode.3mf",
+      "sha256": "8c17e150a54f28e615a96c7ce6708086b9a66fa20511cfc6631600d5abbaefdb",
+      "native_slicer_return_code": 0,
+      "printer_model_id": "N6",
+      "estimated_seconds": 20631.24609375,
+      "filaments": [
+        {
+          "filament_id": "GFG01",
+          "id": 1,
+          "main_used_g": 91.77466583251953,
+          "total_used_g": 104.28006744384766
+        },
+        {
+          "filament_id": "GFA01",
+          "id": 2,
+          "main_used_g": 0.1798618733882904,
+          "total_used_g": 8.45296859741211
+        }
+      ],
+      "geometry_unchanged_except_translation": true,
+      "extrusion_moves": [
+        {
+          "tool": 0,
+          "feature": "Bridge",
+          "moves": 1062
+        },
+        {
+          "tool": 0,
+          "feature": "Floating vertical shell",
+          "moves": 2051
+        },
+        {
+          "tool": 0,
+          "feature": "Gap infill",
+          "moves": 1415
+        },
+        {
+          "tool": 0,
+          "feature": "Inner wall",
+          "moves": 4007
+        },
+        {
+          "tool": 0,
+          "feature": "Internal solid infill",
+          "moves": 3255
+        },
+        {
+          "tool": 0,
+          "feature": "Outer wall",
+          "moves": 1489
+        },
+        {
+          "tool": 0,
+          "feature": "Prime tower",
+          "moves": 2378
+        },
+        {
+          "tool": 0,
+          "feature": "Sparse infill",
+          "moves": 10007
+        },
+        {
+          "tool": 0,
+          "feature": "Support transition",
+          "moves": 383
+        },
+        {
+          "tool": 0,
+          "feature": "Support",
+          "moves": 420
+        },
+        {
+          "tool": 0,
+          "feature": "Top surface",
+          "moves": 5156
+        },
+        {
+          "tool": 1,
+          "feature": "Prime tower",
+          "moves": 510
+        },
+        {
+          "tool": 1,
+          "feature": "Support interface",
+          "moves": 923
+        },
+        {
+          "tool": null,
+          "feature": "Bottom surface",
+          "moves": 1449
+        },
+        {
+          "tool": null,
+          "feature": "Bridge",
+          "moves": 18806
+        },
+        {
+          "tool": null,
+          "feature": "Brim",
+          "moves": 1510
+        },
+        {
+          "tool": null,
+          "feature": "Floating vertical shell",
+          "moves": 18042
+        },
+        {
+          "tool": null,
+          "feature": "Gap infill",
+          "moves": 943
+        },
+        {
+          "tool": null,
+          "feature": "Inner wall",
+          "moves": 10368
+        },
+        {
+          "tool": null,
+          "feature": "Internal solid infill",
+          "moves": 33453
+        },
+        {
+          "tool": null,
+          "feature": "Outer wall",
+          "moves": 3087
+        },
+        {
+          "tool": null,
+          "feature": "Prime tower",
+          "moves": 2984
+        },
+        {
+          "tool": null,
+          "feature": "Sparse infill",
+          "moves": 144657
+        },
+        {
+          "tool": null,
+          "feature": "Support transition",
+          "moves": 86
+        },
+        {
+          "tool": null,
+          "feature": "Support",
+          "moves": 506
+        },
+        {
+          "tool": null,
+          "feature": "Top surface",
+          "moves": 13995
+        }
+      ]
+    },
+    "right": {
+      "file": "maru60-bottom-centered-right-petg.gcode.3mf",
+      "sha256": "2d6b95af4f7cd62589116efda3b5e7115567f0027c29f807dd12a2b05f2a49fa",
+      "native_slicer_return_code": 0,
+      "printer_model_id": "N6",
+      "estimated_seconds": 12954.4609375,
+      "filaments": [
+        {
+          "filament_id": "GFG01",
+          "id": 1,
+          "main_used_g": 68.62488555908203,
+          "total_used_g": 68.62488555908203
+        }
+      ],
+      "geometry_unchanged_except_translation": true,
+      "extrusion_moves": [
+        {
+          "tool": null,
+          "feature": "Bottom surface",
+          "moves": 1101
+        },
+        {
+          "tool": null,
+          "feature": "Bridge",
+          "moves": 15148
+        },
+        {
+          "tool": null,
+          "feature": "Brim",
+          "moves": 1216
+        },
+        {
+          "tool": null,
+          "feature": "Floating vertical shell",
+          "moves": 17006
+        },
+        {
+          "tool": null,
+          "feature": "Gap infill",
+          "moves": 2259
+        },
+        {
+          "tool": null,
+          "feature": "Inner wall",
+          "moves": 12662
+        },
+        {
+          "tool": null,
+          "feature": "Internal solid infill",
+          "moves": 28222
+        },
+        {
+          "tool": null,
+          "feature": "Outer wall",
+          "moves": 3831
+        },
+        {
+          "tool": null,
+          "feature": "Overhang wall",
+          "moves": 652
+        },
+        {
+          "tool": null,
+          "feature": "Sparse infill",
+          "moves": 97111
+        },
+        {
+          "tool": null,
+          "feature": "Top surface",
+          "moves": 14954
+        }
+      ]
+    }
+  }
+}

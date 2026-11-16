@@ -1,0 +1,60 @@
+{
+  "status": "ALL_PASSED",
+  "baseline_commit": "5193353d03f712453d2a996fb2d16f109dd155e8",
+  "baseline_source_sha256": "9452f1ed17346a38d2c01f80435477bbf90e2021b6523bd148e3a303976b2232",
+  "current_source_sha256": "e0566547e790f883b999370b5ae780a2c5a4a206567a59d35b68fdd2acb433a2",
+  "board": "6095-trimode",
+  "inserts": true,
+  "catch_hardware": "stock",
+  "battery_bay": false,
+  "upper_recess_depth_mm": 3.39,
+  "lower_recess_depth_mm": 1.41,
+  "assembled_gap_mm": 4.8,
+  "removed_material_z_bounds_mm": [
+    10.74,
+    11.1
+  ],
+  "removed_solid_regions": 6,
+  "removed_mm3": 492.909453,
+  "added_mm3": 0.0,
+  "changes_outside_recesses_and_usb_entry_mm3": 0.0,
+  "per_recess": [
+    {
+      "recess": 1,
+      "row": "front",
+      "removed_mm3": 81.575355
+    },
+    {
+      "recess": 2,
+      "row": "front",
+      "removed_mm3": 81.575355
+    },
+    {
+      "recess": 3,
+      "row": "front",
+      "removed_mm3": 81.575355
+    },
+    {
+      "recess": 4,
+      "row": "back",
+      "removed_mm3": 82.539123
+    },
+    {
+      "recess": 5,
+      "row": "back",
+      "removed_mm3": 82.591419
+    },
+    {
+      "recess": 6,
+      "row": "back",
+      "removed_mm3": 82.591419
+    }
+  ],
+  "upper_difference_from_frozen_v7_15_mm3": 0.0,
+  "generated_files": {
+    "build/6095-trimode/canot-inserts/no-battery-bay/bottomcase/maru60-hhkb-bottomcase-left.3mf": "9fe30182b7e575c85e80ab583bee80e0e92d295e04839bc08580dc0f1897b6ac",
+    "build/6095-trimode/canot-inserts/no-battery-bay/bottomcase/maru60-hhkb-bottomcase-right.3mf": "2c4cc61c52e3409d0d7f9d340decad778c9ecccbc54ca60c9db40c939c9d4a1b",
+    "build/6095-trimode/canot-inserts/no-battery-bay/bottomcase/maru60-hhkb-bottomcase-fit-coupon.3mf": "7e08089db5a95b2fc3e87e0d72d0cbc23a7157894d1f9edafc5791cafca7902a",
+    "build/6095-trimode/canot-inserts/no-battery-bay/bottomcase/verification.json": "0cadbe92650b2f7b6ee8f852247cfe9c0772506b8d191b8d302282d8f9b6d6f4"
+  }
+}

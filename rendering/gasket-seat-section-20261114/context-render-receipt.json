@@ -1,0 +1,34 @@
+{
+  "backend": "HIP",
+  "device": "GPU",
+  "devices": [
+    {
+      "name": "AMD Ryzen Threadripper PRO 3945WX 12-Cores",
+      "type": "CPU",
+      "enabled": false
+    },
+    {
+      "name": "AMD Radeon RX 570 Series",
+      "type": "HIP",
+      "enabled": true
+    }
+  ],
+  "blender": "5.2.2 LTS",
+  "resolution": [
+    5400,
+    4050
+  ],
+  "samples": 160,
+  "renders": [
+    {
+      "mode": "cutaway",
+      "seconds": 118.07,
+      "file": "context-cutaway.png"
+    },
+    {
+      "mode": "intact",
+      "seconds": 122.11,
+      "file": "context-intact.png"
+    }
+  ]
+}

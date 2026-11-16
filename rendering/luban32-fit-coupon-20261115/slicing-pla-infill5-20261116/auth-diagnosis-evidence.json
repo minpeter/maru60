@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-11-15T23:04:55.603972+00:00",
+  "status_observed_at": "2026-11-15T22:57:39.082623+00:00",
+  "printer_model": "Bambu Lab X2D",
+  "firmware": "01.02.00.00",
+  "preflight": {
+    "gcode_state": "IDLE",
+    "subtask_name": "",
+    "print_error": 0,
+    "hms": [],
+    "bed_target_temper": 0.0,
+    "nozzle_target_temper": 0.0
+  },
+  "ams_drying": {
+    "dry_time": 0,
+    "temp": "25.7",
+    "dry_setting": {
+      "dry_duration": -1,
+      "dry_filament": "",
+      "dry_temperature": -1
+    }
+  },
+  "authorization": {
+    "fun": "44029FD1B30F9CB7",
+    "mask_hex": "20000000",
+    "mask_decimal": 536870912,
+    "masked_hex": "20000000",
+    "mqtt_signature_required": true,
+    "decoder_source": "https://github.com/greghesp/ha-bambulab/blob/a939068e7cb32cfa555a8304ac52f968cccc95f7/custom_components/bambu_lab/pybambu/const.py#L347",
+    "printer_ui_toggle_observed": false
+  },
+  "error_descriptions": [
+    {
+      "ecode": "0500050000010007",
+      "intro": "MQTT 명령 확인에 실패했습니다. Studio(네트워크 플러그인 포함) 또는 Handy를 최신 버전으로 업데이트한 다음 소프트웨어를 다시 시작하고 다시 시도하십시오."
+    },
+    {
+      "ecode": "05024007",
+      "intro": ""
+    },
+    {
+      "ecode": "0502C010",
+      "intro": "전력 제한으로 인해 AMS 건조 중에는 출력 또는 보정을 실행할 수 없습니다. 건조를 중단하거나 전원 어댑터를 연결하여 계속 진행하세요."
+    }
+  ],
+  "actual_start_error": {
+    "decimal": 84033543,
+    "hex": "05024007",
+    "reason": "mqtt message verify failed"
+  },
+  "ams_drying_power_error": {
+    "decimal": 84066320,
+    "hex": "0502C010"
+  },
+  "source_files": [
+    {
+      "file": "hms_ko_20P.json",
+      "sha256": "048b2788655e6424be6994288e7685fdad13585d663fe49b852bd0b62f1d0f5b"
+    },
+    {
+      "file": "bambu-header.hpp",
+      "sha256": "84260876fc16edfcb54a8dd64eb03403f65cf1a992f761aa130ed45a726821bc"
+    },
+    {
+      "file": "bambu-NetworkAgent.cpp",
+      "sha256": "8ce96f4c44b34ab4f769d33df512dab39007645a01bba4a76adb4199995230e8"
+    },
+    {
+      "file": "ha-const.py",
+      "sha256": "a6978b3696c18b65f077969c23180a45a00359247252a246d5ff915c82a50300"
+    },
+    {
+      "file": "ha-coordinator.py",
+      "sha256": "da0d0216042792ece61d841f05c1f8dfc8aea2821baba09d51c9de31ab8fb4a4"
+    },
+    {
+      "file": "orca-drying-pr.json",
+      "sha256": "91bf7cca880821d4f431a9294d562237f2bf6f96795049f1bfbac154388c833c"
+    }
+  ],
+  "bambu_source_commit": "930fe93851afbc76b1c64dd37d8728b6a9afc89c",
+  "ha_source_commit": "a939068e7cb32cfa555a8304ac52f968cccc95f7",
+  "diagnostic_correction": {
+    "old_symbol": "bambu_network_check_cert",
+    "correct_symbol": "bambu_network_update_cert",
+    "previous_missing_symbol_conclusion_valid": false,
+    "source_fixed": true,
+    "native_library_rebuilt": false,
+    "corrected_native_call_executed": false
+  },
+  "printer_settings_changed": false,
+  "print_commands_sent_during_research": 0
+}

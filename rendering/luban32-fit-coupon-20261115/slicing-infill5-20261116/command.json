@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "xvfb-run",
+    "-a",
+    "/home/minpeter/.cache/bambu-studio/2.8.2.61/squashfs-root/bin/bambu-studio",
+    "--datadir",
+    "/home/minpeter/.cache/maru60-coupon-infill5-slicer",
+    "--load-settings",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/slicing/machine.json;/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/slicing-infill5-20261116/process-coupon-infill5.json",
+    "--load-filaments",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/slicing/filament-clear-petg.json",
+    "--arrange",
+    "1",
+    "--orient",
+    "0",
+    "--slice",
+    "0",
+    "--outputdir",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/slicing-infill5-20261116",
+    "--export-3mf",
+    "maru60-luban32-coupon-petg-infill5.gcode.3mf",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/maru60-luban32-coupon-pair.3mf"
+  ],
+  "returncode": 0
+}

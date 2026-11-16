@@ -123,6 +123,17 @@ def main() -> None:
             centre_rib_edges[f"z{z:g}-y{y:g}"] = [round(lo, 4), round(hi, 4)]
     assert [0.0, 8.0] in GEOM["bumpon_pads"]["centres_world"], "Centre bumpon must stay on the housing axis"
 
+    # The former 0.90 mm keyboard-side socket end is now owned by the left
+    # tongue. Probe the actual tall wall above the ramp, away from seam faces.
+    front_end = GEOM["front_joint_open_end"]
+    end_probe = md.Manifold.cube([front_end["end_x_world"] - GEOM["joint_seam_x_world"] - 0.20,
+                                  0.75, 9.70]).translate([GEOM["joint_seam_x_world"] + 0.10,
+                                                          front_end["end_y_world"] - 0.80, 10.20])
+    front_end_coverage = float((left_mf ^ end_probe).volume() / end_probe.volume())
+    front_end_right = float((right_mf ^ end_probe).volume())
+    assert front_end_coverage > 0.999, f"Blue front-joint end is missing material: {front_end_coverage}"
+    assert front_end_right < 0.001, f"Thin orange front-joint end remains: {front_end_right} mm^3"
+
     # -----------------------------------------------------------------------
     # 2. 91-Step Rigid-Body Dovetail Insertion Path & Rib-Confinement Proof
     # -----------------------------------------------------------------------
@@ -536,6 +547,8 @@ def main() -> None:
         "flat_overhangs_over_2mm": {k: len(v) for k, v in flat_overhangs.items()},
         "wrist_mirror_asymmetry_mm3": round(wrist_asymmetry, 5),
         "wrist_centre_rib_edges_mm": centre_rib_edges,
+        "front_joint_end": {"left_coverage_fraction": round(front_end_coverage, 6),
+                            "right_material_mm3": round(front_end_right, 6)},
         "cap_pocket_wall_cover_skirt_side_and_ends": pocket_wall_cover,
         "cap_pocket_and_relief_overlap_above_6p30_mm3": round(orange_overlap, 5),
         "floor_cover_outside_declared_cuts": floor_cover,

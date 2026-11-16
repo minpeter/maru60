@@ -1,0 +1,593 @@
+{
+  "status": "ALL_PASSED",
+  "board": "6095-trimode",
+  "battery_bay": false,
+  "inserts": true,
+  "catch_hardware": "stock",
+  "catch_insert_nominal_installation": [
+    {
+      "hole": "L-BL.1",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    },
+    {
+      "hole": "L-BL.2",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    },
+    {
+      "hole": "L-BR.1",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    },
+    {
+      "hole": "L-BR.2",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    },
+    {
+      "hole": "L-FL.1",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    },
+    {
+      "hole": "L-FL.2",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    },
+    {
+      "hole": "L-FR.1",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    },
+    {
+      "hole": "L-FR.2",
+      "floor_reserve_mm": 0.55,
+      "bore_blocked_mm3": 0.0,
+      "surround_missing_mm3": 0.0,
+      "blind_floor_missing_mm3": 0.0,
+      "tool_blocked_mm3": 0.0
+    }
+  ],
+  "exterior_vs_stock_catches": {
+    "removed_mm3": 320.6951,
+    "added_mm3": 7.45,
+    "changed_face_samples": 1667,
+    "exterior_samples": 0,
+    "exterior_sample_points": []
+  },
+  "battery_bay_geometry": {
+    "probe_blockage_mm3": 29244.8554,
+    "restored_floor_missing_mm3": 0.0
+  },
+  "top_case_pocket": {
+    "seated_overlap_mm3": 0.0007,
+    "lateral_shift_overlap_mm3": {
+      "x-0.10": 0.0007,
+      "x+0.10": 0.0007,
+      "x-0.45": 27.5444,
+      "x+0.45": 27.5444,
+      "y-0.10": 0.0007,
+      "y+0.10": 0.0007,
+      "y-0.45": 259.8047,
+      "y+0.45": 247.093
+    },
+    "rim_top_bearing_on_9p69_floor_mm2": 1776.2,
+    "skirt_lip_contact_mm3": 0.0,
+    "material_outside_rail_outline_mm2": {
+      "z_p_9.99": 0.0,
+      "z_p_19.71": 0.0,
+      "z_p_20.31": 0.0,
+      "z_p_25.01": 0.0,
+      "z_p_30.01": 0.0
+    }
+  },
+  "gasket": {
+    "plate_free_mm3": {
+      "down_0.0": 0.0,
+      "down_0.5": 0.0,
+      "down_1.0": 0.0,
+      "symmetric_seated": 0.0
+    },
+    "cap_flanges_seated_mm3": 0.0,
+    "cap_flanges_bearing_0p10_mm3": 40.2348,
+    "cap_seat_z_p": 11.1,
+    "seat_spacing_mm": 4.8,
+    "upper_recess_depth_mm": 3.39,
+    "lower_recess_depth_mm": 1.41,
+    "symmetric_seated_plate_z_p": 7.95,
+    "symmetric_seated_plate_shift_mm": 0.45,
+    "symmetric_flange_thickness_mm": 1.65,
+    "individual_caps": [
+      {
+        "cap": 1,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 2,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 3,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 4,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 5,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 6,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 7,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 8,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 9,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 10,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 11,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      },
+      {
+        "cap": 12,
+        "seated_mm3": 0.0,
+        "bearing_0p10_mm3": 3.3529,
+        "expected_full_bearing_mm3": 3.3529
+      }
+    ],
+    "mouth_corner_material_mm3": [
+      [
+        0.0014,
+        0.0
+      ]
+    ]
+  },
+  "ball_catches": {
+    "catches": "stock",
+    "strikes_and_tongues_vs_bottom_mm3": 0.0,
+    "catch_bodies_vs_bottom_mm3": 0.0,
+    "catch_bodies_vs_top_case_mm3": 0.0,
+    "catch_bodies_vs_strike_plates_mm3": 0.0,
+    "catch_floor_bearing_mm3": 29.4545,
+    "tongue_tip_past_barrel_axis_mm": 1.75,
+    "barrel_top_under_strike_plate_mm": 0.6,
+    "pilot_depths_mm": [
+      3.55,
+      3.55,
+      3.55,
+      3.55,
+      3.55,
+      3.55,
+      3.55,
+      3.55
+    ],
+    "mounting_axes": [
+      {
+        "hole": "L-BL.1",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      },
+      {
+        "hole": "L-BL.2",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      },
+      {
+        "hole": "L-BR.1",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      },
+      {
+        "hole": "L-BR.2",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      },
+      {
+        "hole": "L-FL.1",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      },
+      {
+        "hole": "L-FL.2",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      },
+      {
+        "hole": "L-FR.1",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      },
+      {
+        "hole": "L-FR.2",
+        "axis_error_mm": 0.0,
+        "bore_blocked_mm3": 0.0
+      }
+    ]
+  },
+  "pcb": {
+    "gh60_pcb_and_usb_free_mm3": {
+      "down_0.0": 0.0,
+      "down_0.8": 0.0,
+      "symmetric_seated": 0.0
+    },
+    "usb_body_to_floor_mm": 0.84,
+    "usb_plug_free_mm3": {
+      "bottom_mm3": 0.0,
+      "top_mm3": 0.0
+    },
+    "usb_body_to_floor_symmetric_seated_mm": 0.39,
+    "usb_plug_side_clearance_mm": 1.2,
+    "other_plugs_free": {
+      "12.35_x+0.3": true,
+      "12.35_x-0.3": true,
+      "13.0": true
+    }
+  },
+  "drop_in_parts": {
+    "filler_overlap_mm3": null,
+    "deco_plate_overlap_mm3": 0.0,
+    "deco_roof_1mm_void_mm3": 0.0,
+    "bumpon_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bumpon_roof_1mm_void_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bumpon_wall_1mm_void_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bumpon_protrusion_mm": 2.0
+  },
+  "weight_plate_screws": [
+    {
+      "plate_xy": [
+        9.45,
+        30.9
+      ],
+      "half": "right",
+      "overlap_mm3_centred_and_shifted": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_top_below_cavity_floor_mm": 4.44,
+      "thread_in_plate_mm": 1.5,
+      "tip_to_plate_outer_face_mm": 1.38,
+      "hole_to_plate_edge_mm": 3.7,
+      "cbore_to_seam_mm": 53.9
+    },
+    {
+      "plate_xy": [
+        39.5,
+        10.8
+      ],
+      "half": "right",
+      "overlap_mm3_centred_and_shifted": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_top_below_cavity_floor_mm": 2.33,
+      "thread_in_plate_mm": 1.5,
+      "tip_to_plate_outer_face_mm": 1.38,
+      "hole_to_plate_edge_mm": 3.8,
+      "cbore_to_seam_mm": 23.78
+    },
+    {
+      "plate_xy": [
+        200.1,
+        10.8
+      ],
+      "half": "left",
+      "overlap_mm3_centred_and_shifted": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_top_below_cavity_floor_mm": 2.33,
+      "thread_in_plate_mm": 1.5,
+      "tip_to_plate_outer_face_mm": 1.38,
+      "hole_to_plate_edge_mm": 3.8,
+      "cbore_to_seam_mm": 36.8
+    },
+    {
+      "plate_xy": [
+        230.15,
+        30.9
+      ],
+      "half": "left",
+      "overlap_mm3_centred_and_shifted": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_top_below_cavity_floor_mm": 4.44,
+      "thread_in_plate_mm": 1.5,
+      "tip_to_plate_outer_face_mm": 1.38,
+      "hole_to_plate_edge_mm": 3.7,
+      "cbore_to_seam_mm": 72.54
+    }
+  ],
+  "desk_plane": {
+    "bottom_min_z": -0.0,
+    "top_case_min_z": -0.0,
+    "wrist_pad_face_area_mm2": 2689.6
+  },
+  "tray_and_base": {
+    "material_outside_base_outline_mm2": {
+      "z_p_20.5013": 0.0,
+      "z_p_22.4513": 0.0,
+      "z_p_26.4513": 0.0,
+      "z_p_30.4513": 0.0
+    },
+    "material_behind_slope_mm3": 0.0,
+    "base_bounds_world": [
+      -141.55,
+      87.65,
+      141.55,
+      188.92
+    ],
+    "expected_base_bounds": [
+      -141.55,
+      87.65,
+      141.55,
+      189.37
+    ],
+    "tray_bottom_bounds_world": [
+      -146.05,
+      83.15,
+      146.05,
+      194.57
+    ],
+    "rail_outline_bounds": [
+      -146.05,
+      83.15,
+      146.05,
+      194.57
+    ],
+    "desk_face_back_edge_print_y": -181.514,
+    "expected_print_y": -181.475
+  },
+  "split_seam": {
+    "seated_compression_rib_bite_mm3": 0.3343,
+    "free_slide_drag_dz_ge_2p0mm_mm3": 0.0002,
+    "max_overlap_outside_compression_ribs_mm3": 0.0004,
+    "dovetail_z_stop_clearance": {
+      "nominal_mm": 0.2,
+      "before_stop_overlap_mm3": 0.0004,
+      "past_stop_overlap_mm3": 1.9932
+    },
+    "desk_face_blind_seam": {
+      "z_probe_mm": 0.4,
+      "left_outside_straight_mm2": 0.0,
+      "right_inside_straight_mm2": 0.0,
+      "contact_band_mm2": 3.45
+    },
+    "joint_glue_line_gaps_mm": {
+      "cross@-30": {
+        "min_mm": 0.2,
+        "max_mm": 0.2
+      },
+      "cross@0": {
+        "min_mm": 0.2,
+        "max_mm": 0.2
+      },
+      "cross@30": {
+        "min_mm": 0.2,
+        "max_mm": 0.2
+      },
+      "back@128.5": {
+        "min_mm": 0.2,
+        "max_mm": 0.2
+      },
+      "front@111": {
+        "min_mm": 0.2,
+        "max_mm": 0.2
+      }
+    },
+    "in_plane_shift_overlap_mm3": {
+      "x+0.3": 18.9382,
+      "x-0.3": 232.0814,
+      "print_y+0.3": 189.2241,
+      "print_y-0.3": 18.5754
+    },
+    "catch_screw_owner": {
+      "BL": [
+        "left",
+        "left"
+      ],
+      "BR": [
+        "left",
+        "right"
+      ],
+      "FL": [
+        "left",
+        "right"
+      ],
+      "FR": [
+        "right",
+        "right"
+      ]
+    }
+  },
+  "usb_slot_x_world": [
+    117.122,
+    131.872
+  ],
+  "usb_slot_section": {
+    "cap_recess_walls_mm": [
+      0.0
+    ],
+    "tunnel_blockage_mm3": 0.0,
+    "back_slope_missing_mm3": 0.0,
+    "matching_lip_corner_rounds": {
+      "-1.0": true,
+      "1.0": true
+    },
+    "arch_corner_missing_mm3": 0.0,
+    "arch_corner_blockage_mm3": 0.0,
+    "port_pocket_blockage_mm3": 0.0,
+    "port_pocket_floor_missing_mm3": 0.0,
+    "port_pocket_oversize_mm3": 0.0,
+    "rail_notch_blockage_mm3": 0.0,
+    "rail_notch_overcut_mm3": 0.0,
+    "bridge_missing_mm3": 0.0,
+    "bridge_to_upper_ceiling_mm": -0.0,
+    "bridge_to_generic_plug_mm": 0.08,
+    "plug_down_0p8_mm3": {
+      "bottom_mm3": 0.0,
+      "top_mm3": 0.0
+    }
+  },
+  "open_ends_material_above_floor_mm3": {
+    "left": 0.0,
+    "right": 0.0
+  },
+  "printability_0p20mm": {
+    "bottom-left": {
+      "islands": 0,
+      "undeclared_overhangs": 0,
+      "usb_bridge_requires_support_mm2": 76.62,
+      "tray_step_cantilever_mm2": 1908.5
+    },
+    "bottom-right": {
+      "islands": 0,
+      "undeclared_overhangs": 0,
+      "usb_bridge_requires_support_mm2": 0.0,
+      "tray_step_cantilever_mm2": 1829.1
+    },
+    "coupon-front-left": {
+      "islands": 0,
+      "undeclared_overhangs": 0,
+      "usb_bridge_requires_support_mm2": 0.0,
+      "tray_step_cantilever_mm2": 590.4
+    },
+    "joint-test-left": {
+      "islands": 0,
+      "undeclared_overhangs": 0,
+      "usb_bridge_requires_support_mm2": 0.0,
+      "tray_step_cantilever_mm2": 0.0
+    },
+    "joint-test-right": {
+      "islands": 0,
+      "undeclared_overhangs": 0,
+      "usb_bridge_requires_support_mm2": 0.0,
+      "tray_step_cantilever_mm2": 0.0
+    }
+  },
+  "input_sha256": {
+    "build/bottom-left-print.stl": "19b47fc2a007733d1e94ffe37fa86001cc831548f393a56280dfc441772c2aad",
+    "build/bottom-left-world.stl": "2942e1e2cbdec6133a2ebe32d9eed1edf3d32e7f55cbd842238baa862fe16680",
+    "build/bottom-right-print.stl": "ee0a1a59bca67865fc2635e787843032f31a68f0ff0100a89016432b3ec678d9",
+    "build/bottom-right-world.stl": "42b8644eac0a76a8e6c5d5e00b3b635475b74c4de50489af7098666cfbef44ed",
+    "build/coupon-front-left-print.stl": "286c44be6d4b9520f449b8cf91fd8343083bac7c9458008fc7073edf51142db6",
+    "build/coupon-front-left-world.stl": "2ac02e349aa678c743e0e5e0313ca25f204135ffa35f7da36f4c7593544f23b8",
+    "build/draft-report.json": "1ca281ba9bb49cdd3656f9d1efaed2be1b287e216e72e0de1c6003be009696e9",
+    "build/joint-test-left-print.stl": "064f1fd4393bc6e81aa905881747ea22c3dada1db61d22a0d3a696b0a1a2d594",
+    "build/joint-test-left-world.stl": "062b58e99ffe6454518bd171bceaf19a04e9df00494eff86ade67e152bfb4b97",
+    "build/joint-test-right-print.stl": "3820223a5fd2f607043108ef6d076608cc1a631c5de83bea2bf263e6db2f43a0",
+    "build/joint-test-right-world.stl": "b4eb4581c00b5acdbd1a5f550a65dd948931bd0c8449042a91fb3f203229b21d",
+    "build/maru60-hhkb-bottomcase-fit-coupon.3mf": "11964e2114a372379d8f44b14f9cdb653154c5c1e4d9414ac482b67106dc4776",
+    "build/maru60-hhkb-bottomcase-joint-test.3mf": "52f87a5b073506a838238fe1a021ff5136d5b43880bbdb5d39699105eee2b767",
+    "build/maru60-hhkb-bottomcase-left.3mf": "dca41301b3a4647e87d738426b3749339ce508a7b9499fabdcc65cbb0dafeb42",
+    "build/maru60-hhkb-bottomcase-right.3mf": "6bbb156c2ec642d6ec0f752e9ce200d44470dec974c0138aedb4a7e57833adc2",
+    "build_bottomcase_draft.py": "ca572efe934a390a62696f7de3730aa8108902f3906e6971ce3d2dcfb1bc2246",
+    "build_topcase_draft.py": "983c291237452700d261a6d795f0c6bbb2f844aa78faaef18d4ec9ec9e0758ae",
+    "dependency-0/coupon-ballcatch-gasket-left.stl": "9387b49fb27ad4823fcf5517e9ec9f7fc7022cf004de81eee7e1e98458ae14a3",
+    "dependency-0/draft-report.json": "2f77d4bd38ddf8d9235ac7fdd3613ba61c1d50bc1dd2b2d8b391da4b954a42f1",
+    "dependency-0/halves-world.3mf": "6d732acd4650dadaef7cd1f0bd7885223bd006734bdb040d314b143fa0be7823",
+    "dependency-0/left-half-print.stl": "4cc3a0fae7a0bef91a2e0cdf46ce7ad3498aa796bac73761841068f885554e15",
+    "dependency-0/maru60-fit-test-coupons.3mf": "66d4193acd32a15b57bd4651a5b3fb32922f39ac5c8cab5fea9f5eb1187da7b1",
+    "dependency-0/maru60-hhkb-left-plate.3mf": "15c1492a4dbc40bc01bc4a7bf8d7f1a04a9f45534013238cccc5f3a90f7b698d",
+    "dependency-0/maru60-hhkb-right-plate.3mf": "18820a817a590f41002d1b646963d933b7f449d4866d311042642e299fc9529d",
+    "dependency-0/right-half-print.stl": "f415e8829dd04f0151d6a2c1aefad86415dfb077608b08e8120b64c16f2a1458",
+    "maru60/__init__.py": "49ec24caa935fc5b5040d7c653ef5fe04b5356b3178780c479036ab8e9499c08",
+    "maru60/exterior.py": "bc565e9bdf78ae6770b2874856703b07a93e5b9e012a9968bab4d557680170d8",
+    "maru60/frames.py": "3906e5f54949fe00fa3b04d1f5fde7b3caa35405fd374a6d7a27cc5ef9b5b1d8",
+    "maru60/mesh_io.py": "0375ad0531b7757974cf3b097364d56599244457fe9c24c8c33f14794841389e",
+    "maru60/paths.py": "21f5fc7b5247fff5d2ea2103959a032e1eec6a201edca2df7786dfd066883ead",
+    "maru60/pipeline.py": "a6977edb57cef02b7217e8a02eaec6c293c89d748879ec776fa8989b67a1ad61",
+    "maru60/provenance.py": "7fca2fc54c50aaac5f464214c2a566d2af195299bad722ac711a29651d2aa25b",
+    "rule60_spec.py": "327ca5c513663eaef8b643a7c4d003304a26a8778f8a6111623b3cbea866fc19",
+    "spec/boards.json": "64f89606713cd0f621bc42168daf565c44f471544addb3b2d85b05a94af88a0e",
+    "spec/rule60-v3-outlines.json": "acff832b570715bb261defe752e226e86c554d629dbe344b42f0eb93674bee97",
+    "spec/rule60-v3.json": "9a52ba2af1538ab49b29fcd6ad574788091bf6edc169e88b2afbd3691f9e07ae",
+    "verify_bottomcase.py": "b0ec7bafc89dab0bfa4e6163698234bdd48b8e16d8b76035c17cad1eeab84425",
+    "verify_topcase.py": "34442cbbb9a8057f7ad8fe5a8f7e9ee5339bb30b237e4c05a78acf4f9c5f7b82"
+  }
+}

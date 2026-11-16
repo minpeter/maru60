@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<style>
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+button{font:14px var(--font-sans);padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);color:var(--foreground);cursor:pointer}
+button[aria-pressed="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+img{display:block;width:100%;height:auto;border-radius:var(--radius)}.hidden{display:none}
+p{font:14px/1.6 var(--font-sans);color:var(--foreground);margin:0 0 12px}
+details{margin-top:14px}summary{font:14px var(--font-sans);cursor:pointer;margin-bottom:10px}
+.note{color:var(--muted-foreground);font-size:13px;margin-top:12px}
+</style>
+<p><strong>v7.16 · 맨 위의 얇은 끝벽을 파란 반쪽으로 연결</strong></p>
+<div class="controls"><button id="after-button" aria-pressed="true" onclick="show('after')">수정 후</button><button id="before-button" aria-pressed="false" onclick="show('before')">수정 전</button></div>
+<img id="after" src="/home/minpeter/github.com/minpeter/maru60/rendering/v7_16_6095_stock_inserts/two-tone-detail.png" alt="수정 후: 맨 위의 얇은 주황색 끝벽이 없어지고 파란색 반쪽이 벽 끝까지 이어짐">
+<img id="before" class="hidden" src="/home/minpeter/github.com/minpeter/maru60/rendering/v7_15_6095_stock_inserts/two-tone-detail.png" alt="수정 전: 맨 위 짜맞춤 머리를 주황색의 얇은 끝벽이 감쌈">
+<p class="note">아래 두 짜맞춤은 유지했습니다. 새 좌우 반쪽을 한 쌍으로 사용합니다.</p>
+<details><summary>전체 하우징에서 수정 위치 보기</summary><img src="/home/minpeter/github.com/minpeter/maru60/rendering/v7_16_6095_stock_inserts/overview-marked.png" alt="수정 부위를 표시한 v7.16 전체 하부 렌더"></details>
+<script>function show(mode){for(const m of ['after','before']){document.getElementById(m).classList.toggle('hidden',m!==mode);document.getElementById(m+'-button').setAttribute('aria-pressed',m===mode)}}</script>
+</html>

@@ -110,6 +110,10 @@ JOINTS_SPEC = [
     ("WristMidJoint",        JOINT_YC["WristMidJoint"], 5.20, 6.60, 6.0, 4.0, 22.0, 4.8, 0.55),
     ("FrontBezelWallJoint",  JOINT_YC["FrontBezelWallJoint"], 5.00, 6.40, 6.0, 4.0, 22.0, 4.8, 0.55),
 ]
+# The front-bezel socket used to leave only 0.90 mm between its head (Y=81.90)
+# and the inner case wall (Y=82.80). Let the blue/left tongue finish that edge;
+# keep its wrist-side dovetail flank and ramp, and open only the keyboard-side end.
+FRONT_JOINT_OPEN_END_Y = round(WRIST_D + FRONT_WALL, 3)
 # Staggered split: wrist rest, front bezel and keycap opening split at MAIN_SEAM_X; the back bezel
 # runs on in the LeftHalf to the centre of the back strike on the +X side (the stock back-left, BL, in the underside
 # view), so the stock strike plate (2 x M2 at 13.0 mm pitch) bridges the back seam with one screw in each half, and the
@@ -152,7 +156,7 @@ LUBAN_CATCH_Z = round(LUBAN_STRIKE_Z + LUBAN["assembled_height"], 3)
 LUBAN_BORE_DEPTH = 3.20  # CANOT L3 + 0.2 well, both cases (1.80 mm top skin left over the upper bores)
 LUBAN_WALL_OFFSET = round(0.17 + LUBAN["catch"]["width"] / 2, 3)  # Hardware centre line from the inner skirt wall:
                         # its outer side 0.02 inside the bottom-case rail face, its inner side clear of the plate edge
-LUBAN_POCKET_HALF_W = LUBAN_WALL_OFFSET  # The pocket widens inward only; its skirt side runs on the inner skirt wall
+LUBAN_POCKET_HALF_W = LUBAN_WALL_OFFSET  # Skirt-side pocket contour; the inward side opens into the keycap opening
 LUBAN_KEY_Z0 = 2.80      # Back-seam key underside: 0.8 shorter, keeping 1.3 mm round the U-BL.2 insert past its notch
 
 
@@ -165,9 +169,13 @@ def strike_centers_p(*, purchased: bool = False, luban: bool = False) -> list[tu
 
 
 def catch_screw_axes_p(sx: float, sy: float, *, purchased: bool = False, luban: bool = False) -> list[tuple[float, float]]:
-    """Lower catch ears align with the skirt-side lobes of the upper strike pocket, not its 13 mm screw pitch."""
-    dx = LUBAN["catch"]["screw_pitch"] / 2 if luban else 12.5 if purchased else STRIKE_PLATE_HALF_LEN + STRIKE_LOBE_REACH - STRIKE_LOBE_R
-    dy = 0.0 if purchased or luban else (1.0 if sy > 50.0 else -1.0) * (STRIKE_POCKET_HALF_W - STRIKE_LOBE_R)
+    """Lower mounting row is centred on the catch/strike axis (owner, 2026-11-15).
+
+    Stock pitch remains the photo-derived 25.5 mm. Upper-pocket relief lobes do not locate these holes;
+    using their centres previously introduced an incorrect 1.575 mm outward offset at all four sites.
+    """
+    dx = LUBAN["catch"]["screw_pitch"] / 2 if luban else 12.5 if purchased else spec.value("ball_catch.catch_body")["screw_pitch"] / 2
+    dy = 0.0 if purchased or luban else spec.value("ball_catch.catch_screw_row_offset_y")
     return [(round(sx + sign * dx, 3), round(sy + dy, 3)) for sign in (-1.0, 1.0)]
 
 
@@ -342,6 +350,18 @@ def strike_pocket_poly(sx_p: float, sy_p: float, skirt_sign: float,
     return sg.Polygon([(x + sx_p, y + sy_p) for x, y in shape.exterior.coords[:-1]])
 
 
+def luban_strike_pocket_poly(sx_p: float, sy_p: float, skirt_sign: float) -> sg.Polygon:
+    """Keep the skirt-side lobes, but open the strike seat into the case interior."""
+    pocket = strike_pocket_poly(sx_p, sy_p, skirt_sign, half_width=LUBAN_POCKET_HALF_W)
+    half_length = STRIKE_PLATE_HALF_LEN + STRIKE_END_WALL_GAP
+    # The printed coupon left a 1.30 mm high lip between the 5.00 mm strike
+    # seat and the 6.30 mm plate relief. Carry the seat's central opening all
+    # the way into the existing keycap void, for both front and rear strikes.
+    inward_y = OPENING_P[3] - 0.5 if skirt_sign > 0 else OPENING_P[1] + 0.5
+    y0, y1 = sorted((sy_p, inward_y))
+    return pocket.union(sg.box(sx_p - half_length, y0, sx_p + half_length, y1))
+
+
 def tongue_ramp_z(x: float, z_tongue: float, proj: float) -> float:
     """Z_p of the self-supporting print ramp under a tongue at X: (0.8, z_tongue - 0.5) to (proj + 0.6, z_tongue + proj - 0.2).
     The tongue keeps the material above it; the socket fill (step 15b) rises to it less `JOINT_Z_CLEAR`."""
@@ -509,7 +529,7 @@ def build_halves(board_id: str, *, inserts: bool = False, strike_inserts: bool =
     #    pilots (Ø1.8 mm, `STRIKE_PILOT_DEPTH` past the pocket floor).
     strikes = strike_centers_p(purchased=purchased_catches, luban=luban_catches)
     pockets = unary_union([sg.Polygon([pw(x, y) for x, y in
-                           (strike_pocket_poly(sx, sy, 1.0 if sy > 50.0 else -1.0, half_width=LUBAN_POCKET_HALF_W) if luban_catches else
+                           (luban_strike_pocket_poly(sx, sy, 1.0 if sy > 50.0 else -1.0) if luban_catches else
                             strike_pocket_poly(sx, sy, 1.0 if sy > 50.0 else -1.0, half_width=4.3) if sculpted_catches else
                             sg.box(sx-16.1, sy-4.3, sx+16.1, sy+4.3) if purchased_catches else
                             strike_pocket_poly(sx, sy, 1.0 if sy > 50.0 else -1.0)).exterior.coords[:-1]])
@@ -625,6 +645,13 @@ def build_halves(board_id: str, *, inserts: bool = False, strike_inserts: bool =
         sock_poly = sa.translate(dovetail_poly(yc, nh, hh, proj, clear=JOINT_CLEAR, neck_taper=taper), xoff=MAIN_SEAM_X)
         male_poly = sa.translate(dovetail_poly(yc, nh, hh, proj, neck_taper=taper), xoff=MAIN_SEAM_X)
         rib_polys = [sa.translate(p, xoff=MAIN_SEAM_X) for p in socket_rib_polys(yc, nh, hh, proj, taper)]
+        if jname == "FrontBezelWallJoint":
+            # Transfer the thin keyboard-side socket end to the tongue. Stop at
+            # the existing inner wall so the stock bottom-case seat stays intact.
+            open_end = sg.box(MAIN_SEAM_X - 2.0, yc, MAIN_SEAM_X + proj, FRONT_JOINT_OPEN_END_Y)
+            male_poly = male_poly.union(open_end)
+            sock_poly = sock_poly.union(open_end)
+            rib_polys = rib_polys[:1]  # wrist-side compression flank only
         assert sock_poly.is_valid and male_poly.is_valid and all(p.is_valid for p in rib_polys), jname
         z_base, x_end = round(z_stop - 0.3, 3), round(proj + 0.5, 3)
         x_start = 0.8 + (z_base + JOINT_Z_CLEAR - tongue_ramp_z(0.8, z_tongue, proj)) / ((proj + 0.3) / (proj - 0.2))
@@ -793,7 +820,7 @@ def main() -> None:
     )
 
     report = {
-        "version": "v7.15-centred-joint-axis",
+        "version": "v7.16-blue-front-joint-end",
         "generator": "manifold3d mesh CSG (build_topcase_draft.py) + 28px/mm gasket metrology",
         "inserts": use_inserts,
         "strike_inserts": use_inserts,
@@ -807,6 +834,7 @@ def main() -> None:
             "bore_d": CANOT_INSERT["hole_d"] if use_inserts else 1.8,
             "centre_from_inner_skirt_wall": LUBAN_WALL_OFFSET,
             "pocket_half_width": LUBAN_POCKET_HALF_W,
+            "strike_inner_edge": "open to keycap opening at strike seat height",
             "back_key_underside_zp": LUBAN_KEY_Z0,
             "status": "widths assumed (spec ball_catch.luban32); caliper the purchased parts before printing",
         } if luban else None,
@@ -887,6 +915,10 @@ def main() -> None:
             "strike_plate_mm": {k: strike_hw[k] for k in ("length", "width", "thickness")},
             "joint_yc_world": JOINT_YC,
             "joint_seam_x_world": MAIN_SEAM_X,
+            "front_joint_open_end": {"name": "FrontBezelWallJoint", "owner": "LeftHalf",
+                                     "end_y_world": FRONT_JOINT_OPEN_END_Y,
+                                     "end_x_world": round(MAIN_SEAM_X + JOINTS_SPEC[-1][4], 3),
+                                     "compression_flank": "wrist-side only"},
             "back_seam": {
                 "x_world": BACK_SEAM_X,
                 "gap": BACK_SEAM_GAP,

@@ -1,0 +1,157 @@
+{
+  "board": "6095-trimode",
+  "catches": "stock",
+  "inserts": true,
+  "z_p": {
+    "rim_top": 9.69,
+    "cap_seat": 11.1,
+    "catch_top": 7.6,
+    "catch_floor": 15.3,
+    "cavity_floor": 18.2,
+    "bay_floor": null,
+    "lip": 20.01,
+    "desk_at_y0": 11.711882,
+    "desk_tan": 0.105104235
+  },
+  "sites": [
+    {
+      "name": "BL",
+      "body_reference_xy": [
+        53.1,
+        190.57
+      ],
+      "skirt": 1.0,
+      "outer_y": 194.57,
+      "pilots": [
+        {
+          "world": [
+            65.85,
+            192.145
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        },
+        {
+          "world": [
+            40.35,
+            192.145
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        }
+      ],
+      "center_to_outer_face_mm": 2.425,
+      "preinsert_bore_edge_to_outer_face_mm": 0.825,
+      "nominal_insert_od_edge_to_outer_face_mm": 0.675,
+      "screw_row_outward_offset_mm": 1.575,
+      "screw_pitch_mm": 25.5
+    },
+    {
+      "name": "BR",
+      "body_reference_xy": [
+        -53.75,
+        190.42
+      ],
+      "skirt": 1.0,
+      "outer_y": 194.57,
+      "pilots": [
+        {
+          "world": [
+            -41.0,
+            191.995
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        },
+        {
+          "world": [
+            -66.5,
+            191.995
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        }
+      ],
+      "center_to_outer_face_mm": 2.575,
+      "preinsert_bore_edge_to_outer_face_mm": 0.975,
+      "nominal_insert_od_edge_to_outer_face_mm": 0.825,
+      "screw_row_outward_offset_mm": 1.575,
+      "screw_pitch_mm": 25.5
+    },
+    {
+      "name": "FL",
+      "body_reference_xy": [
+        52.73,
+        87.26
+      ],
+      "skirt": -1.0,
+      "outer_y": 83.15,
+      "pilots": [
+        {
+          "world": [
+            65.48,
+            85.685
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        },
+        {
+          "world": [
+            39.98,
+            85.685
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        }
+      ],
+      "center_to_outer_face_mm": 2.535,
+      "preinsert_bore_edge_to_outer_face_mm": 0.935,
+      "nominal_insert_od_edge_to_outer_face_mm": 0.785,
+      "screw_row_outward_offset_mm": 1.575,
+      "screw_pitch_mm": 25.5
+    },
+    {
+      "name": "FR",
+      "body_reference_xy": [
+        -53.33,
+        87.26
+      ],
+      "skirt": -1.0,
+      "outer_y": 83.15,
+      "pilots": [
+        {
+          "world": [
+            -40.58,
+            85.685
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        },
+        {
+          "world": [
+            -66.08,
+            85.685
+          ],
+          "depth": 3.55,
+          "diameter": 3.2
+        }
+      ],
+      "center_to_outer_face_mm": 2.535,
+      "preinsert_bore_edge_to_outer_face_mm": 0.935,
+      "nominal_insert_od_edge_to_outer_face_mm": 0.785,
+      "screw_row_outward_offset_mm": 1.575,
+      "screw_pitch_mm": 25.5
+    }
+  ],
+  "nominal_body_envelope_mm": [
+    31.8,
+    6.7,
+    7.7
+  ],
+  "hardware_note": "Envelope is photo-derived, not a measured solid model. Screw axes are the current CAD design.",
+  "shell_unchanged": true,
+  "input_sha256": {
+    "build/6095-trimode/canot-inserts/no-battery-bay/bottomcase/bottom-left-world.stl": "c581e7db7f1a0a501798f258de3e1a58c8c1e444a8fcf72b26dcd54181f2e069",
+    "build/6095-trimode/canot-inserts/no-battery-bay/bottomcase/bottom-right-world.stl": "a14e161d5967a7c201f273f3fa7ea9990794622673a8cb96db22bdfeedb7a482"
+  }
+}

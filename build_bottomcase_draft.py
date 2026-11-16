@@ -14,7 +14,8 @@ geometry comes from the parts it mates with, plus the owner's photos IMG_0462-04
   - The long rails carry the 6 gasket tabs: one open recess per tab whose floor holds the cap bottom flanges at
     `CAP_SEAT_ZP` (6.30 top-case seat + compressed caps + 1.5 plate), and a through notch per ball catch below the
     top-case strike pocket. The catch barrels rise past the rim top into that pocket: with the catch flush the balls
-    would sit below the 12.7 strike-tongue tip; the stock pocket's end walls and screw-head lobes fit a raised catch.
+    would sit below the 12.7 strike-tongue tip. Mounting screws share the catch/strike centreline (owner, 2026-11-15);
+    the upper pocket's relief lobes do not set the lower screw positions.
   - Cavity floor under the MX stack (plate top 7.50, PCB top 12.50); 140 x 45 battery bay, 4.69 deep as the stock bay
     (owner caliper; published 4.5), at the back, back decoration plate recess (INKC drawing) on the underside with four
     counterbored M2 holes from the cavity to screw the steel plate on as the stock case does, USB-C slot under the
@@ -58,11 +59,12 @@ Z_RIM_TOP = top.Z_FLOOR  # Rim top bears on the top-case pocket floor (9.69)
 PLATE_EDGE_CLEAR = 0.50  # Rail inner faces from the INKC 6095(gas) plate body edge (body Y)
 # Gasket caps: top flange on the 6.30 top-case seat, PC plate, bottom flange on this seat. A seat 0.51 below the rim
 # (3.90 seat gap) printed 0.7-0.9 deep and over-squeezed the caps, pushing the assembled case open against the stock
-# catches; the stock case reads 1.2-1.5 (owner caliper, 2026-11-10). `CAP_SEAT_RELIEF` sets the seat 1.05 below the rim
-# (4.44 gap), which should print about 1.3 deep, inside the stock range.
-CAP_SEAT_RELIEF = 0.54
+# catches; the stock case reads 1.2-1.5 (owner caliper, 2026-11-10). The next seat was 1.05 below the rim (4.44 gap).
+# Owner request, 2026-11-14: deepen all six lower recesses by 0.36 for a 4.80 assembled gap; keep the upper seat and
+# mating rim unchanged. The lower seat is now 1.41 below the rim. This is a design dimension, not a print measurement.
+CAP_SEAT_RELIEF = 0.90
 CAP_SEAT_ZP = round(top.Z_PLATE + spec.value("plate.thickness") + spec.value("gasket.top_flange_compressed")
-                    + CAP_SEAT_RELIEF, 2)  # 10.74
+                    + CAP_SEAT_RELIEF, 2)  # 11.10
 CAP_REACH = round(top.CAP_FOOT_L / 2 + top.CAP_CLEAR - top.CAP_INSET, 3)  # Recess end past the tab end (1.55), as top
 CAP_SIDE = round(top.CAP_FOOT_W / 2 + top.CAP_CLEAR, 3)  # Recess skirt side from the cap centreline (2.65), as top
 CAP_MOUTH_R = 0.50      # Round the closed end of the USB-side cap entry, preserving the flat bearing seat and its height
@@ -501,6 +503,8 @@ def build(board: str, *, battery_bay: bool = True, inserts: bool = False, catch_
     }
     report["inserts"] = inserts
     report["catch_hardware"] = "luban32" if luban_catches else "stock"
+    if not (luban_catches or purchased_catches):
+        report["catch_mount_revision"] = "20261115-stock-centered"
     report["catch_insert_trial"] = (
         {
             "hole_d": top.CANOT_INSERT["hole_d"],

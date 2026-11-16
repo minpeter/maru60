@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font-family:var(--font-sans)}
+img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+[hidden]{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 9px}
+button{font:inherit;font-size:13px;padding:8px 12px;color:var(--foreground);background:var(--secondary);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--primary)}
+p{font-size:13px;line-height:1.6;color:var(--muted-foreground);margin:10px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.metric{padding:16px;background:var(--card);border-radius:var(--radius)}
+.metric small{display:block;color:var(--muted-foreground);font-size:12px}.metric b{font-size:18px;font-variant-numeric:tabular-nums}
+@media(max-width:450px){.metrics{grid-template-columns:1fr}.metric{display:flex;justify-content:space-between;align-items:center}.metric b{font-size:17px}}
+</style>
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-centered-20261115/overview-marked.png" alt="수정 후 하판 전체. 네 볼캐치 자리의 나사 8개를 중앙 정렬">
+<div class="tabs" role="group" aria-label="수정 전후 비교">
+<button data-view="after" aria-pressed="true">수정 후 · 중앙</button><button data-view="before" aria-pressed="false">수정 전 · 외곽</button><button data-view="detail" aria-pressed="false">수정 후 · 비스듬히</button>
+</div>
+<img data-image="after" src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-centered-20261115/after-marked.png" alt="수정 후 나사열이 볼캐치 중심선과 일치. 구멍 끝에서 바깥면까지 2.4 mm">
+<img data-image="before" src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-centered-20261115/before-marked.png" alt="수정 전 나사열은 바깥쪽으로 1.575 mm 편심" hidden>
+<img data-image="detail" src="/home/minpeter/github.com/minpeter/maru60/rendering/bottom-catch-centered-20261115/detail.png" alt="중앙으로 옮긴 나사와 인서트의 경사 렌더" hidden>
+<div class="metrics">
+<div class="metric"><small>외곽 편심</small><b>1.575 → 0 mm</b></div>
+<div class="metric"><small>BL 구멍 끝 → 바깥면</small><b>0.825 → 2.400 mm</b></div>
+<div class="metric"><small>나사 사이 간격</small><b>25.50 mm</b></div>
+</div>
+<p>정품 나사열이 중앙이라는 사용자 확인을 반영했어. 네 곳 모두 나사 2개씩 안쪽으로 1.575 mm 옮겼고, 금색은 CANOT 인서트의 기준 외형이야. 전체 하판과 확대 장면은 수정된 CAD를 llm-labs GPU로 렌더링했어.</p>
+<script>document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));document.querySelectorAll('[data-image]').forEach(i=>i.hidden=i.dataset.image!==b.dataset.view)});</script></html>

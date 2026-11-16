@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{font-family:var(--font-sans);color:var(--foreground)}*{box-sizing:border-box}body{margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}button{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);color:var(--foreground);cursor:pointer}
+button[aria-selected="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+figure{margin:0}img{display:block;width:100%;height:auto;border-radius:var(--radius)}[hidden]{display:none!important}
+figcaption{font-size:13px;line-height:1.7;color:var(--muted-foreground);margin:8px 0 0}
+</style></head><body>
+<div class="tabs" role="tablist" aria-label="턱 제거 전후">
+<button role="tab" id="tab-after" aria-selected="true" aria-controls="after" type="button">수정 후</button>
+<button role="tab" id="tab-before" aria-selected="false" aria-controls="before" type="button">수정 전 · 주황색 턱</button>
+<button role="tab" id="tab-section" aria-selected="false" aria-controls="section" type="button">제거 부위 단면</button>
+</div>
+<figure role="tabpanel" id="after" aria-labelledby="tab-after">
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-no-inner-lip-20261116/upper-no-inner-lip.png" alt="안쪽 턱을 제거하여 금속 받침면이 내부 개구부로 이어지는 수정 상판 쿠폰">
+<figcaption>안쪽 턱을 제거해 포켓 바닥이 내부 개구부까지 같은 높이로 이어져. 양끝의 지지부는 유지했어.</figcaption>
+</figure>
+<figure role="tabpanel" id="before" aria-labelledby="tab-before" hidden>
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-upper-lip-inspection-20261116/upper-lip-highlight.png" alt="수정 전 상판: 금속을 막던 안쪽 턱을 주황색으로 표시">
+<figcaption>출력했던 원본 형상. 주황색으로 표시된 안쪽 가장자리에서 금속이 걸렸어.</figcaption>
+</figure>
+<figure role="tabpanel" id="section" aria-labelledby="tab-section" hidden>
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-no-inner-lip-20261116/section-change.svg" alt="수정된 중앙 단면과 제거된 1.3 mm 턱 영역">
+<figcaption>수정 전후의 실제 중앙 단면을 겹쳤어. 주황색이 제거된 재료이고, 파란 선이 수정된 금속 받침면이야.</figcaption>
+</figure>
+<script>
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function select(button){for(const tab of tabs){const active=tab===button;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;}}
+tabs.forEach((tab,i)=>{tab.tabIndex=i===0?0:-1;tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;select(tabs[n]);tabs[n].focus();});});
+</script></body></html>

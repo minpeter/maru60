@@ -88,15 +88,21 @@ def main() -> None:
     assert lip_contact < 0.01, f"Bottom case touches the top-case skirt lip: {lip_contact} mm^3"
     assert max(outside_rails.values()) < 0.01, f"Material outside the rail outline (outer step): {outside_rails}"
 
-    # 3. Gasket plate and caps: the plate floats free seated and 1.0 mm down; the 12 cap bottom flanges (`gasket.cap_free`
-    #    pushed fully onto the tab ends, compressed to 9.00..CAP_SEAT_ZP) clear every wall and bear on the recess floors.
+    # 3. Preserve the original plate travel witnesses relative to top.Z_PLATE. Also check a nominal seated pose
+    #    with equal top/bottom gasket flanges; this is a geometric reference, not a silicone-force simulation.
+    #    The 12 bottom flanges clear every wall and bear on the recess floors at that pose.
     plate_t = spec.value("plate.thickness")
+    upper_seat = TOP_REPORT["calibrated_z_stack_mm"]["Z_gasket_trough_floor"]
+    seat_gap = round(Z["cap_seat"] - upper_seat, 6)
+    seated_plate_z = round(upper_seat + (seat_gap - plate_t) / 2, 6)
+    seated_plate_shift = round(seated_plate_z - top.Z_PLATE, 6)
     plate = md.CrossSection([plate_gas_world(PLATE_FRAME)]).extrude(plate_t).translate([0.0, 0.0, top.Z_PLATE])
     plate_free = {f"down_{d:.1f}": vol(plate.translate([0.0, 0.0, d]) ^ bottom) for d in (0.0, 0.5, 1.0)}
+    plate_free["symmetric_seated"] = vol(plate.translate([0.0, 0.0, seated_plate_shift]) ^ bottom)
     assert max(plate_free.values()) < 0.01, plate_free
     caps_plan = [orient(sg.Polygon([top.pw(x, y) for x, y in pts])) for pts in spec.gasket_outlines_plate()]
-    z_flange = top.Z_PLATE + plate_t
-    flange = bc.CAP_SEAT_ZP - z_flange  # bottom flange down to the seat, with the plate held at the top-case Z_PLATE
+    z_flange = seated_plate_z + plate_t
+    flange = Z["cap_seat"] - z_flange
     caps = md.Manifold()
     cap_checks = []
     for i, ring in enumerate(caps_plan, 1):
@@ -148,6 +154,25 @@ def main() -> None:
     body = luban["catch"] if luban else spec.value("ball_catch.catch_body")
     tx, ty, tz = spec.value("ball_catch.strike_tongue")
     z_sp = z_strike + sp["thickness"]
+    # Locate the mounting holes independently from the generator: the owner confirms the stock screw row
+    # shares the upper strike centreline. A centred body envelope alone previously missed offset bores.
+    # Check both report coordinates and actual exported mesh voids; do not call catch_screw_axes_p here.
+    mounting_axes = []
+    assert len(REPORT["catches"]) == len(TOP_GEOM["strike_centers_plate_frame"]) == 4
+    for (sxp, syp), site in zip(TOP_GEOM["strike_centers_plate_frame"], REPORT["catches"]):
+        expected = [[sxp - body["screw_pitch"] / 2, syp], [sxp + body["screw_pitch"] / 2, syp]]
+        assert len(site["screws_p"]) == len(site["pilots"]) == 2, site["name"]
+        error = float(np.max(np.abs(np.asarray(site["screws_p"]) - np.asarray(expected))))
+        assert error < 1e-6, ("Catch mounting row/pitch does not match the upper strike axis", site["name"], error)
+        for idx, ((xp, yp), pilot) in enumerate(zip(expected, site["pilots"]), 1):
+            xw, yw = top.pw(xp, yp)
+            assert np.allclose(pilot["world"], [xw, yw], atol=1e-6, rtol=0), (site["name"], pilot)
+            probe = md.Manifold.cylinder(pilot["depth"] - 0.04, pilot["diameter"] / 2 - 0.03,
+                                        circular_segments=96).translate([xw, yw, Z["catch_floor"] + 0.02])
+            blocked = vol(probe ^ bottom)
+            assert blocked < 0.001, ("Centred mounting bore blocked in exported mesh", site["name"], idx, blocked)
+            mounting_axes.append({"hole": f"L-{site['name']}.{idx}", "axis_error_mm": round(error, 6),
+                                  "bore_blocked_mm3": blocked})
     strikes, tongues, catches = md.Manifold(), md.Manifold(), md.Manifold()
     for sxp, syp in TOP_GEOM["strike_centers_plate_frame"]:
         x, y = top.pw(sxp, syp)
@@ -174,6 +199,7 @@ def main() -> None:
         "tongue_tip_past_barrel_axis_mm": None if luban else round(z_sp + tz - (Z["catch_top"] + body["width"] / 2), 2),
         "barrel_top_under_strike_plate_mm": round(Z["catch_top"] - z_sp, 2),
         "pilot_depths_mm": [p["depth"] for c in REPORT["catches"] for p in c["pilots"]],
+        "mounting_axes": mounting_axes,
     }
     if luban:  # the photo-derived stock gauge sits 0.02 mm into the plate edge at the front catches; not re-judged
         catch_gauge["catch_bodies_vs_gasket_plate_mm3"] = max(vol(catches ^ plate.translate([0.0, 0.0, d]))
@@ -253,6 +279,7 @@ def main() -> None:
     pcb = box(wx0, wy0, wx1, wy1, z_pcb, z_pcb + 1.6) + box(wx0 + 1.0, wy0 + 1.0, wx1 - 1.0, wy1 - 1.0, z_pcb, z_pcb + 3.6)
     usb = box(ux0, uy0, ux1, uy1, z_pcb + 1.6, z_pcb + 1.6 + 3.26)
     pcb_free = {f"down_{d:.1f}": vol((pcb + usb).translate([0.0, 0.0, d]) ^ bottom) for d in (0.0, 0.8)}
+    pcb_free["symmetric_seated"] = vol((pcb + usb).translate([0.0, 0.0, seated_plate_shift]) ^ bottom)
     assert max(pcb_free.values()) < 0.01, pcb_free
     zc = z_pcb + 1.6 + 1.63
     usb_xw = top.pw(usb_xp, 0.0)[0]
@@ -674,9 +701,16 @@ def main() -> None:
                             "material_outside_rail_outline_mm2": outside_rails},
         "gasket": {"plate_free_mm3": plate_free, "cap_flanges_seated_mm3": caps_seated,
                    "cap_flanges_bearing_0p10_mm3": caps_bear, "cap_seat_z_p": Z["cap_seat"],
+                   "seat_spacing_mm": seat_gap,
+                   "upper_recess_depth_mm": round(Z["rim_top"] - upper_seat, 6),
+                   "lower_recess_depth_mm": round(Z["cap_seat"] - Z["rim_top"], 6),
+                   "symmetric_seated_plate_z_p": seated_plate_z,
+                   "symmetric_seated_plate_shift_mm": seated_plate_shift,
+                   "symmetric_flange_thickness_mm": round(flange, 6),
                    "individual_caps": cap_checks, "mouth_corner_material_mm3": mouth_material},
         "ball_catches": catch_gauge,
         "pcb": {"gh60_pcb_and_usb_free_mm3": pcb_free, "usb_body_to_floor_mm": floor_gap, "usb_plug_free_mm3": plug_free,
+                "usb_body_to_floor_symmetric_seated_mm": round(floor_gap - seated_plate_shift, 6),
                 "usb_plug_side_clearance_mm": round((notch["width"] - 12.35) / 2, 3), "other_plugs_free": plug_reported},
         "drop_in_parts": fits,
         "weight_plate_screws": screw_report,

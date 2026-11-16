@@ -1,0 +1,13 @@
+00:00.404  cycles           | WARNING CUEW initialization failed: Error opening the library
+hipshim: device 0 compute capability major 8 reported as 10
+/home/minpeter/renders/maru60-gasket-seat-section-20261114/render.py:36: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+/home/minpeter/renders/maru60-gasket-seat-section-20261114/render.py:44: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+Info: Saved as "gasket-seat-section.blend"
+GPU_RENDER_START [{'name': 'AMD Ryzen Threadripper PRO 3945WX 12-Cores', 'type': 'CPU', 'enabled': False}, {'name': 'AMD Radeon RX 570 Series', 'type': 'HIP', 'enabled': True}]
+00:10.199  render           | Saved: '/home/minpeter/renders/maru60-gasket-seat-section-20261114/section-raw.png'
+GPU_RENDER_COMPLETE
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

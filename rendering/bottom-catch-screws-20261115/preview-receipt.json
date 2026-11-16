@@ -1,0 +1,35 @@
+{
+  "devices": [
+    {
+      "name": "AMD Ryzen Threadripper PRO 3945WX 12-Cores",
+      "type": "CPU",
+      "use": false
+    },
+    {
+      "name": "AMD Radeon RX 570 Series",
+      "type": "HIP",
+      "use": true
+    }
+  ],
+  "backend": "HIP",
+  "device": "GPU",
+  "blender": "5.2.2 LTS",
+  "samples": 24,
+  "renders": [
+    {
+      "image": "overview-preview.png",
+      "seconds": 3.84,
+      "sha256": "28e1fe28f1c0e8e0d688b7f6c39cd79f3db9839ac85342463ca6cdd7f0af28dc"
+    },
+    {
+      "image": "plan-preview.png",
+      "seconds": 3.46,
+      "sha256": "5688d297c0d5020f35e1b854cadd743a10fd3448dc915dfb03c8b1d12b56c7da"
+    }
+  ],
+  "input_hashes": {
+    "render.py": "78270cb46265d0212190334f8208f029b454eb31b6e534d8bbe089e5c2400e77",
+    "shell-meshes.json": "71fd319e1787cbaab4870164935f3b6ea7417d013413746ed45fbe7f743809be",
+    "geometry.json": "45c3d9cbd0153bfc07ec88bea32e566b2ac683c5cf4b28fdace715a3777276f8"
+  }
+}

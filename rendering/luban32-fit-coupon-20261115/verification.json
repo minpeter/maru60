@@ -1,0 +1,214 @@
+{
+  "board": "6095-trimode",
+  "catch": "luban32",
+  "site": "FR",
+  "geometry": "exact cropped case solids, no thickening",
+  "assembled_seat_spacing_mm": 11.0,
+  "insert": {
+    "hole_d": 3.2,
+    "outer_d": 3.5,
+    "length": 3.0,
+    "bl2_recess": 0.35,
+    "depth": 3.2,
+    "required_count": 4
+  },
+  "hardware_spec": {
+    "catch": {
+      "length": 31.6,
+      "width": 7.2,
+      "height": 9.0,
+      "barrel_length": 20.6,
+      "ear_thickness": 2.0,
+      "screw_pitch": 25.0
+    },
+    "strike": {
+      "length": 18.0,
+      "width": 7.2,
+      "thickness": 2.0,
+      "screw_pitch": 11.0
+    },
+    "assembled_height": 11.0,
+    "screw": "M2",
+    "hole_d": 3.2
+  },
+  "hardware_width_status": "7.2 mm assumed; seller bounding width 8.0 mm",
+  "width_8p0_envelope_collision_mm3": 31.5213,
+  "bores": [
+    {
+      "part": "upper",
+      "index": 1,
+      "axis_world": [
+        -58.83,
+        86.77
+      ],
+      "seat_zp": 5.0,
+      "diameter": 3.2,
+      "depth": 3.2,
+      "pitch": 11.0
+    },
+    {
+      "part": "upper",
+      "index": 2,
+      "axis_world": [
+        -47.83,
+        86.77
+      ],
+      "seat_zp": 5.0,
+      "diameter": 3.2,
+      "depth": 3.2,
+      "pitch": 11.0
+    },
+    {
+      "part": "lower",
+      "index": 1,
+      "axis_world": [
+        -65.83,
+        86.77
+      ],
+      "seat_zp": 16.0,
+      "diameter": 3.2,
+      "depth": 3.2,
+      "pitch": 25.0
+    },
+    {
+      "part": "lower",
+      "index": 2,
+      "axis_world": [
+        -40.83,
+        86.77
+      ],
+      "seat_zp": 16.0,
+      "diameter": 3.2,
+      "depth": 3.2,
+      "pitch": 25.0
+    }
+  ],
+  "parts": {
+    "upper": {
+      "print_extents_mm": [
+        48.0,
+        11.22,
+        20.12
+      ],
+      "volume_mm3": 5471.023,
+      "world_to_print": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          97.33
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -55.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "watertight": true,
+      "connected_components": 1
+    },
+    "lower": {
+      "print_extents_mm": [
+        48.0,
+        16.057,
+        11.428
+      ],
+      "volume_mm3": 3481.322,
+      "world_to_print": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          157.32999999999998
+        ],
+        [
+          0.0,
+          -0.9945218953682733,
+          -0.10452846326765347,
+          124.76403640927134
+        ],
+        [
+          0.0,
+          0.10452846326765347,
+          -0.9945218953682733,
+          11.647722938587599
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "watertight": true,
+      "connected_components": 1
+    }
+  },
+  "checks": {
+    "upper_crop_difference_mm3": 0.0,
+    "upper_outside_original_mm3": 0.0,
+    "lower_crop_difference_mm3": 0.0,
+    "lower_outside_original_mm3": 0.0,
+    "seated_plastic_collision_mm3": 0.0,
+    "closing_path_collision_mm3": 0.0,
+    "upper_1_bore_blocked_mm3": 0.0,
+    "upper_1_blind_floor_missing_mm3": 0.0,
+    "upper_1_surrounding_material_missing_mm3": 0.0,
+    "upper_1_d4_tool_access_blocked_mm3": 0.0,
+    "upper_2_bore_blocked_mm3": 0.0,
+    "upper_2_blind_floor_missing_mm3": 0.0,
+    "upper_2_surrounding_material_missing_mm3": 0.0,
+    "upper_2_d4_tool_access_blocked_mm3": 0.0,
+    "lower_1_bore_blocked_mm3": 0.0,
+    "lower_1_blind_floor_missing_mm3": 0.0,
+    "lower_1_surrounding_material_missing_mm3": 0.0,
+    "lower_1_d4_tool_access_blocked_mm3": 0.0,
+    "lower_2_bore_blocked_mm3": 0.0,
+    "lower_2_blind_floor_missing_mm3": 0.0,
+    "lower_2_surrounding_material_missing_mm3": 0.0,
+    "lower_2_d4_tool_access_blocked_mm3": 0.0,
+    "assumed_7p2_hardware_vs_plastic_mm3": 0.0,
+    "upper_export_roundtrip_difference_mm3": 0.0,
+    "lower_export_roundtrip_difference_mm3": 7e-08
+  },
+  "status": "CAD_CHECKS_PASSED",
+  "physical_tested": false,
+  "uploaded_to_printer": false,
+  "print_started": false,
+  "user_review_required_before_print": true,
+  "limitations": [
+    "No real ball/spring/tongue or screw-head fit simulation.",
+    "FR local fit only; rear seam/skin, full-case bowing, PCB and gasket/plate interference are not physically tested.",
+    "The 8 mm comparison changes both catch and strike widths as an envelope sensitivity check, not a measured shape."
+  ],
+  "source": {
+    "head": "5193353d03f712453d2a996fb2d16f109dd155e8",
+    "working_tree_files_sha256": {
+      "build_topcase_draft.py": "983c291237452700d261a6d795f0c6bbb2f844aa78faaef18d4ec9ec9e0758ae",
+      "build_bottomcase_draft.py": "ca572efe934a390a62696f7de3730aa8108902f3906e6971ce3d2dcfb1bc2246",
+      "spec/rule60-v3.json": "9a52ba2af1538ab49b29fcd6ad574788091bf6edc169e88b2afbd3691f9e07ae",
+      "spec/boards.json": "64f89606713cd0f621bc42168daf565c44f471544addb3b2d85b05a94af88a0e",
+      "maru60/frames.py": "3906e5f54949fe00fa3b04d1f5fde7b3caa35405fd374a6d7a27cc5ef9b5b1d8",
+      "maru60/mesh_io.py": "0375ad0531b7757974cf3b097364d56599244457fe9c24c8c33f14794841389e",
+      "tools/build_luban_catch_coupon.py": "3f6701c91d4ff2487215938e0c315a2da5f1237ec332c6d339856fc880e32c40"
+    }
+  },
+  "output_sha256": {
+    "maru60-luban32-coupon-lower.3mf": "30e820585eb17e35472a21d9d483d3f629221a9229eb668931a06e5551bc8cff",
+    "maru60-luban32-coupon-pair.3mf": "426db3da9571afaca31b38a5403f6a7396559c87ef0c362b9a68b1c2f770fa7e",
+    "maru60-luban32-coupon-upper.3mf": "66fee37b55af94b486097133287b5e3a04dfbf50a0df156a331ce07ba3502367"
+  }
+}

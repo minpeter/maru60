@@ -180,8 +180,9 @@ data, v7.10 keeps only the front pad row, v7.11 widens the notch to 14.75 mm,
 v7.12 moves it to the PH60 Rev.3 default board and v7.13 swaps the two inner
 front pads for one on the centre seam. v7.15 shifts the joint axis to centre
 the original-width rib around that pad. On 2026-11-13 the owner designated
-v7.15 as [physical build 02](print-history.md); its print/assembly results
-have not yet been recorded. Fixes found by printing and later revisions:
+v7.15 as [physical build 02](print-history.md). On 2026-11-14 the owner reported
+printing complete and noted improvements to discuss; specific findings are
+pending. Fixes found by printing and later revisions:
 
 - **v7.0:** v6.2 and earlier printed the mirror image: the DWG plate frame is a
   top view, the print frame the underside. The USB-C notch came out on the
@@ -243,6 +244,17 @@ have not yet been recorded. Fixes found by printing and later revisions:
   and renders are under `rendering/v7_15_6095_stock_inserts/`. The frozen
   [second-build print pair](../models/print-02-v7.15-6095-stock-inserts/) is
   the selected release; the generic downloads below retain earlier variants.
+- **v7.16 (current design, not printed):** the keyboard-side end of the highest
+  central joint (`FrontBezelWallJoint`) now belongs to the left/blue half. The
+  v7.15 right/orange socket left a 0.90 mm end wall, which the owner reported
+  flexed and carried little load. The blue tongue now reaches the inner wall
+  at Y=82.80; the socket is open at that end and keeps only its wrist-side
+  compression flank. The two lower joints, centred rib, bumpon, visible top
+  skin and keyboard interfaces retain their geometry. Use the new halves as
+  a pair; the new blue end overlaps the old orange wall. Verified meshes,
+  [change audit](../rendering/v7_16_6095_stock_inserts/change-audit.json) and
+  two-colour renders are in `rendering/v7_16_6095_stock_inserts/`. The paired
+  lower-case check retains the 4.80 mm gasket seat spacing.
 
 [Fit photos](../evidence/topcase/README.md#photos) are in the evidence folder.
 
@@ -262,7 +274,8 @@ wide) only 0.05 mm per side and both bottom cases pressed in hard and ground
 per side; the plate, keycap opening, strikes and the 9.69 mm ledge stay where
 they were. The halves split at the
 centre through the wrist rest and front bezel, joined by three sliding
-dovetails with compression ribs. The back bezel continues on the left half to
+dovetails with compression ribs; in v7.16 the front-bezel joint's keyboard-side
+socket end is open and finished by the left half. The back bezel continues on the left half to
 the back-left ball-catch strike (the one nearest the USB-C side of centre),
 whose stock plate bridges the back seam with one M2 screw in each half; a wedge
 key aligns that seam. Every joint side face
@@ -289,10 +302,13 @@ Gaskets, 20 pcs** ([AliExpress 1005008463912507](https://www.aliexpress.com/item
 a semi-clear U-sock with a rounded end, 8 × 5 × 5 mm, with a 6.5 × 2.8 × 1.2 mm
 slot for 1.2–1.6 mm plates. Push one fully onto each end of the six plate tabs
 (12 in all). Pushed fully on, a cap clears the pockets of both printed cases by
-0.02–0.05 mm. The Maru bottom case's cap seats sit 1.05 mm below its rim (4.44
-mm between the two seats), aiming at the stock 1.2–1.5 mm once printed. The
-first prints, 0.51 mm deep by design and 0.7–0.9 mm as printed, over-squeezed
-the caps and pushed the assembled case open against the stock catches.
+0.02–0.05 mm. The current Maru bottom case's cap seats sit **1.41 mm below its
+rim**, giving **4.80 mm between the two seats**. On 2026-11-14 the owner requested
+0.36 mm deeper lower recesses; the upper 3.39 mm recess remains unchanged.
+This revision has not been physically measured. The preceding lower recess
+was 1.05 mm by design (4.44 mm total), aiming at the stock 1.2–1.5 mm once
+printed. The first prints, 0.51 mm deep by design and 0.7–0.9 mm as printed,
+over-squeezed the caps and pushed the assembled case open against the stock catches.
 
 ### Printing
 
@@ -509,8 +525,8 @@ photos set the layout.
 | Two bodies: a ㄷ tray (both rails and the floor, rail outline, 10.32 mm from the rail tops at the back, tilted 0.2° so its front edge meets the desk plane) and a triangular base under it, inset so the tray bottom shows as a step all round: 5.2 mm at the back, 4.5 mm at the front and at each end, where the base ends in clean square cuts | Stock bottom case (owner's calipers, approximate). Only the rail tops bear, so the 9.69 seat alone sets the gasket stack. The steps print as cantilevers at 6° |
 | Base back face: one 14.59 mm straight slope from the back step to the desk face (15.3 mm in from the rail face) | Owner's caliper readings and an edge trace of IMG_0465 (5.0 / 14.5 mm, 47°). The owner's direct inset reading, 18.61 mm, does not fit those lengths at this case height |
 | Desk face on the wrist rest's 6° plane, four bumpon pockets at the corners (X ±130; 13.0 mm from the front rail face, 8.5 mm in from the back slope's desk-face edge) | Keyboard and wrist rest stand on the same 2.0 mm SJ5012 bumpons, 7 in all with the wrist rest's front row. Rigid-body load share on equal springs (self weight 9 N, wrists 15 N each; assumed): 3.4–7.3 N each with both wrists down, all 7 loaded (3.7–5.6 N on the 8 before top case v7.13) |
-| Six cap recesses, floor at Z 10.74 (1.05 mm below the rim) | Stock case: 1.2–1.5 mm below the rim (owner caliper, 2026-11-10). The first print's 0.51 mm design read 0.7–0.9 mm printed, so 1.05 should print about 1.3. 4.44 mm between the seats; the plate rests about 0.27 mm lower than the top-case model's, leaving the USB-C body about 0.57 mm above the floor at rest |
-| Four catch notches, floor at Z 15.30, M2 pilots 25.5 mm apart | Catch 31.8 × 6.7 × 7.7 mm ([analysis](../evidence/topcase/analysis/ball-catch-analysis.json)); 0.60 mm room at each catch end; pilots on the top-case strike-pocket lobe centres. Printed, a stock catch's crest stands 2.3–2.4 mm above the rail (design 2.09; owner, 2026-11-10): about 0.34 mm under the strike plate, engaging deeper than designed |
+| Six cap recesses, floor at Z 11.10 (1.41 mm below the rim) | Owner request, 2026-11-14: 4.80 mm between the seats, by deepening only the lower recesses 0.36 mm from the preceding Z 10.74 / 1.05 mm design. The upper seat stays at Z 6.30 and the mating rim at Z 9.69. Stock case: 1.2–1.5 mm below the rim (owner caliper, 2026-11-10). Equal top/bottom gasket flanges put the nominal plate top at Z 7.95; this is a geometric reference, not a measured resting position |
+| Four catch notches, floor at Z 15.30, M2 pilots 25.5 mm apart | Catch 31.8 × 6.7 × 7.7 mm ([analysis](../evidence/topcase/analysis/ball-catch-analysis.json)); 0.60 mm room at each catch end. Owner confirmed on 2026-11-15 that the screw row is centred on the catch/strike axis: all eight lower holes moved 1.575 mm inward, correcting the former upper-pocket-lobe assumption. Pitch remains photo-derived. Printed, a stock catch's crest stands 2.3–2.4 mm above the rail (design 2.09; owner, 2026-11-10): about 0.34 mm under the strike plate, engaging deeper than designed |
 | Cavity floor at Z 18.20 | MX stack: plate top 7.50 + 5.0 → 1.6 mm PCB at 12.50; bottom USB-C body ends 0.84 mm above the floor |
 | Optional 140 × 45 mm R2 battery bay, 4.69 mm deep, back centre (`--battery-bay`, enabled by default) | Length, width, radius: INKC post (which gives 4.5 deep); depth: owner's caliper on the stock bay; position from the owner's photos. The 4.5 mm filler rests on the bay floor, 0.19 mm under the cavity floor. `--no-battery-bay` omits only this pocket cut, restoring the normal Zp 18.20 cavity floor for a wired build; no filler is used |
 | Steel weight plate recess, 2.3 mm deep (the 2.88 mm plate, caliper, stands 0.58 mm proud, 1.42 mm under the bumpons), its straight edge 6.5 mm from the slope's desk-face edge | INKC drawing outline + 0.20 mm per side; position from the owner. The plate's centre bump lies over the front of the bay: 2.3 mm leaves 1.03 mm of floor between them, 2.5 mm would leave 0.83 and a flush 3.0 mm recess 0.33 |
@@ -556,8 +572,8 @@ the gasket plate with its caps closes without rattling or springing open.
 
 The lower gasket recess's **USB-side entry has an R0.5 mm closed-end transition**;
 the cavity-side open end beside B-L.1 remains square. The flat cap-bearing
-seats remain at Zp 10.74 mm (1.05 mm below the rim); their height and horizontal
-contact faces are not beveled. The other pocket corners are unchanged, and the
+seats are at Zp 11.10 mm (1.41 mm below the rim) after the 2026-11-14 depth
+revision; the horizontal contact faces are not beveled. The other pocket corners are unchanged, and the
 entry stays open without the thin fin. Verification checks each of the 12 caps
 for seated clearance and bearing, as well as the rounded closed-end contour.
 
@@ -644,6 +660,18 @@ weight-plate screw positions are photo-read and fit-checked with the overlay
 coupon, not caliper-measured; the 0.5 mm float in each hole stays.
 
 ### Purchased 32 mm catches / CANOT inserts — separate local trial
+
+**2026-11-15 current-generator coupon:**
+[LUBAN 32 mm upper/lower mating pair](../rendering/luban32-fit-coupon-20261115/README.md)
+cuts the current `6095-trimode --catches luban32 --inserts` FR mounting site
+into two 48 mm coupons. Mounting seats are Zp 5.00 / 16.00, with four
+Ø3.2 × 3.2 mm insert bores. These dimensions differ from the earlier study
+below. The white PLA version started on 2026-11-16. The owner subsequently
+identified its 1.30 mm inner lip as an obstruction to hardware seating.
+The [2026-11-16 correction](../rendering/luban32-no-inner-lip-20261116/README.md)
+opens all four LUBAN upper strike pockets into the keycap opening at seat
+height. Corrected coupon geometry and CAD checks are ready; physical retesting
+is pending. The assumed 7.2 mm metal width remains unverified.
 
 The published downloads and normal generators above still use the original
 photo-derived catches. For the purchased LUBAN 32 mm catches (body pitch

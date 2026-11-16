@@ -1,0 +1,15 @@
+00:00.401  cycles           | WARNING CUEW initialization failed: Error opening the library
+hipshim: device 0 compute capability major 8 reported as 10
+/home/minpeter/renders/maru60-gasket-seat-section-20261114/render_context.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+/home/minpeter/renders/maru60-gasket-seat-section-20261114/render_context.py:52: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+RENDER_START cutaway [{'name': 'AMD Ryzen Threadripper PRO 3945WX 12-Cores', 'type': 'CPU', 'enabled': False}, {'name': 'AMD Radeon RX 570 Series', 'type': 'HIP', 'enabled': True}]
+01:58.646  render           | Saved: '/home/minpeter/renders/maru60-gasket-seat-section-20261114/context-cutaway.png'
+RENDER_START intact [{'name': 'AMD Ryzen Threadripper PRO 3945WX 12-Cores', 'type': 'CPU', 'enabled': False}, {'name': 'AMD Radeon RX 570 Series', 'type': 'HIP', 'enabled': True}]
+04:00.752  render           | Saved: '/home/minpeter/renders/maru60-gasket-seat-section-20261114/context-intact.png'
+Info: Saved as "gasket-context.blend"
+RENDER_COMPLETE [{'mode': 'cutaway', 'seconds': 118.07, 'file': 'context-cutaway.png'}, {'mode': 'intact', 'seconds': 122.11, 'file': 'context-intact.png'}]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

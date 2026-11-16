@@ -1,0 +1,66 @@
+{
+    "error_string": "Success.",
+    "export_time": 369,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 14,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 322.24810791015625,
+                "Bridge": 1188.4163818359375,
+                "Brim": 174.97161865234375,
+                "Custom": 286.3835754394531,
+                "Flush": 29.0,
+                "Gap infill": 31.899797439575195,
+                "Inner wall": 2112.12744140625,
+                "Internal solid infill": 3294.26904296875,
+                "Outer wall": 1255.1605224609375,
+                "Overhang wall": 281.6302795410156,
+                "Sparse infill": 1923.917236328125,
+                "Top surface": 813.994873046875,
+                "Travel": 1251.93212890625,
+                "Undefined": 1245.086181640625
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFG01",
+                    "id": 1,
+                    "main_used_g": 68.62488555908203,
+                    "total_used_g": 68.62488555908203
+                }
+            ],
+            "generate_support_material_time": 18,
+            "id": 1,
+            "infill_time": 1355,
+            "layer_filament_change": 0,
+            "main_predication": 12616.923828125,
+            "make_perimeters_time": 63,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 111.88836669921875,
+                        "height": 22.348909378051758,
+                        "width": 198.77999877929688,
+                        "x": 38.859981536865234,
+                        "y": 72.05581665039063,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "BottomRight",
+                    "triangle_count": 3818
+                }
+            ],
+            "sliced_time": 2554,
+            "sliced_time_with_cache": 1068,
+            "total_predication": 12954.4609375,
+            "triangle_count": 3818,
+            "warning_message": "It seems object BottomRight has floating cantilever. Please re-orient the object or enable support generation."
+        }
+    ],
+    "sparse_infill_density": 20.0,
+    "wall_loops": 4
+}

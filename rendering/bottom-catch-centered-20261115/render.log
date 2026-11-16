@@ -1,0 +1,17 @@
+00:00.396  cycles           | WARNING CUEW initialization failed: Error opening the library
+hipshim: device 0 compute capability major 8 reported as 10
+/home/minpeter/renders/maru60-bottom-catch-centered-20261115/render.py:27: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes=True;bg=scene.world.node_tree.nodes['Background'];bg.inputs['Color'].default_value=(.82,.88,1,1);bg.inputs['Strength'].default_value=.30
+/home/minpeter/renders/maru60-bottom-catch-centered-20261115/render.py:31: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes['Principled BSDF'];n.inputs['Base Color'].default_value=(*color,1);n.inputs['Roughness'].default_value=rough;n.inputs['Metallic'].default_value=metal;return m
+START overview.png [{'name': 'AMD Ryzen Threadripper PRO 3945WX 12-Cores', 'type': 'CPU', 'use': False}, {'name': 'AMD Radeon RX 570 Series', 'type': 'HIP', 'use': True}]
+00:56.885  render           | Saved: '/home/minpeter/renders/maru60-bottom-catch-centered-20261115/overview.png'
+START detail.png [{'name': 'AMD Ryzen Threadripper PRO 3945WX 12-Cores', 'type': 'CPU', 'use': False}, {'name': 'AMD Radeon RX 570 Series', 'type': 'HIP', 'use': True}]
+01:39.696  render           | Saved: '/home/minpeter/renders/maru60-bottom-catch-centered-20261115/detail.png'
+START plan.png [{'name': 'AMD Ryzen Threadripper PRO 3945WX 12-Cores', 'type': 'CPU', 'use': False}, {'name': 'AMD Radeon RX 570 Series', 'type': 'HIP', 'use': True}]
+02:28.117  render           | Saved: '/home/minpeter/renders/maru60-bottom-catch-centered-20261115/plan.png'
+Info: Saved as "bottom-catch-screws.blend"
+COMPLETE [{"image": "overview.png", "seconds": 56.39, "sha256": "e3a987e40cef645c82dd4937e46bb5b120fecdcee2a6b6485ee0094c8b466442"}, {"image": "detail.png", "seconds": 42.8, "sha256": "81b63a2977e211b4f79246221da8fbe3e693160698538b52c1c067096a33f697"}, {"image": "plan.png", "seconds": 48.41, "sha256": "2d6f87342f5dd110a62aeb92b09953421d8d156fd2b0df8e6b98bb47c239c824"}]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

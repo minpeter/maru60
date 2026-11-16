@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root {font-family:var(--font-sans);color:var(--foreground)}
+* {box-sizing:border-box} body {margin:0}
+.tabs {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button {font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);color:var(--foreground);cursor:pointer}
+button[aria-selected="true"] {background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+button:focus-visible {outline:2px solid var(--ring);outline-offset:2px}
+figure {margin:0} img {display:block;width:100%;height:auto;border-radius:var(--radius)}
+[hidden] {display:none!important}
+figcaption {font-size:13px;line-height:1.65;color:var(--muted-foreground);margin:8px 0 14px}
+.facts {display:flex;gap:10px;flex-wrap:wrap}
+.fact {flex:1;min-width:130px;padding:16px;border-radius:var(--radius);background:var(--card)}
+.fact strong {display:block;font-size:21px;margin-top:5px}.fact span {font-size:13px;color:var(--muted-foreground)}
+.note {font-size:13px;color:var(--muted-foreground);line-height:1.7;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="tabs" role="tablist" aria-label="쿠폰 확인 방향">
+<button id="tab-lip" role="tab" aria-selected="true" aria-controls="lip" type="button">턱 강조</button>
+<button id="tab-white" role="tab" aria-selected="false" aria-controls="white" type="button">흰색 원형</button>
+<button id="tab-section" role="tab" aria-selected="false" aria-controls="section" type="button">중앙 단면</button>
+<button id="tab-pair" role="tab" aria-selected="false" aria-controls="pair" type="button">상·하판 위치</button>
+</div>
+<figure id="lip" role="tabpanel" aria-labelledby="tab-lip">
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-upper-lip-inspection-20261116/upper-lip-highlight.png" alt="상판 쿠폰의 안쪽 포켓 가장자리에 있는 얇은 턱을 주황색으로 표시한 확대 렌더">
+<figcaption>상판을 출력 방향으로 놓고 본 모습. 주황색은 안쪽 가장자리 턱을 찾기 위한 표시야.</figcaption>
+</figure>
+<figure id="white" role="tabpanel" aria-labelledby="tab-white" hidden>
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-upper-lip-inspection-20261116/upper-white.png" alt="출력한 상판 쿠폰의 원본 메시를 흰색으로 렌더링한 모습">
+<figcaption>출력에 사용한 상판 형상 그대로야. 사진이 아닌 CAD 렌더이므로 출력물 표면 상태는 반영하지 않아.</figcaption>
+</figure>
+<figure id="section" role="tabpanel" aria-labelledby="tab-section" hidden>
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-upper-lip-inspection-20261116/upper-center-section.svg" alt="상판 중앙 단면에서 금속 받침면보다 1.30 mm 높고 폭이 약 0.68 mm인 턱">
+<figcaption>두 인서트 구멍 사이의 중앙을 자른 단면. 주황색은 턱, 파란색은 금속이 앉는 받침면이야.</figcaption>
+</figure>
+<figure id="pair" role="tabpanel" aria-labelledby="tab-pair" hidden>
+<img src="/home/minpeter/github.com/minpeter/maru60/rendering/luban32-fit-coupon-20261115/coupon-pair.png" alt="상판은 파랑, 하판은 주황으로 구분한 기존 쿠폰 한 쌍의 렌더">
+<figcaption>위치 확인용 기존 렌더. 파랑은 상판, 주황은 하판이며 실제 출력 재료는 둘 다 흰색 PLA야.</figcaption>
+</figure>
+<div class="facts">
+<div class="fact"><span>받침면 위 턱 높이</span><strong>1.30 mm</strong></div>
+<div class="fact"><span>중앙 단면의 턱 폭</span><strong>약 0.68 mm</strong></div>
+<div class="fact"><span>중앙 단면의 포켓 폭</span><strong>약 7.53 mm</strong></div>
+</div>
+<p class="note">이 턱은 원래 CAD 형상에 있어. 사용자가 말한 걸리는 위치가 이 부분인지는 아직 확인되지 않았어.</p>
+<script>
+const buttons=[...document.querySelectorAll('[role="tab"]')];
+function select(button){
+ for(const tab of buttons){
+  const on=tab===button;
+  tab.setAttribute('aria-selected',String(on));
+  tab.tabIndex=on?0:-1;
+  document.getElementById(tab.getAttribute('aria-controls')).hidden=!on;
+ }
+}
+for(const [i,button] of buttons.entries()){
+ button.tabIndex=i===0?0:-1;
+ button.addEventListener('click',()=>select(button));
+ button.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const n=event.key==='Home'?0:event.key==='End'?buttons.length-1:(i+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+  select(buttons[n]);buttons[n].focus();
+ });
+}
+</script>
+</body>
+</html>
