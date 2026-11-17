@@ -43,6 +43,13 @@ verifies against the stock bottom-case pocket is the stock-compatible part.
 
 ## Maru set
 
+The [2026-11-17 final 6095 / LUBAN32 / CANOT insert set](../models/final-6095-luban32-inserts-20261117/README.md)
+contains all four verified top/bottom print files, with the inner strike ledge removed
+and no battery bay. The owner reports that the corrected local coupon engages well;
+the approximately 0.4 mm gap is between the metal catch parts only, so the geometry
+is retained. Full housing assembly remains untested. These are geometry files for
+slicing; the bottom-left USB bridge needs support.
+
 The Maru bottom case pairs with the top case and owns everything below the rim:
 battery bay or wired floor, weight-plate recess and the chosen catch hardware.
 The wired case (`--no-battery-bay`) is the current one. The battery-bay case is

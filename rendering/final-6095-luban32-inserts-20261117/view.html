@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maru60 · 6095 · LUBAN32 · 상·하판 인서트</title>
+<style>
+:root{color-scheme:light dark;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+body{margin:0}*{box-sizing:border-box}.views{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+button{font:inherit;font-size:14px;border:1px solid var(--border,#8885);border-radius:var(--radius,8px);padding:9px 14px;color:var(--foreground,CanvasText);background:var(--secondary,ButtonFace);cursor:pointer}
+button[aria-pressed=true]{background:var(--primary,#306fba);color:var(--primary-foreground,#fff);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ring,#568bd0);outline-offset:3px}
+figure{margin:0}img{display:block;width:100%;height:auto;aspect-ratio:10/7;object-fit:contain;border-radius:var(--radius,10px)}
+[hidden]{display:none!important}figcaption{font-size:14px;line-height:1.6;margin:12px 0 8px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:12px 0}.facts span{padding:5px 9px;background:var(--secondary,#8882);border-radius:var(--radius,8px)}
+.note{color:var(--muted-foreground,#888);font-size:12px;line-height:1.6;margin:8px 0 0}
+</style>
+<nav class="views" aria-label="렌더 시점">
+<button type="button" data-view="assembled" aria-pressed="true">조립 상태</button>
+<button type="button" data-view="top" aria-pressed="false">상판 내부 · 인서트 8개</button>
+<button type="button" data-view="bottom" aria-pressed="false">하판 내부 · 인서트 8개</button>
+</nav>
+<figure id="assembled"><img src="assembled.png" alt="호환 볼캐치와 인서트용 최종 상하판을 조립한 빈 하우징"><figcaption>6095 기판용 상·하판 세트. 파랑과 주황은 출력할 좌우 부품을 구분해.</figcaption></figure>
+<figure id="top" hidden><img src="top-interior.png" alt="안쪽 턱을 제거한 네 볼캐치 포켓과 금색 인서트 8개가 있는 상판 내부"><figcaption>상판 네 장착부의 안쪽 턱을 제거했어. 금색은 CANOT M2 인서트 자리 8개야.</figcaption></figure>
+<figure id="bottom" hidden><img src="bottom-interior.png" alt="볼캐치 인서트 8개와 배터리 홈이 없는 하판 내부"><figcaption>배터리 홈 없는 하판. 호환 볼캐치 인서트 8개와 USB 슬롯이 있어.</figcaption></figure>
+<div class="facts"><span>LUBAN 32 mm</span><span>CANOT M2 · 총 16개</span><span>턱 제거 반영</span><span>전체 CAD 검사 통과</span></div>
+<p class="note">검증된 출력 메시를 그대로 렌더했어. 금색은 인서트 설치 위치의 단순 표현이며 볼캐치 금속 본체·기판·보강판·가스켓은 생략했어. 출력 색상은 별도 선택이야.</p>
+<script>
+document.querySelectorAll('button[data-view]').forEach(button=>button.addEventListener('click',()=>{
+document.querySelectorAll('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+document.querySelectorAll('figure').forEach(f=>f.hidden=f.id!==button.dataset.view);
+}));
+</script>
+</html>

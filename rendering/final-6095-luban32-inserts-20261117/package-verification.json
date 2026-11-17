@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-11-17T02:13:29.627496+00:00",
+  "source_base_commit": "a55279866ae588e6e839d7156f7e94ab3df29641",
+  "board": "6095-trimode",
+  "catches": "luban32",
+  "inserts": "CANOT M2 OD3.5 x L3; 8 upper + 8 lower",
+  "battery_bay": false,
+  "inner_strike_lip_removed": true,
+  "catch_seat_spacing_mm": 11.0,
+  "gasket_seat_spacing_mm": 4.8,
+  "files": [
+    {
+      "file": "maru60-top-left.3mf",
+      "part": "TopLeft",
+      "sha256": "19de47f93244241a362318752612c4c72422076a68df5de18003bafad4825271",
+      "source": "rendering/final-6095-luban32-inserts-20261117/geometry/topcase/maru60-hhkb-left-plate.3mf",
+      "extents_mm": [
+        204.55,
+        197.77,
+        20.1202
+      ],
+      "closed_single_shell": true,
+      "print_orientation_preserved": true
+    },
+    {
+      "file": "maru60-top-right.3mf",
+      "part": "TopRight",
+      "sha256": "050f766e436a039526637c31bbb4896caa748248dddc7671a35ce7899902d4ef",
+      "source": "rendering/final-6095-luban32-inserts-20261117/geometry/topcase/maru60-hhkb-right-plate.3mf",
+      "extents_mm": [
+        152.15,
+        197.77,
+        20.1202
+      ],
+      "closed_single_shell": true,
+      "print_orientation_preserved": true
+    },
+    {
+      "file": "maru60-bottom-left.3mf",
+      "part": "BottomLeft",
+      "sha256": "44e6ccb633b329938d389f078fbcd51a8721f1992640af7b190be2546639be50",
+      "source": "rendering/final-6095-luban32-inserts-20261117/geometry/bottomcase/maru60-hhkb-bottomcase-left.3mf",
+      "extents_mm": [
+        203.6,
+        111.8884,
+        22.3489
+      ],
+      "closed_single_shell": true,
+      "print_orientation_preserved": true
+    },
+    {
+      "file": "maru60-bottom-right.3mf",
+      "part": "BottomRight",
+      "sha256": "8a375c728ca1198e662c0b81c3534303987cf557535dde156ffd0906f4f587aa",
+      "source": "rendering/final-6095-luban32-inserts-20261117/geometry/bottomcase/maru60-hhkb-bottomcase-right.3mf",
+      "extents_mm": [
+        198.78,
+        111.8884,
+        22.3489
+      ],
+      "closed_single_shell": true,
+      "print_orientation_preserved": true
+    }
+  ],
+  "coupon_comparison": {
+    "upper_coupon_difference_mm3": 5.38e-06,
+    "lower_coupon_difference_mm3": 2.903e-05
+  },
+  "verification": {
+    "top": "ALL_PASSED",
+    "bottom": "ALL_PASSED",
+    "top_receipt_sha256": "9ea0f2ae452c1a37254e42114f77dffb8ae185250f4af10a82ac5e299ae67c4e",
+    "bottom_receipt_sha256": "04deb8e5b7f5354f849d9ab7ff28e9ce4803f2910fc3ef34dfd24e8e80c829c1"
+  },
+  "source_sha256": {
+    "build_bottomcase_draft.py": "ca572efe934a390a62696f7de3730aa8108902f3906e6971ce3d2dcfb1bc2246",
+    "build_topcase_draft.py": "407f3611afece291fb649c3b3eed276f3e87401ae0717f0f21e7d12097d40498",
+    "maru60/__init__.py": "49ec24caa935fc5b5040d7c653ef5fe04b5356b3178780c479036ab8e9499c08",
+    "maru60/exterior.py": "bc565e9bdf78ae6770b2874856703b07a93e5b9e012a9968bab4d557680170d8",
+    "maru60/frames.py": "3906e5f54949fe00fa3b04d1f5fde7b3caa35405fd374a6d7a27cc5ef9b5b1d8",
+    "maru60/mesh_io.py": "0375ad0531b7757974cf3b097364d56599244457fe9c24c8c33f14794841389e",
+    "maru60/paths.py": "21f5fc7b5247fff5d2ea2103959a032e1eec6a201edca2df7786dfd066883ead",
+    "maru60/pipeline.py": "a6977edb57cef02b7217e8a02eaec6c293c89d748879ec776fa8989b67a1ad61",
+    "maru60/provenance.py": "7fca2fc54c50aaac5f464214c2a566d2af195299bad722ac711a29651d2aa25b",
+    "rule60_spec.py": "327ca5c513663eaef8b643a7c4d003304a26a8778f8a6111623b3cbea866fc19",
+    "spec/boards.json": "64f89606713cd0f621bc42168daf565c44f471544addb3b2d85b05a94af88a0e",
+    "spec/rule60-v3-outlines.json": "acff832b570715bb261defe752e226e86c554d629dbe344b42f0eb93674bee97",
+    "spec/rule60-v3.json": "9a52ba2af1538ab49b29fcd6ad574788091bf6edc169e88b2afbd3691f9e07ae",
+    "verify_bottomcase.py": "b0ec7bafc89dab0bfa4e6163698234bdd48b8e16d8b76035c17cad1eeab84425",
+    "verify_topcase.py": "34442cbbb9a8057f7ad8fe5a8f7e9ee5339bb30b237e4c05a78acf4f9c5f7b82"
+  },
+  "owner_coupon_observation": {
+    "date": "2026-11-17",
+    "engages_well": true,
+    "metal_to_metal_gap_mm_approx": 0.4,
+    "location": "between ball-catch metal parts only",
+    "design_change_for_gap": false,
+    "full_case_fit_tested": false
+  },
+  "sliced": false,
+  "full_case_print_started": false,
+  "printing_notes": [
+    "Slice all four files at 100% scale in their supplied orientation.",
+    "The bottom-left USB bridge requires support.",
+    "Material and full-case infill are not selected by the coupon PLA/5% settings.",
+    "Full assembly with PCB, plate and gaskets remains a physical test."
+  ]
+}

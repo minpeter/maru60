@@ -1,0 +1,71 @@
+{
+  "blender": "5.2.2 LTS",
+  "engine": "Cycles CPU",
+  "samples": 96,
+  "resolution": [
+    2400,
+    1680
+  ],
+  "shell_geometry_unchanged": true,
+  "display_transforms": "rigid rotation/translation only",
+  "hardware": "Nominal OD3.5/L3 insert sleeves; no threads, knurling, ball catches, PCB or gasket plate modeled",
+  "color": "Blue/orange identify exported left/right pieces; not a print material selection",
+  "input_sha256": {
+    "shell-meshes.json": "2532efa21b59d49eeaa22ea93bbada518f8cd63161ba7bdb2eeb4ebc94119a87",
+    "insert-sites.json": "bcf439d4a32d05f1d1b22b4ce16a2922d5b08a19b802c4476f348e58991584d3",
+    "render.py": "482c6fb8afd2082ce82579aa944e4b91e36b12ae045968ea96ef93cc85b60ab1"
+  },
+  "renders": [
+    {
+      "image": "assembled.png",
+      "seconds": 81.72,
+      "sha256": "28ec808a5e73b52386b1ffcf9cc8c7512c08cad6b1c82eaf8e5670bf4c3e344a",
+      "pose": {
+        "name": "assembled",
+        "group": "all",
+        "rotation_x": 174,
+        "offset": [
+          0.24,
+          0.36,
+          0.36
+        ]
+      },
+      "shell_count": 4,
+      "insert_count": 16
+    },
+    {
+      "image": "top-interior.png",
+      "seconds": 71.17,
+      "sha256": "65a395628b9322f9ea820f81727872ee7cc9da17c99861d8f54e56c4bb566820",
+      "pose": {
+        "name": "top-interior",
+        "group": "top",
+        "rotation_x": 0,
+        "offset": [
+          0.08,
+          -0.06,
+          0.52
+        ]
+      },
+      "shell_count": 2,
+      "insert_count": 8
+    },
+    {
+      "image": "bottom-interior.png",
+      "seconds": 75.7,
+      "sha256": "39ba4e14256bced4f57b10e57392139c01a3129b0a16677651ac53053ae69d05",
+      "pose": {
+        "name": "bottom-interior",
+        "group": "bottom",
+        "rotation_x": 180,
+        "offset": [
+          0.12,
+          0.21,
+          0.47
+        ]
+      },
+      "shell_count": 2,
+      "insert_count": 8
+    }
+  ]
+}

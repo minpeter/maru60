@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "xvfb-run",
+    "-a",
+    "/home/minpeter/.cache/bambu-studio/2.8.2.61/squashfs-root/bin/bambu-studio",
+    "--datadir",
+    "/home/minpeter/.cache/maru60-blue-upper-infill5-20261117-slicer",
+    "--load-settings",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-no-inner-lip-20261116/slicing-blue-upper-infill5-20261117/machine.json;/home/minpeter/github.com/minpeter/maru60/rendering/luban32-no-inner-lip-20261116/slicing-blue-upper-infill5-20261117/process-coupon-infill5.json",
+    "--load-filaments",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-no-inner-lip-20261116/slicing-blue-upper-infill5-20261117/filament-blue-pla.json",
+    "--arrange",
+    "1",
+    "--orient",
+    "0",
+    "--slice",
+    "0",
+    "--outputdir",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-no-inner-lip-20261116/slicing-blue-upper-infill5-20261117",
+    "--export-3mf",
+    "maru60-luban32-upper-no-lip-blue-pla-infill5.gcode.3mf",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/luban32-no-inner-lip-20261116/maru60-luban32-coupon-upper.3mf"
+  ],
+  "returncode": 0
+}
