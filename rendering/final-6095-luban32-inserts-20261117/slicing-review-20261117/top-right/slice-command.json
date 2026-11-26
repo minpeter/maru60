@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "xvfb-run",
+    "-a",
+    "/home/minpeter/.cache/bambu-studio/2.8.2.61/squashfs-root/bin/bambu-studio",
+    "--datadir",
+    "/home/minpeter/.cache/maru60-full-review-20261117-top-right",
+    "--load-settings",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/final-6095-luban32-inserts-20261117/slicing-review-20261117/profiles/machine.json;/home/minpeter/github.com/minpeter/maru60/rendering/final-6095-luban32-inserts-20261117/slicing-review-20261117/profiles/process-top-right.json",
+    "--load-filaments",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/final-6095-luban32-inserts-20261117/slicing-review-20261117/profiles/filament-pla.json",
+    "--arrange",
+    "1",
+    "--orient",
+    "0",
+    "--slice",
+    "0",
+    "--outputdir",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/final-6095-luban32-inserts-20261117/slicing-review-20261117/top-right",
+    "--export-3mf",
+    "maru60-top-right-pla-review.gcode.3mf",
+    "/home/minpeter/github.com/minpeter/maru60/rendering/final-6095-luban32-inserts-20261117/slicing-review-20261117/top-right/geometry-input.3mf"
+  ],
+  "returncode": 0
+}

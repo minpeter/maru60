@@ -1,0 +1,66 @@
+{
+    "error_string": "Success.",
+    "export_time": 403,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 29,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 257.9860534667969,
+                "Bridge": 303.3008728027344,
+                "Brim": 179.9431915283203,
+                "Custom": 286.4441833496094,
+                "Flush": 29.0,
+                "Gap infill": 193.91053771972656,
+                "Inner wall": 2930.66357421875,
+                "Internal solid infill": 1461.314453125,
+                "Outer wall": 4338.66650390625,
+                "Overhang wall": 0.28401607275009155,
+                "Sparse infill": 1135.4259033203125,
+                "Top surface": 381.89666748046875,
+                "Travel": 2592.677734375,
+                "Undefined": 2585.7119140625
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFA01",
+                    "id": 1,
+                    "main_used_g": 84.67550659179688,
+                    "total_used_g": 84.67550659179688
+                }
+            ],
+            "generate_support_material_time": 84,
+            "id": 1,
+            "infill_time": 970,
+            "layer_filament_change": 0,
+            "main_predication": 13749.6796875,
+            "make_perimeters_time": 395,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 197.76998901367188,
+                        "height": 20.12019920349121,
+                        "width": 152.14999389648438,
+                        "x": 62.174991607666016,
+                        "y": 29.11499786376953,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "RightHalf",
+                    "triangle_count": 9500
+                }
+            ],
+            "sliced_time": 3110,
+            "sliced_time_with_cache": 1559,
+            "total_predication": 14087.158203125,
+            "triangle_count": 9500,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 20.0,
+    "wall_loops": 4
+}

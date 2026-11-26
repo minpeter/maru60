@@ -1,0 +1,283 @@
+{
+  "reviewed_commit": "d3a5130f6583584ad795f69b38b57c7ac3744c8b",
+  "inputs_sha256": {
+    "rendering/final-6095-luban32-inserts-20261117/geometry/topcase/halves-world.3mf": "b396b6320cc58342304d96952234fa9473b640375a02cd5ba3d3bce46283f44a",
+    "rendering/final-6095-luban32-inserts-20261117/geometry/topcase/draft-report.json": "01f613e2faaf27630d266db611fe526f6417a09c13fedc77d4361c51135765f1",
+    "rendering/final-6095-luban32-inserts-20261117/geometry/bottomcase/draft-report.json": "5406527f2d44ed699a85c17d5427da68f3cfa7977142788652449bc3c4f2f665",
+    "rendering/final-6095-luban32-inserts-20261117/geometry/bottomcase/verification.json": "04deb8e5b7f5354f849d9ab7ff28e9ce4803f2910fc3ef34dfd24e8e80c829c1",
+    "rendering/final-6095-luban32-inserts-20261117/geometry/bottomcase/bottom-left-world.stl": "7f7f3114dc8ff4039c5fd8c1dbdcf59107b57c7c9c7b1981e2c0b62ebca15fae",
+    "rendering/final-6095-luban32-inserts-20261117/geometry/bottomcase/bottom-right-world.stl": "5aad643d705ecba0ea215492d228564403f24e7ada122f4743be5d1cf9e92bd0",
+    "rendering/final-6095-luban32-inserts-20261117/package-verification.json": "376021ead81b4d3daef2e9c09b26ca41b7ad969a96150f26926ffafb9f609036",
+    "rendering/final-6095-luban32-inserts-20261117/insert-sites.json": "bcf439d4a32d05f1d1b22b4ce16a2922d5b08a19b802c4476f348e58991584d3",
+    "spec/boards.json": "64f89606713cd0f621bc42168daf565c44f471544addb3b2d85b05a94af88a0e"
+  },
+  "script_sha256": "f6f2e83dbd4f05f21e1f01538b9c53bc4c035082ccd3d9e4d6b616f2c6db9c4d",
+  "scope": "Nominal geometry audit only; no thermal, force, shrinkage, slicing, or physical certification.",
+  "owner_confirmed": {
+    "coupon_inserts_installed": false,
+    "coupon_catches_screwed_down": false,
+    "final_top_material": "PLA",
+    "final_bottom_material": "PETG"
+  },
+  "packaged_files": [
+    {
+      "file": "maru60-top-left.3mf",
+      "sha256": "19de47f93244241a362318752612c4c72422076a68df5de18003bafad4825271",
+      "has_gcode": false,
+      "fine_layer_metadata": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<objects>\n <object id=\"1\">\n  <range min_z=\"5.4\" max_z=\"10.0\">\n   <option opt_key=\"extruder\">0</option>\n   <option opt_key=\"layer_height\">0.1</option>\n  </range>\n </object>\n</objects>\n",
+      "closed_single_shell": true
+    },
+    {
+      "file": "maru60-top-right.3mf",
+      "sha256": "050f766e436a039526637c31bbb4896caa748248dddc7671a35ce7899902d4ef",
+      "has_gcode": false,
+      "fine_layer_metadata": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<objects>\n <object id=\"1\">\n  <range min_z=\"5.4\" max_z=\"10.0\">\n   <option opt_key=\"extruder\">0</option>\n   <option opt_key=\"layer_height\">0.1</option>\n  </range>\n </object>\n</objects>\n",
+      "closed_single_shell": true
+    },
+    {
+      "file": "maru60-bottom-left.3mf",
+      "sha256": "44e6ccb633b329938d389f078fbcd51a8721f1992640af7b190be2546639be50",
+      "has_gcode": false,
+      "fine_layer_metadata": null,
+      "closed_single_shell": true
+    },
+    {
+      "file": "maru60-bottom-right.3mf",
+      "sha256": "8a375c728ca1198e662c0b81c3534303987cf557535dde156ffd0906f4f587aa",
+      "has_gcode": false,
+      "fine_layer_metadata": null,
+      "closed_single_shell": true
+    }
+  ],
+  "insert_skin": [
+    {
+      "hole": "U-BL.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "U-BL.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-BL.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 0.81804,
+      "sampled_skin_max_mm": 0.841,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-BL.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 0.81804,
+      "sampled_skin_max_mm": 0.841,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "U-BR.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "U-BR.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-BR.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 0.81804,
+      "sampled_skin_max_mm": 0.841,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-BR.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 0.81804,
+      "sampled_skin_max_mm": 0.841,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "U-FL.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "U-FL.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-FL.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.23379,
+      "sampled_skin_max_mm": 1.79889,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-FL.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.23379,
+      "sampled_skin_max_mm": 1.79889,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "U-FR.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "U-FR.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.8,
+      "sampled_skin_max_mm": 1.8,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-FR.1",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.23379,
+      "sampled_skin_max_mm": 1.79889,
+      "insert_end_to_bore_bottom_mm": 0.2
+    },
+    {
+      "hole": "L-FR.2",
+      "sample_count": 193,
+      "sampled_skin_min_mm": 1.23379,
+      "sampled_skin_max_mm": 1.79889,
+      "insert_end_to_bore_bottom_mm": 0.2
+    }
+  ],
+  "lower_relative_xy_scale_sensitivity": [
+    {
+      "lower_relative_xy_scale": 1.0,
+      "case_overlap_mm3": 0.000755
+    },
+    {
+      "lower_relative_xy_scale": 1.001,
+      "case_overlap_mm3": 0.000756
+    },
+    {
+      "lower_relative_xy_scale": 1.002,
+      "case_overlap_mm3": 0.000757
+    },
+    {
+      "lower_relative_xy_scale": 1.003,
+      "case_overlap_mm3": 48.593425
+    }
+  ],
+  "usb_gauges": {
+    "legacy_pcb_top_zp_mm": 12.5,
+    "symmetric_seated_shift_mm": 0.45,
+    "plug_width_height_mm": [
+      12.35,
+      6.5
+    ],
+    "poses": [
+      {
+        "shift_from_legacy_reference_mm": -0.5,
+        "shift_from_symmetric_seated_mm": -0.95,
+        "plug_vs_case_mm3": 0.0,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": -0.25,
+        "shift_from_symmetric_seated_mm": -0.7,
+        "plug_vs_case_mm3": 0.0,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 0,
+        "shift_from_symmetric_seated_mm": -0.45,
+        "plug_vs_case_mm3": 0.0,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 0.45,
+        "shift_from_symmetric_seated_mm": 0.0,
+        "plug_vs_case_mm3": 0.0,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 0.8,
+        "shift_from_symmetric_seated_mm": 0.35,
+        "plug_vs_case_mm3": 0.0,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 1.0,
+        "shift_from_symmetric_seated_mm": 0.55,
+        "plug_vs_case_mm3": 0.0,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 1.25,
+        "shift_from_symmetric_seated_mm": 0.8,
+        "plug_vs_case_mm3": 3.829717,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 1.5,
+        "shift_from_symmetric_seated_mm": 1.05,
+        "plug_vs_case_mm3": 8.838868,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 2.0,
+        "shift_from_symmetric_seated_mm": 1.55,
+        "plug_vs_case_mm3": 19.774928,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 0.0
+      },
+      {
+        "shift_from_legacy_reference_mm": 3.0,
+        "shift_from_symmetric_seated_mm": 2.55,
+        "plug_vs_case_mm3": 35.707467,
+        "usb_body_vs_bottom_mm3": 0.0,
+        "pcb_envelope_vs_bottom_mm3": 23405.593058
+      }
+    ],
+    "first_contacts": {
+      "plug_vs_case": {
+        "upward_from_symmetric_seated_mm": 0.99706,
+        "downward_from_symmetric_seated_mm": 0.63
+      },
+      "usb_body_vs_bottom": {
+        "upward_from_symmetric_seated_mm": null,
+        "downward_from_symmetric_seated_mm": 2.83
+      },
+      "pcb_envelope_vs_bottom": {
+        "upward_from_symmetric_seated_mm": null,
+        "downward_from_symmetric_seated_mm": 1.65
+      }
+    },
+    "plug_inflated_0p2_each_side_first_contacts": {
+      "upward_from_symmetric_seated_mm": 0.74175,
+      "downward_from_symmetric_seated_mm": 0.43
+    },
+    "old_report_caveat": "0.08 is obtained from a bridge clipped at Z=12.4, not a minimum separation. 0.39 uses the general cavity floor and ignores the deeper local USB pocket."
+  }
+}

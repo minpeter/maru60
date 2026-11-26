@@ -1,0 +1,61 @@
+{
+  "jobs": [
+    {
+      "name": "top-left",
+      "source": "models/final-6095-luban32-inserts-20261117/maru60-top-left.3mf",
+      "source_sha256": "19de47f93244241a362318752612c4c72422076a68df5de18003bafad4825271",
+      "material": "PLA",
+      "profile": "process-top-left.json",
+      "fine_layer_range_mm": [
+        4.8,
+        10.0
+      ],
+      "support": "none",
+      "final_spool_color_and_ams_slot": null
+    },
+    {
+      "name": "top-right",
+      "source": "models/final-6095-luban32-inserts-20261117/maru60-top-right.3mf",
+      "source_sha256": "050f766e436a039526637c31bbb4896caa748248dddc7671a35ce7899902d4ef",
+      "material": "PLA",
+      "profile": "process-top-right.json",
+      "fine_layer_range_mm": [
+        4.8,
+        10.0
+      ],
+      "support": "none",
+      "final_spool_color_and_ams_slot": null
+    },
+    {
+      "name": "bottom-left",
+      "source": "models/final-6095-luban32-inserts-20261117/maru60-bottom-left.3mf",
+      "source_sha256": "44e6ccb633b329938d389f078fbcd51a8721f1992640af7b190be2546639be50",
+      "material": "PETG",
+      "profile": "process-bottom-left.json",
+      "fine_layer_range_mm": null,
+      "support": "outer tray steps + USB roof, same PETG",
+      "final_spool_color_and_ams_slot": null
+    },
+    {
+      "name": "bottom-right",
+      "source": "models/final-6095-luban32-inserts-20261117/maru60-bottom-right.3mf",
+      "source_sha256": "8a375c728ca1198e662c0b81c3534303987cf557535dde156ffd0906f4f587aa",
+      "material": "PETG",
+      "profile": "process-bottom-right.json",
+      "fine_layer_range_mm": null,
+      "support": "outer tray steps, same PETG",
+      "final_spool_color_and_ams_slot": null
+    }
+  ],
+  "printer_contacted": false,
+  "review_only": true,
+  "profiles_sha256": {
+    "filament-petg.json": "facfc2cfe02dc7966d4be22f306907e43ef6dfd51f940b648cfef38122742391",
+    "filament-pla.json": "c0cf4fdfc3ac2c5d725e2ee0adbaa9c781acc121433d94bec7623af591e386db",
+    "machine.json": "a940a102c8e7937aac47c3cba761b31ab3fd1f6ec350d8ae7aa9361fda5fcb6d",
+    "process-bottom-right.json": "7e5b121f65721496d32da9253f9ddcd2effe737916ad8afd05515a4a45bf4314",
+    "process-bottom-left.json": "7e5b121f65721496d32da9253f9ddcd2effe737916ad8afd05515a4a45bf4314",
+    "process-top-right.json": "e9d861763e7618ced55fc347f0cfb0acea53560af9bebb393f1c060dd16dff3f",
+    "process-top-left.json": "e9d861763e7618ced55fc347f0cfb0acea53560af9bebb393f1c060dd16dff3f"
+  }
+}
