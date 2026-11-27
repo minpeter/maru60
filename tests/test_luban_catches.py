@@ -62,6 +62,37 @@ class LubanCatchOptionTest(unittest.TestCase):
             self.assertGreater(s_half.volume() - i_half.volume(), 25.0)
         self.assertGreater(bot_self.volume() - bot_ins.volume(), 30.0)
 
+    def test_dedicated_rounded_pocket_removes_stock_mushroom_lobes(self):
+        # Verify all 4 LUBAN32 pockets have the clean 23.6 mm width without stock CNC mushroom lobes (X +/- 13.5..14.8).
+        halves = top.build_halves("6095-trimode", luban_catches=True, inserts=True)
+        case = halves[0] + halves[1]
+        for name, sx, sy in top.strike_centers_p(luban=True):
+            wx, wy = top.pw(sx, sy)
+            skirt_sign = 1.0 if name.startswith("B") else -1.0
+            # Inside pocket at X +/- 11.0 (barrel clearance): must be empty above Z_p = 5.00
+            for dx in (-11.0, 11.0):
+                clear_probe = md.Manifold.cube([0.4, 2.0, 3.0]).translate([wx + dx - 0.2, wy - 1.0, 5.2])
+                self.assertLess((case ^ clear_probe).volume(), 0.001, (name, dx))
+            # Outside dedicated 23.6 mm pocket at X +/- 13.5 near skirt wall (where stock mushroom lobes lived): solid!
+            y_lobe = wy + skirt_sign * (top.LUBAN_POCKET_HALF_W - 1.2)
+            for dx in (-13.5, 13.5):
+                wall_probe = md.Manifold.cube([0.6, 0.8, 3.0]).translate([wx + dx - 0.3, y_lobe - 0.4, 6.2])
+                self.assertLess((wall_probe - case).volume(), 0.001, (name, dx))
+
+    def test_back_dovetail_and_half_lap_lock_x_and_preserve_bl(self):
+        left, right = top.build_halves("6095-trimode", luban_catches=True, inserts=True)
+        back_box = md.Manifold.cube([40.0, 30.0, 25.0]).translate([15.0, 180.0, -1.0])
+        pull = float((left.translate([-1.0, 0.0, 0.0]) ^ right ^ back_box).volume())
+        self.assertGreater(pull, 5.0, "Back-seam hook dovetail must mechanically resist X separation")
+        # Both BL inserts lie wholly in RightHalf.
+        _, bl_sx, bl_sy = next(s for s in top.strike_centers_p(luban=True) if s[0] == "BL")
+        bl_x, bl_y = top.pw(bl_sx, bl_sy)
+        for dx in (-5.5, 5.5):
+            ring = (md.Manifold.cylinder(2.0, 2.5, circular_segments=48)
+                    - md.Manifold.cylinder(2.2, 1.7, circular_segments=48)).translate([bl_x + dx, bl_y, 2.5])
+            self.assertLess((ring - right).volume(), 0.001, dx)
+            self.assertLess((ring ^ left).volume(), 0.001, dx)
+
     def test_rejects_other_catch_options(self):
         with self.assertRaises(ValueError):
             top.build_halves(spec.default_board(), luban_catches=True, catch_inserts=True)

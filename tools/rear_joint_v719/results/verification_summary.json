@@ -1,0 +1,601 @@
+{
+  "kama_bolt": {
+    "status": "ALL_PASSED",
+    "style": "kama_bolt",
+    "extra_hardware": "1x spare CANOT M2 OD3.5xL3.0 brass insert + 1x M2x6 90-deg countersunk (CSK, ISO 10642/DIN 7991) screw",
+    "serialized_3mf_reload": {
+      "LeftHalf": {
+        "watertight": true,
+        "shells": 1,
+        "degenerate_faces": 0,
+        "volume_mm3": 87337.1,
+        "extents_mm": [
+          203.95,
+          197.77,
+          20.12
+        ]
+      },
+      "RightHalf": {
+        "watertight": true,
+        "shells": 1,
+        "degenerate_faces": 0,
+        "volume_mm3": 81240.14,
+        "extents_mm": [
+          152.15,
+          197.77,
+          20.12
+        ]
+      }
+    },
+    "x2d_plate_3mf_bounds": {
+      "maru60-hhkb-left-plate.3mf": {
+        "min_mm": [
+          26.02,
+          29.11,
+          0.0
+        ],
+        "max_mm": [
+          229.97,
+          226.88,
+          20.12
+        ]
+      },
+      "maru60-hhkb-right-plate.3mf": {
+        "min_mm": [
+          51.92,
+          29.11,
+          0.0
+        ],
+        "max_mm": [
+          204.07,
+          226.88,
+          20.12
+        ]
+      }
+    },
+    "fine_layer_z": [
+      4.8,
+      10.0
+    ],
+    "kinematics_91step": {
+      "rear_seated_ov_mm3": -0.0,
+      "rear_max_slide_ov_mm3": 0.0,
+      "full_max_outside_actual_ribs_mm3": 0.0,
+      "full_free_slide_drag_ge_3p2_mm3": 0.0,
+      "slide_dy_pos0p05_mm3": 0.0,
+      "slide_dy_neg0p05_mm3": 0.0,
+      "slide_yaw_pm0p03deg_mm3": {
+        "-0.03deg": 2.0867,
+        "+0.03deg": 0.482
+      },
+      "layer1_elephants_foot_0p05_overlap_mm2": 0.0,
+      "gap3_min_xy_clearance_mm": 0.0599
+    },
+    "z_stop_suite3b": {
+      "flush_bolt_datum_bearing_dz_minus0p02_mm3": 0.2078,
+      "full_non_datum_dz_minus0p18_mm3": -0.0,
+      "rear_non_datum_dz_minus0p18_mm3": 0.0,
+      "rear_total_dz_minus0p25_mm3": 3.304,
+      "rear_total_dz_minus0p50_mm3": 8.646
+    },
+    "six_dof_rear_locks": {
+      "x_pull_0p10_0p25_1p0_mm3": [
+        1.136,
+        5.549,
+        28.145
+      ],
+      "x_push_0p10_mm3": 4.04,
+      "y_lock_pos0p25_neg0p25_pos0p50_neg0p50_mm3": [
+        34.151,
+        4.256,
+        83.886,
+        10.068
+      ],
+      "z_lift_unbolted_0p50_mm3": 0.0
+    },
+    "skirt_single_owner_min_thickness_mm": {
+      "full_volume_missing_mm3": 0.0,
+      "z11": 2.85,
+      "z15": 2.85,
+      "z19.5": 2.85
+    },
+    "exterior_back_wall_gouge_mm2": 0.0,
+    "fine_section_minima_dx0p10": {
+      "left_arm_x32p4_to_40": {
+        "A": 75.29,
+        "Iv": 582.62,
+        "Ih": 381.51,
+        "x_A": 32.45,
+        "x_Iv": 32.45,
+        "x_Ih": 32.45
+      },
+      "right_neck_x29_to_34": {
+        "A": 58.7,
+        "Iv": 1943.26,
+        "Ih": 42.53,
+        "x_A": 32.05,
+        "x_Iv": 32.05,
+        "x_Ih": 32.05
+      },
+      "right_bl_bezel_max_parts": 1
+    },
+    "bl_strike_18x7p2x2p0_collision_mm3": 0.0,
+    "bl_pilot_ownership": {
+      "left": [
+        1.0,
+        0.0
+      ],
+      "right": [
+        0.0,
+        1.0
+      ]
+    },
+    "insert_audits_all_bores": [
+      {
+        "name": "BL_L",
+        "xy": [
+          47.6,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "BL_R",
+        "xy": [
+          58.6,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "BR_L",
+        "xy": [
+          -59.25,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "BR_R",
+        "xy": [
+          -48.25,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FL_L",
+        "xy": [
+          47.23,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FL_R",
+        "xy": [
+          58.23,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FR_L",
+        "xy": [
+          -58.83,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FR_R",
+        "xy": [
+          -47.83,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "Gap3_clamp_CANOT",
+        "xy": [
+          28.3,
+          191.75
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      }
+    ],
+    "kama_bolt_screw_3d_audit": {
+      "screw_spec": "ISO 10642 / DIN 7991 M2x6 90-deg CSK (dk=4.00, L=6.00)",
+      "csk_head_top_z_mm": 8.5,
+      "flush_pose_brass_engagement_mm": 2.5,
+      "m2x5_csk_brass_engagement_mm": 1.5,
+      "bore_floor_tip_margin_mm": 0.7,
+      "csk_head_subflush_mm": 1.19,
+      "cbore_to_inner_skirt_wall_mm": 1.02,
+      "head_collision_mm3": 0.0,
+      "head_seat_bearing_mm3": 0.3314,
+      "shaft_outside_membrane_col_mm3": 1e-05
+    },
+    "printability_suite5_hardened": {
+      "left_0p20": {
+        "layer_mm": 0.2,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 1.5,
+        "max_overhang_z_mm": 7.43,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      },
+      "right_0p20": {
+        "layer_mm": 0.2,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 0.0,
+        "max_overhang_z_mm": 0.0,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      },
+      "left_0p10": {
+        "layer_mm": 0.1,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 1.8,
+        "max_overhang_z_mm": 7.33,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      },
+      "right_0p10": {
+        "layer_mm": 0.1,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 0.0,
+        "max_overhang_z_mm": 0.0,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      }
+    },
+    "independent_virtual_gauges": {
+      "existing_bottomcase_collision_mm3": 0.000749,
+      "plate_z7p50_col_mm3": 0.0,
+      "plate_z7p25_col_mm3": 0.0,
+      "gasket_caps_12_col_mm3": 0.0
+    }
+  },
+  "gooseneck": {
+    "status": "ALL_PASSED",
+    "style": "gooseneck",
+    "extra_hardware": "NONE (pure 2-piece topcase + existing LUBAN 32mm BL strike plate & 2 M2 screws)",
+    "serialized_3mf_reload": {
+      "LeftHalf": {
+        "watertight": true,
+        "shells": 1,
+        "degenerate_faces": 0,
+        "volume_mm3": 87540.83,
+        "extents_mm": [
+          204.15,
+          197.77,
+          20.12
+        ]
+      },
+      "RightHalf": {
+        "watertight": true,
+        "shells": 1,
+        "degenerate_faces": 0,
+        "volume_mm3": 81111.24,
+        "extents_mm": [
+          152.15,
+          197.77,
+          20.12
+        ]
+      }
+    },
+    "x2d_plate_3mf_bounds": {
+      "maru60-hhkb-left-plate.3mf": {
+        "min_mm": [
+          25.93,
+          29.11,
+          0.0
+        ],
+        "max_mm": [
+          230.07,
+          226.88,
+          20.12
+        ]
+      },
+      "maru60-hhkb-right-plate.3mf": {
+        "min_mm": [
+          51.92,
+          29.11,
+          0.0
+        ],
+        "max_mm": [
+          204.07,
+          226.88,
+          20.12
+        ]
+      }
+    },
+    "fine_layer_z": [
+      4.8,
+      10.0
+    ],
+    "kinematics_91step": {
+      "rear_seated_ov_mm3": 0.0,
+      "rear_max_slide_ov_mm3": 0.0,
+      "full_max_outside_actual_ribs_mm3": 0.0,
+      "full_free_slide_drag_ge_3p2_mm3": 0.0,
+      "slide_dy_pos0p05_mm3": 0.0,
+      "slide_dy_neg0p05_mm3": 0.0,
+      "slide_yaw_pm0p03deg_mm3": {
+        "-0.03deg": 0.0,
+        "+0.03deg": 0.0
+      },
+      "layer1_elephants_foot_0p05_overlap_mm2": 0.0,
+      "gap3_min_xy_clearance_mm": 0.1
+    },
+    "z_stop_suite3b": {
+      "full_dz_minus0p18_mm3": -0.0,
+      "full_dz_minus0p25_mm3": 11.465,
+      "rear_dz_minus0p18_mm3": 0.0,
+      "rear_dz_minus0p25_mm3": 1.17,
+      "rear_dz_minus0p50_mm3": 7.155
+    },
+    "six_dof_rear_locks": {
+      "x_pull_0p10_0p25_1p0_mm3": [
+        0.0,
+        2.273,
+        37.314
+      ],
+      "x_push_0p10_mm3": 0.0,
+      "y_lock_pos0p25_neg0p25_pos0p50_neg0p50_mm3": [
+        24.788,
+        8.429,
+        75.072,
+        23.369
+      ],
+      "z_lift_unbolted_0p50_mm3": 0.0
+    },
+    "skirt_single_owner_min_thickness_mm": {
+      "full_volume_missing_mm3": 0.0,
+      "z11": 2.85,
+      "z15": 2.85,
+      "z19.5": 2.85
+    },
+    "exterior_back_wall_gouge_mm2": 0.0,
+    "fine_section_minima_dx0p10": {
+      "left_arm_x32p4_to_40": {
+        "A": 40.8,
+        "Iv": 312.33,
+        "Ih": 61.72,
+        "x_A": 32.95,
+        "x_Iv": 32.95,
+        "x_Ih": 32.95
+      },
+      "right_neck_x29_to_34": {
+        "A": 29.95,
+        "Iv": 163.09,
+        "Ih": 33.13,
+        "x_A": 29.45,
+        "x_Iv": 29.35,
+        "x_Ih": 29.55
+      },
+      "right_bl_bezel_max_parts": 1
+    },
+    "bl_strike_18x7p2x2p0_collision_mm3": 0.0,
+    "bl_pilot_ownership": {
+      "left": [
+        1.0,
+        0.0
+      ],
+      "right": [
+        0.0,
+        1.0
+      ]
+    },
+    "insert_audits_all_bores": [
+      {
+        "name": "BL_L",
+        "xy": [
+          47.6,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "BL_R",
+        "xy": [
+          58.6,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "BR_L",
+        "xy": [
+          -59.25,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "BR_R",
+        "xy": [
+          -48.25,
+          190.95
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FL_L",
+        "xy": [
+          47.23,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FL_R",
+        "xy": [
+          58.23,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FR_L",
+        "xy": [
+          -58.83,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      },
+      {
+        "name": "FR_R",
+        "xy": [
+          -47.83,
+          86.77
+        ],
+        "z_band": [
+          2.0,
+          5.0
+        ],
+        "bore_filled_mm3": 0.0,
+        "surround_1p3_missing_mm3": 0.0,
+        "tool_blocked_mm3": 0.0
+      }
+    ],
+    "kama_bolt_screw_3d_audit": {},
+    "printability_suite5_hardened": {
+      "left_0p20": {
+        "layer_mm": 0.2,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 0.0,
+        "max_overhang_z_mm": 0.0,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      },
+      "right_0p20": {
+        "layer_mm": 0.2,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 0.0,
+        "max_overhang_z_mm": 0.0,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      },
+      "left_0p10": {
+        "layer_mm": 0.1,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 0.0,
+        "max_overhang_z_mm": 0.0,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      },
+      "right_0p10": {
+        "layer_mm": 0.1,
+        "floating_islands": 0,
+        "max_flat_overhang_mm": 0.0,
+        "max_overhang_z_mm": 0.0,
+        "max_midair_hole_arc_mm": 0.0,
+        "max_midair_hole_z_mm": 0.0
+      }
+    },
+    "independent_virtual_gauges": {
+      "existing_bottomcase_collision_mm3": 0.000754,
+      "plate_z7p50_col_mm3": 0.0,
+      "plate_z7p25_col_mm3": 0.0,
+      "gasket_caps_12_col_mm3": 0.0
+    }
+  }
+}

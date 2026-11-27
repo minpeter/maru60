@@ -1,0 +1,228 @@
+{
+  "status": "PASS",
+  "verification_mode": "independent_gerber_and_dxf_readback",
+  "outline_identical_to_plate_gas": true,
+  "bounds_mm": [
+    -0.0,
+    1.018,
+    285.9,
+    106.467
+  ],
+  "hhkb_keys": 60,
+  "total_cutouts": 62,
+  "hhkb_blockers_closed_solid": true,
+  "wide_shared_cutouts": [
+    {
+      "key_u": 1.75,
+      "center": [
+        16.74,
+        53.77
+      ],
+      "x_span_mm": [
+        -11.77,
+        7.0
+      ],
+      "total_width_mm": 18.77
+    },
+    {
+      "key_u": 2.25,
+      "center": [
+        264.39,
+        53.77
+      ],
+      "x_span_mm": [
+        -15.84,
+        15.84
+      ],
+      "total_width_mm": 31.68
+    },
+    {
+      "key_u": 2.25,
+      "center": [
+        21.51,
+        34.72
+      ],
+      "x_span_mm": [
+        -15.84,
+        15.84
+      ],
+      "total_width_mm": 31.68
+    }
+  ],
+  "spacebar_7u": {
+    "style": "separated_solo_slots",
+    "center_switch_mm": [
+      14.0,
+      14.0
+    ],
+    "solid_bridge_to_stabs_mm": 46.25,
+    "stabilizer_slots": [
+      {
+        "side": "left",
+        "width_mm": 7.8,
+        "height_mm": 17.3,
+        "y_from_sw_ctr_mm": [
+          -7.8,
+          9.5
+        ],
+        "front_rail_mm": 2.3,
+        "min_web_to_neighbor_mm": 2.55,
+        "pcb_npth_2d_overhang_mm2": {
+          "screw_south": 1.29,
+          "insert_north": 1.62
+        }
+      },
+      {
+        "side": "right",
+        "width_mm": 7.8,
+        "height_mm": 17.3,
+        "y_from_sw_ctr_mm": [
+          -7.8,
+          9.5
+        ],
+        "front_rail_mm": 2.3,
+        "min_web_to_neighbor_mm": 2.55,
+        "pcb_npth_2d_overhang_mm2": {
+          "screw_south": 1.29,
+          "insert_north": 1.62
+        }
+      }
+    ]
+  },
+  "stabilizers_2p25u": {
+    "lshift_2p25u": {
+      "total_width_mm": 31.68,
+      "left_lobe_y_from_sw_ctr_mm": [
+        -9.0,
+        9.0
+      ],
+      "right_lobe_y_from_sw_ctr_mm": [
+        -9.0,
+        9.0
+      ],
+      "min_web_to_outer_mm": 3.169,
+      "min_web_to_neighbor_mm": 3.049
+    },
+    "enter_2p25u": {
+      "total_width_mm": 31.68,
+      "left_lobe_y_from_sw_ctr_mm": [
+        -9.0,
+        9.0
+      ],
+      "right_lobe_y_from_sw_ctr_mm": [
+        -9.0,
+        9.0
+      ],
+      "min_web_to_outer_mm": 5.668,
+      "min_web_to_neighbor_mm": 3.05
+    }
+  },
+  "global_min_web_to_outer_mm": 2.3,
+  "global_min_web_inter_cutout_mm": 2.55,
+  "max_fragile_tooth_area_mm2": 0.1021,
+  "router_bit_mm": 1.0,
+  "max_uncut_void_mm2": 0.003,
+  "plate_area_mm2": 15618.83,
+  "solid_fill_pct": 55.2,
+  "gko_readback": {
+    "loop_count": 63,
+    "arc_count": 308,
+    "max_arc_radius_err_mm": 0.0,
+    "max_closure_err_mm": 0.0,
+    "min_linear_segment_mm": 0.5,
+    "outer_winding": "CCW",
+    "cutout_windings_all_cw": true
+  },
+  "dxf_symdiff_vs_gko_mm2": 0.01506,
+  "dxf_max_cutout_vertices": 24,
+  "witness_coupon_audit": {
+    "space_7u_full": {
+      "contained_cutouts": 10,
+      "partial_cutouts": 0,
+      "min_seam_wall_mm": 1.9
+    },
+    "lshift_left_blocker": {
+      "contained_cutouts": 5,
+      "partial_cutouts": 0,
+      "min_seam_wall_mm": 1.451
+    },
+    "enter_right_edge": {
+      "contained_cutouts": 4,
+      "partial_cutouts": 0,
+      "min_seam_wall_mm": 1.519
+    }
+  },
+  "copper_readback": {
+    "gtl": {
+      "dark_regions": 1,
+      "clear_regions": 62,
+      "total_vertices": 2453,
+      "micro_segments_lt_0p01mm": 0,
+      "area_mm2": 12571.09
+    },
+    "gbl_matches_gtl": true,
+    "measured_min_pullback_mm": 0.505,
+    "copper_in_gasket_tabs_mm2": 0.0,
+    "copper_coverage_of_plate_pct": 80.5,
+    "island_count": 1
+  },
+  "silkscreen_readback": {
+    "gto_stroke_width_mm": 0.2,
+    "gbo_stroke_width_mm": 0.2,
+    "measured_min_ink_edge_clearance_mm": 0.841,
+    "min_char_ink_gap_mm": 0.185,
+    "gto_clear_of_visible_keycap_opening": true,
+    "gbo_mirrored_verified": true,
+    "retired_jlc_token_absent": true,
+    "gto_filled_polygons": 12,
+    "gbo_filled_polygons": 29,
+    "gto_strokes": 0,
+    "gbo_strokes": 8,
+    "micro_segments_lt_0p01mm": 0
+  },
+  "gasket_stack_audit": {
+    "nominal_1p60mm": {
+      "plate_thickness_mm": 1.6,
+      "free_stack_mm": 5.4,
+      "compression_per_side_mm": 0.3,
+      "silicone_compression_pct": 15.8
+    },
+    "jlcpcb_max_1p76mm": {
+      "plate_thickness_mm": 1.76,
+      "free_stack_mm": 5.56,
+      "compression_per_side_mm": 0.38,
+      "silicone_compression_pct": 20.0
+    }
+  },
+  "gerber_layers_verified": [
+    "maru60-hhkb-pcb-mount-plate-v2.GBL",
+    "maru60-hhkb-pcb-mount-plate-v2.GBO",
+    "maru60-hhkb-pcb-mount-plate-v2.GBS",
+    "maru60-hhkb-pcb-mount-plate-v2.GKO",
+    "maru60-hhkb-pcb-mount-plate-v2.GTL",
+    "maru60-hhkb-pcb-mount-plate-v2.GTO",
+    "maru60-hhkb-pcb-mount-plate-v2.GTS"
+  ],
+  "artifacts": {
+    "dxf_path": "/home/minpeter/github.com/minpeter/maru60/models/fr4-hhkb-full-pcb-mount-v2-20261127/maru60-hhkb-pcb-mount-plate-v2.dxf",
+    "gerber_zip_path": "/home/minpeter/github.com/minpeter/maru60/models/fr4-hhkb-full-pcb-mount-v2-20261127/maru60-hhkb-pcb-mount-plate-v2-fr4-gerber.zip",
+    "gerber_zip_bytes": 43223,
+    "gerber_zip_sha256": "e1c77b2478b27f38dfcb4d18d32597900c5439684fd23dc16d798921bccfec61",
+    "gerber_layers": [
+      "maru60-hhkb-pcb-mount-plate-v2.GBL",
+      "maru60-hhkb-pcb-mount-plate-v2.GBO",
+      "maru60-hhkb-pcb-mount-plate-v2.GBS",
+      "maru60-hhkb-pcb-mount-plate-v2.GKO",
+      "maru60-hhkb-pcb-mount-plate-v2.GTL",
+      "maru60-hhkb-pcb-mount-plate-v2.GTO",
+      "maru60-hhkb-pcb-mount-plate-v2.GTS"
+    ],
+    "visual_stl_path": "/home/minpeter/github.com/minpeter/maru60/models/fr4-hhkb-full-pcb-mount-v2-20261127/maru60-hhkb-pcb-mount-plate-v2-visual-1p6mm.stl",
+    "fit_coupon_3mf_path": "/home/minpeter/github.com/minpeter/maru60/models/fr4-hhkb-full-pcb-mount-v2-20261127/maru60-hhkb-pcb-mount-plate-v2-fit-coupon-1p6mm.3mf",
+    "fit_coupon_size_mm": [
+      150.9,
+      97.2,
+      1.6
+    ]
+  }
+}

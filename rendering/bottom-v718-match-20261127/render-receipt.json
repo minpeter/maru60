@@ -1,0 +1,80 @@
+{
+  "blender": "5.2.2 LTS",
+  "engine": "Cycles CPU",
+  "samples": 56,
+  "resolution": [
+    1800,
+    1260
+  ],
+  "variant": "6095-trimode / luban32 / canot-inserts / no-battery-bay + v7.18-council-refined top",
+  "renders": [
+    {
+      "image": "bottom-interior.png",
+      "seconds": 46.14,
+      "sha256": "b89dc830dff96ebf65dd00b7fd3c334b22bd9a51ec2958f66b9e209e262a6388",
+      "pose": {
+        "name": "bottom-interior",
+        "group": "bottom",
+        "color_mode": "split",
+        "show_inserts": true,
+        "rotation_x": 174,
+        "offset": [
+          0.12,
+          0.24,
+          0.46
+        ]
+      }
+    },
+    {
+      "image": "bottom-underside.png",
+      "seconds": 41.29,
+      "sha256": "c0a9e8df399629f0e86228daf4feff4bc2f17aab2d85404d9b877bc69873c007",
+      "pose": {
+        "name": "bottom-underside",
+        "group": "bottom",
+        "color_mode": "split",
+        "show_inserts": false,
+        "rotation_x": -6,
+        "offset": [
+          0.16,
+          0.28,
+          0.4
+        ]
+      }
+    },
+    {
+      "image": "assembled-front.png",
+      "seconds": 46.15,
+      "sha256": "502477e5719eb6f0cd1e66e505509b7983198129d13801eafa584cb55b6425e4",
+      "pose": {
+        "name": "assembled-front",
+        "group": "all",
+        "color_mode": "match",
+        "show_inserts": false,
+        "rotation_x": 174,
+        "offset": [
+          0.24,
+          0.36,
+          0.3
+        ]
+      }
+    },
+    {
+      "image": "assembled-rear.png",
+      "seconds": 51.64,
+      "sha256": "fc083ef454e7b1258142dd30a1cbabb408a7c1e9857666cfd14fc4bb7339d578",
+      "pose": {
+        "name": "assembled-rear",
+        "group": "all",
+        "color_mode": "match",
+        "show_inserts": false,
+        "rotation_x": 174,
+        "offset": [
+          0.28,
+          -0.34,
+          0.2
+        ]
+      }
+    }
+  ]
+}

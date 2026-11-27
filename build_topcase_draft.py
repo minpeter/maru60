@@ -24,9 +24,10 @@ photo metrology of the silicone gasket caps and ball-catch pockets (IMG_0201..IM
       6. USB-C notch (14.75 wide for cable plugs, stock 12.8 selectable in spec/, 8.7 deep from the lip, R1.5 closed-end
          corners and convex R0.5 rounds at the open lip ends). Gasket mount only: no top-mount screws.
   - Staggered split into two X2D halves: X = -2.9 through the wrist rest and front bezel (3 dovetails); the back bezel runs
-    on in the LeftHalf to the back-left (BL) strike centre, where the stock strike plate (one M2 per half) and a wedge key
-    join the back seam. Each male part keeps its 45-deg print ramp and the female side fills under it, so every joint
-    closes over all faces with a 0.20 mm glue line and nothing needs support.
+    on in the LeftHalf to Solid Block A (X = 28.00, full Z_p = 9.69 mm height between BackCap4 and BL), where a 4th vertical-
+    sliding hook dovetail merged with a full-height 45-deg ramped skirt half-lap joins the halves while keeping BL unbroken.
+    Each male part keeps its 45-deg print ramp and the female side fills under it, so every joint closes with a 0.20 mm
+    vertical glue line and nothing needs support.
 
 Interface values (stock top case, INKC plate, gasket caps, ball catches, bumpons) come from `spec/` via rule60_spec.py;
 `--board` picks the PCB whose USB-C position sets the notch (spec/boards.json, or `universal` for all known boards).
@@ -114,23 +115,32 @@ JOINTS_SPEC = [
 # and the inner case wall (Y=82.80). Let the blue/left tongue finish that edge;
 # keep its wrist-side dovetail flank and ramp, and open only the keyboard-side end.
 FRONT_JOINT_OPEN_END_Y = round(WRIST_D + FRONT_WALL, 3)
-# Staggered split: wrist rest, front bezel and keycap opening split at MAIN_SEAM_X; the back bezel
-# runs on in the LeftHalf to the centre of the back strike on the +X side (the stock back-left, BL, in the underside
-# view), so the stock strike plate (2 x M2 at 13.0 mm pitch) bridges the back seam with one screw in each half, and the
-# back-centre cap pocket stays in one piece. The step from MAIN_SEAM_X to the back seam runs at `SPLIT_STEP_Y` through the
-# keycap opening, where there is no material.
+# Staggered split: wrist rest, front bezel and keycap opening split at MAIN_SEAM_X; the back bezel runs on in the
+# LeftHalf to Solid Block A (`X = 22.0 .. 38.3` stock / `40.3` luban, full `Z_p = 9.69 mm` height between BackCap4 and
+# the BL strike pocket). There a 4th vertical-sliding hook dovetail (`Z_p = 2.20 .. 9.69`) merged with a full-height
+# 45-deg ramped skirt half-lap (`Z_p = 2.20 .. 20.01`, `1.425 mm` half-wall overlap) locks X pull-apart, Y shear, and
+# skirt-lip bending while keeping the BL strike pocket unbroken in RightHalf and leaving a single straight hairline seam
+# on both top and back exterior faces.
 BACK_SEAM_STRIKE = next(n for n, x, wall, _ in STRIKE_SITES if wall == "back" and pw(x, 0.0)[0] > 0.0)
-BACK_SEAM_X = round(pw(next(x for n, x, *_ in STRIKE_SITES if n == BACK_SEAM_STRIKE), 0.0)[0], 3)  # world X (53.10)
-BACK_SEAM_GAP = 0.0     # End gap across the back seam: line-to-line, like every dovetail side face (owner)
+BACK_SEAM_X = 28.00      # World X in Solid Block A (6.0 mm from BackCap4; >= 5.15 mm wall from dovetail socket to BL)
+BACK_SEAM_GAP = 0.0      # Exterior seam face gap at X = BACK_SEAM_X: line-to-line
 SPLIT_STEP_Y = round((OPENING_P[1] + OPENING_P[3]) / 2 + DY_PW, 3)  # Mid keycap opening, world Y
-BACK_KEY_HW = 1.50      # Back-seam key half width (Y): a 45-deg wedge on the LeftHalf below the seam strike pocket floor
-BACK_KEY_Z0 = 2.00      # Key underside at the seam face (Z_p); it rises at 45 deg to the strike pocket floor
-BACK_KEY_CLR_Y = 0.0    # Notch clearance per side (Y): line-to-line (owner); under the wedge the notch keeps
-                        # `JOINT_Z_CLEAR` (vertical), like the dovetail landings and print ramps
+BACK_DT_PROJ = 5.00      # Back-bezel dovetail hook projection (+X into RightHalf)
+BACK_LAP_PROJ = 7.50     # Back outer-skirt inner half-lap projection (+X into RightHalf, full height to Z_p=20.01)
+BACK_TIP_CLEAR = 0.15    # Non-bearing internal X tip clearance on socket ends (X=33.15 and X=35.65)
+BACK_LAP_Y_CLEAR = 0.06  # Hidden Y sliding clearance on LeftHalf inner lap face (keeps RightHalf outer skin 1.425 mm)
+BACK_DT_Z_STOP = 2.00    # Unbroken top exterior skin thickness on RightHalf over the back joint (10 layers)
+BACK_BLOCK_INNER_Y = round(RELIEF_Y_P[1] + DY_PW, 3)                 # 187.24 mm (opening-side edge of Z_p=9.69 block)
+BACK_DT_HEAD_WALL = 1.81                                             # Solid RightHalf wall beside dovetail hook (>= 1.6 mm)
+BACK_DT_HEAD_Y = round(BACK_BLOCK_INNER_Y + BACK_DT_HEAD_WALL, 3)    # 189.05 mm
+BACK_DT_NECK_Y = round(BACK_DT_HEAD_Y + 1.35, 3)                     # 190.40 mm (opening-side dovetail neck at seam)
+BACK_DT_PINCH_Y = round(BACK_DT_NECK_Y + 0.25, 3)                    # 190.65 mm (neck taper at X = seam + 1.2 mm)
+BACK_INNER_SKIRT_Y = round(WRIST_D + CASE_D - SKIRT_WALL, 3)         # 194.92 mm
+BACK_SKIRT_LAP_Y = round(WRIST_D + CASE_D - SKIRT_WALL / 2.0, 3)     # 196.345 mm (1.425 mm outer skin on RightHalf)
 STRIKE_PILOT_DEPTH = 3.55  # Blind M2 pilot depth past the strike pocket floor (2.00 mm top skin left); a pilot deeper
                            # than the screw costs nothing, a shallower one stops a long screw before it clamps
 # Original-contour upper-only CANOT trial: coupon dimensions, not a manufacturer hole recommendation.
-CANOT_INSERT = {"hole_d": 3.2, "outer_d": 3.5, "length": 3.0, "bl2_recess": 0.35}
+CANOT_INSERT = {"hole_d": 3.2, "outer_d": 3.5, "length": 3.0, "bl2_recess": 0.0}
 # Experimental TC-M2x3.0 layout, exercised separately by tools/study_catch_inserts.py, not the published print files.
 # CNC Kitchen: D1 3.6, D2 3.2, L 3.0, blind hole >= L+1, W >= 1.3 measured from D2 (boss diameter >= 5.8).
 CATCH_INSERT = {"hole_d": 3.2, "depth": 4.0, "outer_d": 3.6, "length": 3.0,
@@ -157,7 +167,10 @@ LUBAN_BORE_DEPTH = 3.20  # CANOT L3 + 0.2 well, both cases (1.80 mm top skin lef
 LUBAN_WALL_OFFSET = round(0.17 + LUBAN["catch"]["width"] / 2, 3)  # Hardware centre line from the inner skirt wall:
                         # its outer side 0.02 inside the bottom-case rail face, its inner side clear of the plate edge
 LUBAN_POCKET_HALF_W = LUBAN_WALL_OFFSET  # Skirt-side pocket contour; the inward side opens into the keycap opening
-LUBAN_KEY_Z0 = 2.80      # Back-seam key underside: 0.8 shorter, keeping 1.3 mm round the U-BL.2 insert past its notch
+LUBAN_POCKET_HALF_LEN = 11.80  # Dedicated LUBAN pocket half-length (23.6 mm total; 1.5 mm/side past 20.6 mm barrel)
+LUBAN_SKIRT_CORNER_R = 1.20    # Clean rounded skirt-side pocket corners (replaces stock CNC mushroom lobes)
+LUBAN_MOUTH_FILLET_R = 1.00    # Smooth R1.0 mouth flare tangent to the keycap opening edge
+LUBAN_FINE_LAYER_Z = (4.80, 10.00)  # 0.10 mm fine band covering LUBAN_STRIKE_Z (5.00), Z_GASKET (6.30), Z_FLOOR (9.69)
 
 
 def strike_centers_p(*, purchased: bool = False, luban: bool = False) -> list[tuple[str, float, float]]:
@@ -179,25 +192,58 @@ def catch_screw_axes_p(sx: float, sy: float, *, purchased: bool = False, luban: 
     return [(round(sx + sign * dx, 3), round(sy + dy, 3)) for sign in (-1.0, 1.0)]
 
 
-def back_seam_key(*, z0: float = BACK_KEY_Z0, purchased: bool = False, luban: bool = False) -> dict[str, Any]:
-    """World X/Y, Z_p of the back-seam wedge key (LeftHalf) and its notch (RightHalf), centred on the seam strike. The
-    notch is the wedge lowered by `JOINT_Z_CLEAR`: a uniform glue line under the slope, no void (`notch_xz`: X, Z_p)."""
-    _, _, by_p = next(s for s in strike_centers_p(purchased=purchased, luban=luban) if s[0] == BACK_SEAM_STRIKE)
-    seat = LUBAN_STRIKE_Z if luban else PURCHASED_STRIKE_Z if purchased else Z_STRIKE
-    key_y = round(by_p + DY_PW, 3)
-    key_x0 = round(BACK_SEAM_X - BACK_SEAM_GAP / 2, 3)  # LeftHalf seam face
-    key_tip_x = round(key_x0 + seat - z0, 3)
-    notch_x0 = round(BACK_SEAM_X + BACK_SEAM_GAP / 2 - 0.3, 3)
-    notch_top = round(seat + 0.5, 3)  # into the open strike pocket
+def back_joint_polys_world(x0: float = BACK_SEAM_X, *, socket: bool = False) -> tuple[sg.Polygon, sg.Polygon]:
+    """2D XY polygons of the back-bezel merged hook-dovetail (`Z_p <= Z_FLOOR`) and full-height skirt half-lap.
+
+    Exterior seam (`X = x0`) and the opening-side dovetail hook flank stay line-to-line (`0.00 mm`).
+    Non-bearing internal tips take `BACK_TIP_CLEAR` on the socket, and LeftHalf's inner lap face takes
+    `BACK_LAP_Y_CLEAR` so RightHalf keeps its full 1.425 mm outer wall while preventing Z-slide binding.
+    """
+    tip_x = BACK_DT_PROJ + (BACK_TIP_CLEAR if socket else 0.0)
+    lap_x = BACK_LAP_PROJ + (BACK_TIP_CLEAR if socket else 0.0)
+    lap_y = BACK_SKIRT_LAP_Y if socket else round(BACK_SKIRT_LAP_Y - BACK_LAP_Y_CLEAR, 3)
+    # Keep the opening-side hook flank slope identical; extend straight past BACK_DT_PROJ for socket tip relief.
+    dt_pts = [
+        (x0 - 2.0, BACK_DT_NECK_Y),
+        (x0, BACK_DT_NECK_Y),
+        (x0 + 1.2, BACK_DT_PINCH_Y),
+        (x0 + BACK_DT_PROJ, BACK_DT_HEAD_Y),
+    ]
+    if socket and BACK_TIP_CLEAR > 0.0:
+        dt_pts.append((x0 + tip_x, BACK_DT_HEAD_Y))
+    dt_pts += [(x0 + tip_x, lap_y), (x0 - 2.0, lap_y)]
+    dt = sg.Polygon(dt_pts)
+    lap = sg.box(x0 - 2.0, BACK_INNER_SKIRT_Y, x0 + lap_x, lap_y)
+    return dt.union(lap), lap
+
+
+def back_joint_ramp_z(x_rel: float) -> float:
+    """45-deg self-supporting print ramp under the back dovetail + skirt half-lap (`x_rel = X - BACK_SEAM_X`)."""
+    z_tongue = round(BACK_DT_Z_STOP + JOINT_Z_CLEAR, 3)
+    return (z_tongue - 0.1) + (x_rel - 0.5) * 1.0
+
+
+def back_seam_metadata() -> dict[str, Any]:
+    """Metadata of the back-seam dovetail + skirt half-lap joint (Solid Block A, world X/Y/Z_p)."""
+    z_tongue = round(BACK_DT_Z_STOP + JOINT_Z_CLEAR, 3)
     return {
-        "key_y": key_y,
-        "key_x0": key_x0,
-        "key_tip_x": key_tip_x,
-        "notch_y0": round(key_y - BACK_KEY_HW - BACK_KEY_CLR_Y, 3),
-        "notch_y1": round(key_y + BACK_KEY_HW + BACK_KEY_CLR_Y, 3),
-        "notch_xz": [[notch_x0, round(z0 - JOINT_Z_CLEAR + notch_x0 - key_x0, 3)],
-                     [round(key_x0 + notch_top - z0 + JOINT_Z_CLEAR, 3), notch_top],
-                     [notch_x0, notch_top]],
+        "style": "dovetail_hook_and_skirt_half_lap",
+        "x_world": BACK_SEAM_X,
+        "gap": BACK_SEAM_GAP,
+        "split_step_y_world": SPLIT_STEP_Y,
+        "dovetail_proj": BACK_DT_PROJ,
+        "lap_proj": BACK_LAP_PROJ,
+        "tip_clear": BACK_TIP_CLEAR,
+        "lap_y_clear": BACK_LAP_Y_CLEAR,
+        "z_stop": BACK_DT_Z_STOP,
+        "z_tongue": z_tongue,
+        "dovetail_y_span": [BACK_DT_HEAD_Y, BACK_INNER_SKIRT_Y],
+        "lap_y_span": [BACK_INNER_SKIRT_Y, BACK_SKIRT_LAP_Y],
+        "hook_probe_y": round((BACK_DT_HEAD_Y + BACK_DT_PINCH_Y) / 2.0, 3),
+        "key_y": round((BACK_DT_PINCH_Y + BACK_INNER_SKIRT_Y) / 2.0, 3),
+        "key_x0": BACK_SEAM_X,
+        "key_tip_x": round(BACK_SEAM_X + BACK_DT_PROJ, 3),
+        "lap_tip_x": round(BACK_SEAM_X + BACK_LAP_PROJ, 3),
     }
 
 
@@ -223,7 +269,7 @@ def cap_pocket_polys_p() -> list[Any]:
     return polys
 
 
-def orange_cut_poly_p() -> Any:
+def orange_cut_poly_p(*, luban: bool = False) -> Any:
     """Everything cut to `z_gasket` (plate frame): plate-body relief + the 6 cap pockets as one polygon, `JUNCTION_R`
     where a pocket end meets the relief edge, `RELIEF_CORNER_R` on the relief's outer corners, and `RELIEF_CORNER_R`
     where a (deeper) strike pocket crosses the relief edge: those slivers are cut to this level too."""
@@ -231,7 +277,11 @@ def orange_cut_poly_p() -> Any:
     cut = unary_union([relief, *cap_pocket_polys_p()])
     cut = cut.buffer(JUNCTION_R, quad_segs=8).buffer(-JUNCTION_R, quad_segs=8)
     cut = cut.buffer(-RELIEF_CORNER_R, quad_segs=8).buffer(RELIEF_CORNER_R, quad_segs=8)
-    strikes = unary_union([strike_pocket_poly(x, y, 1.0 if y > 50.0 else -1.0) for _, x, y in strike_centers_p()])
+    if luban:
+        strikes = unary_union([luban_strike_pocket_poly(x, y, 1.0 if y > 50.0 else -1.0)
+                               for _, x, y in strike_centers_p(luban=True)])
+    else:
+        strikes = unary_union([strike_pocket_poly(x, y, 1.0 if y > 50.0 else -1.0) for _, x, y in strike_centers_p()])
     with_strikes = cut.union(strikes)
     slivers = with_strikes.buffer(RELIEF_CORNER_R, quad_segs=8).buffer(-RELIEF_CORNER_R, quad_segs=8).difference(with_strikes)
     cut = cut.union(slivers.buffer(0.01).intersection(cut.buffer(RELIEF_CORNER_R))).simplify(0.005)
@@ -351,15 +401,31 @@ def strike_pocket_poly(sx_p: float, sy_p: float, skirt_sign: float,
 
 
 def luban_strike_pocket_poly(sx_p: float, sy_p: float, skirt_sign: float) -> sg.Polygon:
-    """Keep the skirt-side lobes, but open the strike seat into the case interior."""
-    pocket = strike_pocket_poly(sx_p, sy_p, skirt_sign, half_width=LUBAN_POCKET_HALF_W)
-    half_length = STRIKE_PLATE_HALF_LEN + STRIKE_END_WALL_GAP
-    # The printed coupon left a 1.30 mm high lip between the 5.00 mm strike
-    # seat and the 6.30 mm plate relief. Carry the seat's central opening all
-    # the way into the existing keycap void, for both front and rear strikes.
-    inward_y = OPENING_P[3] - 0.5 if skirt_sign > 0 else OPENING_P[1] + 0.5
-    y0, y1 = sorted((sy_p, inward_y))
-    return pocket.union(sg.box(sx_p - half_length, y0, sx_p + half_length, y1))
+    """Dedicated LUBAN 32 mm pocket: clean straight walls, R1.2 skirt corners, and R1.0 mouth fillets into the opening."""
+    half_len = LUBAN_POCKET_HALF_LEN
+    skirt_r = LUBAN_SKIRT_CORNER_R
+    mouth_r = LUBAN_MOUTH_FILLET_R
+    y_skirt = sy_p + skirt_sign * LUBAN_POCKET_HALF_W
+    y_open = OPENING_P[3] if skirt_sign > 0 else OPENING_P[1]
+    y_inward = y_open - 0.5 if skirt_sign > 0 else y_open + 0.5
+    y0, y1 = sorted((y_skirt, y_inward))
+    raw = sg.box(sx_p - half_len, y0, sx_p + half_len, y1)
+    rounded = raw.buffer(-skirt_r, quad_segs=16).buffer(skirt_r, quad_segs=16)
+    if skirt_sign > 0:
+        straight = sg.box(sx_p - half_len, y0, sx_p + half_len, y1 - skirt_r)
+        c_l = sg.box(sx_p - half_len - mouth_r, y_inward, sx_p - half_len, y_open + mouth_r).difference(
+            sg.Point(sx_p - half_len - mouth_r, y_open + mouth_r).buffer(mouth_r, quad_segs=16))
+        c_r = sg.box(sx_p + half_len, y_inward, sx_p + half_len + mouth_r, y_open + mouth_r).difference(
+            sg.Point(sx_p + half_len + mouth_r, y_open + mouth_r).buffer(mouth_r, quad_segs=16))
+    else:
+        straight = sg.box(sx_p - half_len, y0 + skirt_r, sx_p + half_len, y1)
+        c_l = sg.box(sx_p - half_len - mouth_r, y_open - mouth_r, sx_p - half_len, y_inward).difference(
+            sg.Point(sx_p - half_len - mouth_r, y_open - mouth_r).buffer(mouth_r, quad_segs=16))
+        c_r = sg.box(sx_p + half_len, y_open - mouth_r, sx_p + half_len + mouth_r, y_inward).difference(
+            sg.Point(sx_p + half_len + mouth_r, y_open - mouth_r).buffer(mouth_r, quad_segs=16))
+    poly = rounded.union(straight).union(c_l).union(c_r).simplify(0.005)
+    assert poly.geom_type == "Polygon" and not poly.interiors, poly.geom_type
+    return poly
 
 
 def tongue_ramp_z(x: float, z_tongue: float, proj: float) -> float:
@@ -514,15 +580,15 @@ def build_halves(board_id: str, *, inserts: bool = False, strike_inserts: bool =
     pocket = round_vertices([(-cx_in, cy0_in), (cx_in, cy0_in), (cx_in, cy1_in), (-cx_in, cy1_in)], [INNER_SKIRT_R] * 4)
     body -= prism_xy(pocket, Z_FLOOR, Z_FLOOR + 20.0)
 
-    # 4. HHKB keycap opening (`Z_p -1 .. 14`): R1.2 corners, R0.5 at the two bottom-row outer corners next to the
-    #    blockers (0.50/0.34 mm keycap clearance there).
+    # 4. HHKB keycap opening (`Z_p -1 .. 14`): R1.2 corners, R0.5 at the bottom-row outer blocker corners and Row-3
+    #    outer corners (opens tight 0.347 mm Row-3 corner clearance while preserving the clean HHKB silhouette).
     opening = [pw(OPENING_P[0], 25.20), pw(28.55, 25.20), pw(28.55, OPENING_P[1]), pw(257.35, OPENING_P[1]),
                pw(257.35, 25.20), pw(OPENING_P[2], 25.20), pw(OPENING_P[2], OPENING_P[3]), pw(OPENING_P[0], OPENING_P[3])]
-    body -= prism_xy(round_vertices(opening, [1.2, 1.2, 0.5, 0.5, 1.2, 1.2, 1.2, 1.2]), -1.0, 14.0)
+    body -= prism_xy(round_vertices(opening, [0.5, 1.2, 0.5, 0.5, 1.2, 0.5, 1.2, 1.2]), -1.0, 14.0)
 
     # 5. Plate-body relief + 6 open silicone-cap pockets, one cut to `z_gasket` (`orange_cut_poly_p`); the seated gasket
     #    plate occupies `Z_p = 7.50..9.00`.
-    orange_w = sg.Polygon([pw(x, y) for x, y in orange_cut_poly_p().exterior.coords[:-1]])
+    orange_w = sg.Polygon([pw(x, y) for x, y in orange_cut_poly_p(luban=luban_catches).exterior.coords[:-1]])
     body -= prism_xy(orange_w, Z_GASKET, Z_FLOOR + 1.0)
 
     # 6. Four strike pockets (`strike_pocket_poly`, lobes on the skirt half), floor at `z_strike`, and the blind M2
@@ -602,11 +668,12 @@ def build_halves(board_id: str, *, inserts: bool = False, strike_inserts: bool =
     to_desk_plane = np.array([[1.0, 0.0, 0.0, 0.0], [0.0, cos_t, -sin_t, 0.0], [0.0, sin_t, cos_t, z_desk_in_print_frame(0.0)]])
     body -= xsec(sg.MultiPolygon(rings)).extrude(POCKET_DEPTH + 1.0).translate([0.0, 0.0, -POCKET_DEPTH]).transform(to_desk_plane)
 
-    # 9. Honeycomb through the wrist-rest skin (`Z_p -0.5 .. skin_t + 0.5`): retain the established lattice and
-    #    its original bay masks. Its nearest hex edges are X=+-10.80285, leaving 3.90285 mm beside the centred rib.
+    # 9. Honeycomb through the wrist-rest skin (`Z_p -0.5 .. skin_t + 0.05`): retain the established uniform lattice and
+    #    its original bay masks across the entire palm rest (including the front corners for top-face visual uniformity).
+    #    Its nearest hex edges are X=+-10.80285, leaving 3.90285 mm beside the centred rib.
     hex_r = round(4.5 - RIB / math.sqrt(3), 4)
     left_bay = sg.Polygon([(-w_in_x + 5.5, 2.2), (-4.0, 2.2), (-4.0, 77.8), (-w_in_x, 77.8), (-w_in_x, 7.7)]).buffer(-1.0)
-    right_bay = sg.Polygon([(4.0, 2.2), (w_in_x - 5.5, 2.2), (w_in_x, 7.7), (w_in_x, 77.8), (4.0, 77.8)]).buffer(-1.0)
+    right_bay = sa.scale(left_bay, xfact=-1.0, origin=(0.0, 0.0))
     cells = []
     for col in range(-22, 23):
         hx = round(col * 6.75, 4)
@@ -616,7 +683,7 @@ def build_halves(board_id: str, *, inserts: bool = False, strike_inserts: bool =
                 cells.append(sg.Polygon([(hx + hex_r * math.cos(math.pi / 6 + math.pi * k / 3),
                                           hy + hex_r * math.sin(math.pi / 6 + math.pi * k / 3)) for k in range(6)]))
     assert min(min(abs(cell.bounds[0]), abs(cell.bounds[2])) for cell in cells) - CENTRE_RIB_HALF_W >= 1.0
-    body -= prism_xy(sg.MultiPolygon(cells), -0.5, SKIN_T + 0.5)
+    body -= prism_xy(sg.MultiPolygon(cells), -0.5, SKIN_T + 0.05)
 
     # 10. Split at MAIN_SEAM_X (the back strip moves over in 12).
     left = body.trim_by_plane([-1.0, 0.0, 0.0], -MAIN_SEAM_X)
@@ -675,21 +742,30 @@ def build_halves(board_id: str, *, inserts: bool = False, strike_inserts: bool =
     right -= prism_xy(sg.box(MAIN_SEAM_X - 1.0, SPLIT_STEP_Y, BACK_SEAM_X + half_gap, 205.0), -5.0, 35.0)
     left += strip
 
-    # 13. Back seam: Y alignment from a 45-deg wedge key on the LeftHalf under the seam strike pocket floor, sliding down
-    #     with the dovetails into a matching notch in the RightHalf (the wedge lowered by `JOINT_Z_CLEAR`) that opens
-    #     into the strike pocket. X and Z across the seam come from the stock strike plate screwed into both halves.
-    #     The key root sinks 0.3 mm into the LeftHalf.
-    # The larger insert bore needs 0.15 mm more wall beside the wedge notch at the strike seat. Shorten both
-    # matching wedge profiles by 0.20 mm, keeping the seat, alignment axis and uniform 0.20 mm glue line unchanged.
-    # The 11 mm strike pitch brings U-BL.2 toward this notch. Shorten the matched wedge/notch locally,
-    # retaining its original Y axis and 45-degree bearing instead of leaving a 0.2 mm insert web.
-    key_z0 = (LUBAN_KEY_Z0 if luban_catches else SCULPTED_CATCH["key_z0"] if sculpted_catches
-              else 2.6 if purchased_catches else BACK_KEY_Z0 + (0.20 if catch_inserts else 0.0))
-    bk = back_seam_key(z0=key_z0, purchased=purchased_catches and not sculpted_catches, luban=luban_catches)
-    root_x, root_z = bk["key_x0"] - 0.3, key_z0 - 0.3
-    left += prism_xz(sg.Polygon([(root_x, root_z), (root_x, strike_z), (bk["key_tip_x"], strike_z)]),
-                     bk["key_y"] - BACK_KEY_HW, bk["key_y"] + BACK_KEY_HW)
-    right -= prism_xz(sg.Polygon(bk["notch_xz"]), bk["notch_y0"], bk["notch_y1"])
+    # 13. Back seam (Solid Block A, X = BACK_SEAM_X): 4th vertical-sliding dovetail hook (`Z_p = 2.20 .. 9.69`) merged
+    #     with a full-height 45-deg ramped skirt half-lap (`Z_p = 2.20 .. 20.01`). Exterior seam (`X = 28.00`) and the
+    #     opening-side hook flank stay line-to-line; internal dead-end tips take `BACK_TIP_CLEAR` (0.15 mm) on the
+    #     socket and LeftHalf's hidden inner lap face takes `BACK_LAP_Y_CLEAR` (0.06 mm) to avoid FDM Z-slide binding.
+    sock_dt_lap_xy, sock_lap_xy = back_joint_polys_world(BACK_SEAM_X, socket=True)
+    male_dt_lap_xy, male_lap_xy = back_joint_polys_world(BACK_SEAM_X, socket=False)
+    back_z_tongue = round(BACK_DT_Z_STOP + JOINT_Z_CLEAR, 3)
+    back_sock = (prism_xy(sock_dt_lap_xy, BACK_DT_Z_STOP, Z_FLOOR + 0.05)
+                 + prism_xy(sock_lap_xy, Z_FLOOR - 0.05, SKIRT_H + 1.0))
+    b_z_base = round(BACK_DT_Z_STOP - 0.3, 3)
+    b_x_end = round(BACK_LAP_PROJ + BACK_TIP_CLEAR + 0.6, 3)
+    b_x_start = 0.5 + (b_z_base + JOINT_Z_CLEAR - (back_z_tongue - 0.1))
+    b_z_end = back_joint_ramp_z(b_x_end) - JOINT_Z_CLEAR
+    back_fill = prism_xz(sg.Polygon([(b_x_start, b_z_base), (b_x_end, b_z_base), (b_x_end, b_z_end)]),
+                         BACK_DT_HEAD_Y - 1.0, BACK_SKIRT_LAP_Y + 0.5).translate([BACK_SEAM_X, 0.0, 0.0])
+    assert ((back_sock ^ back_fill) - right).volume() < 1e-6, "BackBezelJoint: fill outside RightHalf"
+    right -= back_sock - back_fill
+
+    back_male = (prism_xy(male_dt_lap_xy, back_z_tongue, Z_FLOOR + 0.05)
+                 + prism_xy(male_lap_xy, Z_FLOOR - 0.05, SKIRT_H + 1.0)) ^ body
+    back_ramp = prism_xz(sg.Polygon([(0.5, back_joint_ramp_z(0.5)), (b_x_end, back_joint_ramp_z(0.5)),
+                                     (b_x_end, back_joint_ramp_z(b_x_end))]),
+                         BACK_DT_HEAD_Y - 1.0, BACK_SKIRT_LAP_Y + 0.5).translate([BACK_SEAM_X, 0.0, 0.0])
+    left += back_male - back_ramp
 
     # 14. 45-deg `0.70 mm` chamfer round the outer top perimeter (the top face meets the outer walls; the split faces
     #     and every opening keep sharp edges): keep what lies inside the top outline inset by `0.70 - Z_p`.
@@ -737,7 +813,7 @@ def main() -> None:
     usb_x, usb_w = usb_notch_print(args.board)
     left_mf, right_mf = build_halves(args.board, inserts=use_inserts, luban_catches=luban)
     strike_z = LUBAN_STRIKE_Z if luban else Z_STRIKE
-    key_z0 = LUBAN_KEY_Z0 if luban else BACK_KEY_Z0
+    fine_z = LUBAN_FINE_LAYER_Z if luban else FINE_LAYER_Z
     strike_hw = LUBAN["strike"] if luban else spec.value("ball_catch.strike_plate")
     for name, mf in (("LeftHalf", left_mf), ("RightHalf", right_mf)):
         assert mf.status() == md.Error.NoError and len(mf.decompose()) == 1, (name, mf.status(), len(mf.decompose()))
@@ -766,8 +842,8 @@ def main() -> None:
     right_plate_tm = place_on_x2d(right_mf)
     left_plate_tm.export(OUT / "left-half-print.stl")
     right_plate_tm.export(OUT / "right-half-print.stl")
-    write_3mf(OUT / "maru60-hhkb-left-plate.3mf", "Maru60 HHKB top case + wrist rest, for Rule60 V3 - Left half (X2D)", [("LeftHalf", left_plate_tm)])
-    write_3mf(OUT / "maru60-hhkb-right-plate.3mf", "Maru60 HHKB top case + wrist rest, for Rule60 V3 - Right half (X2D)", [("RightHalf", right_plate_tm)])
+    write_3mf(OUT / "maru60-hhkb-left-plate.3mf", "Maru60 HHKB top case + wrist rest, for Rule60 V3 - Left half (X2D)", [("LeftHalf", left_plate_tm)], fine_layer_z=fine_z)
+    write_3mf(OUT / "maru60-hhkb-right-plate.3mf", "Maru60 HHKB top case + wrist rest, for Rule60 V3 - Right half (X2D)", [("RightHalf", right_plate_tm)], fine_layer_z=fine_z)
 
     rot_deg = 180.0 - TILT_DEG
     left_inst_tm = to_trimesh(left_mf.rotate([rot_deg, 0.0, 0.0]), single_shell=True)
@@ -789,11 +865,12 @@ def main() -> None:
 
     # Corner coupon starts at the wrist junction (Y = wrist_d) so it carries no loose strip of palm rest.
     catch_coupon_mf = left_mf ^ md.Manifold.cube([115.0, 42.0, 25.0]).translate([-149.5, WRIST_D, -0.5])
-    # Back-seam pair: the split seam strike pocket with one pilot per half, the wedge key and its notch (fits the strike).
-    back_sL_mf = left_mf ^ md.Manifold.cube([24.0, 16.0, 25.0]).translate([BACK_SEAM_X - 19.0, 184.0, -0.5])
-    back_sR_mf = right_mf ^ md.Manifold.cube([20.0, 16.0, 25.0]).translate([BACK_SEAM_X - 1.0, 184.0, -0.5])
-    front_jL_mf = left_mf ^ md.Manifold.cube([30.0, 66.0, 25.0]).translate([-15.0, 18.0, -0.5])
-    front_jR_mf = right_mf ^ md.Manifold.cube([30.0, 66.0, 25.0]).translate([-15.0, 18.0, -0.5])
+    # Back-seam pair: Solid-Block-A dovetail + half-lap (24 mm left, 44 mm right including complete unbroken BL pocket for both stock and luban32).
+    back_sL_mf = left_mf ^ md.Manifold.cube([24.0, 16.0, 25.0]).translate([BACK_SEAM_X - 14.0, 184.0, -0.5])
+    back_sR_mf = right_mf ^ md.Manifold.cube([44.0, 16.0, 25.0]).translate([BACK_SEAM_X - 1.0, 184.0, -0.5])
+    # Front-seam pair: full Y = 0..92 mm span covering centre bumpon, all 3 dovetails, and front-bezel butt seam.
+    front_jL_mf = left_mf ^ md.Manifold.cube([30.0, 92.0, 25.0]).translate([-15.0, 0.0, -0.5])
+    front_jR_mf = right_mf ^ md.Manifold.cube([30.0, 92.0, 25.0]).translate([-15.0, 0.0, -0.5])
 
     def place_at(mf: md.Manifold, x0: float, y0: float) -> trimesh.Trimesh:
         tm = to_trimesh(mf, single_shell=True)
@@ -801,10 +878,10 @@ def main() -> None:
         return tm
 
     catch_tm = place_at(catch_coupon_mf, 25.0, 25.0)
-    fL_tm = place_at(front_jL_mf, 25.0, 80.0)
-    fR_tm = place_at(front_jR_mf, 75.0, 80.0)
-    bL_tm = place_at(back_sL_mf, 130.0, 80.0)
-    bR_tm = place_at(back_sR_mf, 130.0, 105.0)
+    fL_tm = place_at(front_jL_mf, 15.0, 80.0)
+    fR_tm = place_at(front_jR_mf, 60.0, 80.0)
+    bL_tm = place_at(back_sL_mf, 110.0, 80.0)
+    bR_tm = place_at(back_sR_mf, 110.0, 110.0)
 
     catch_tm.export(OUT / "coupon-ballcatch-gasket-left.stl")
     write_3mf(
@@ -817,14 +894,16 @@ def main() -> None:
             ("BackSeamLeft", bL_tm),
             ("BackSeamRight", bR_tm),
         ],
+        fine_layer_z=fine_z,
     )
 
     report = {
-        "version": "v7.16-blue-front-joint-end",
+        "version": "v7.18-council-refined",
         "generator": "manifold3d mesh CSG (build_topcase_draft.py) + 28px/mm gasket metrology",
         "inserts": use_inserts,
         "strike_inserts": use_inserts,
         "catch_hardware": args.catches,
+        "fine_layer_z_mm": list(fine_z),
         "luban32": {
             "hardware_assumed": LUBAN,
             "strike_seat_zp": LUBAN_STRIKE_Z,
@@ -834,43 +913,44 @@ def main() -> None:
             "bore_d": CANOT_INSERT["hole_d"] if use_inserts else 1.8,
             "centre_from_inner_skirt_wall": LUBAN_WALL_OFFSET,
             "pocket_half_width": LUBAN_POCKET_HALF_W,
+            "pocket_length": round(2 * LUBAN_POCKET_HALF_LEN, 3),
+            "skirt_corner_r": LUBAN_SKIRT_CORNER_R,
+            "mouth_fillet_r": LUBAN_MOUTH_FILLET_R,
             "strike_inner_edge": "open to keycap opening at strike seat height",
-            "back_key_underside_zp": LUBAN_KEY_Z0,
             "status": "widths assumed (spec ball_catch.luban32); caliper the purchased parts before printing",
         } if luban else None,
         "strike_insert_trial": (
             {
                 **CANOT_INSERT,
-                "bl2_recess": 0.0,
-                "depth": LUBAN_BORE_DEPTH,
+                "depth": LUBAN_BORE_DEPTH if luban else STRIKE_PILOT_DEPTH,
                 "installation_recess_by_hole_mm": {f"U-{name}.{i}": 0.0 for name, *_ in strike_centers_p() for i in (1, 2)},
                 "tool_tip_max_d": 3.0,
                 "tool_tip_min_reach": 0.40,
                 "coupon_required": True,
-                "purchased_32mm_catch_compatible": True,
-            } if luban else {
-                **CANOT_INSERT,
-                "depth": STRIKE_PILOT_DEPTH,
-                "installation_recess_by_hole_mm": {
-                    f"U-{name}.{i}": CANOT_INSERT["bl2_recess"] if name == "BL" and i == 2 else 0.0
-                    for name, *_ in strike_centers_p() for i in (1, 2)
-                },
-                "tool_tip_max_d": 3.0,
-                "tool_tip_min_reach": 0.40,
-                "coupon_required": True,
-                "purchased_32mm_catch_compatible": False,
+                "purchased_32mm_catch_compatible": luban,
             }
         ) if use_inserts else None,
-        "strike_pocket_spec_mm": {
-            "pocket_width": 2 * STRIKE_POCKET_HALF_W,
-            "strike_plate_length": 2 * STRIKE_PLATE_HALF_LEN,
-            "strike_plate_width": 2 * STRIKE_PLATE_HALF_W,
-            "interior_end_wall_past_plate_end": STRIKE_END_WALL_GAP,
-            "skirt_side_lobe_reach_past_plate_end": STRIKE_LOBE_REACH,
-            "lobe_diameter": 2 * STRIKE_LOBE_R,
-            "shoulder_radius": STRIKE_SHOULDER_R,
-            "concave_corner_tool_radius": STRIKE_TOOL_R,
-        },
+        "strike_pocket_spec_mm": (
+            {
+                "style": "luban32_dedicated_rounded",
+                "pocket_length": round(2 * LUBAN_POCKET_HALF_LEN, 3),
+                "pocket_half_width": LUBAN_POCKET_HALF_W,
+                "skirt_corner_radius": LUBAN_SKIRT_CORNER_R,
+                "mouth_fillet_radius": LUBAN_MOUTH_FILLET_R,
+                "strike_plate_length": LUBAN["strike"]["length"],
+                "strike_plate_width": LUBAN["strike"]["width"],
+            } if luban else {
+                "style": "stock_cnc_mushroom",
+                "pocket_width": 2 * STRIKE_POCKET_HALF_W,
+                "strike_plate_length": 2 * STRIKE_PLATE_HALF_LEN,
+                "strike_plate_width": 2 * STRIKE_PLATE_HALF_W,
+                "interior_end_wall_past_plate_end": STRIKE_END_WALL_GAP,
+                "skirt_side_lobe_reach_past_plate_end": STRIKE_LOBE_REACH,
+                "lobe_diameter": 2 * STRIKE_LOBE_R,
+                "shoulder_radius": STRIKE_SHOULDER_R,
+                "concave_corner_tool_radius": STRIKE_TOOL_R,
+            }
+        ),
         "silicone_gasket_cap_spec_mm": {
             "count_installed": 12,
             "arrangement": "2 end-caps per 41.00 mm PC tab (26.2 mm bare tab between caps)",
@@ -891,7 +971,7 @@ def main() -> None:
             "cap_pocket_polys_plate_frame": [[[round(x, 4), round(y, 4)] for x, y in p.exterior.coords[:-1]]
                                              for p in cap_pocket_polys_p()],
             "plate_relief_box_plate_frame": [RELIEF_X_P[0], RELIEF_Y_P[0], RELIEF_X_P[1], RELIEF_Y_P[1]],
-            "orange_cut_poly_plate_frame": [[round(x, 4), round(y, 4)] for x, y in orange_cut_poly_p().exterior.coords[:-1]],
+            "orange_cut_poly_plate_frame": [[round(x, 4), round(y, 4)] for x, y in orange_cut_poly_p(luban=luban).exterior.coords[:-1]],
             "Z_plate_relief_floor": Z_RELIEF,
             "Z_seated_gasket_plate_top": Z_PLATE,
             "Z_base_pocket_floor": Z_FLOOR,
@@ -919,16 +999,7 @@ def main() -> None:
                                      "end_y_world": FRONT_JOINT_OPEN_END_Y,
                                      "end_x_world": round(MAIN_SEAM_X + JOINTS_SPEC[-1][4], 3),
                                      "compression_flank": "wrist-side only"},
-            "back_seam": {
-                "x_world": BACK_SEAM_X,
-                "gap": BACK_SEAM_GAP,
-                "split_step_y_world": SPLIT_STEP_Y,
-                "key_half_width": BACK_KEY_HW,
-                "key_underside_z_at_seam": key_z0,
-                "notch_clearance_y_per_side": BACK_KEY_CLR_Y,
-                "notch_clearance_under_wedge_vertical": JOINT_Z_CLEAR,
-                **back_seam_key(z0=key_z0, luban=luban),
-            },
+            "back_seam": back_seam_metadata(),
             "strike_pilot_diameter": CANOT_INSERT["hole_d"] if use_inserts else 1.8,
             "strike_pilot_depth": LUBAN_BORE_DEPTH if luban else STRIKE_PILOT_DEPTH,
             "strike_pilot_half_pitch": strike_hw["screw_pitch"] / 2,

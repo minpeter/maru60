@@ -1,0 +1,83 @@
+{
+    "error_string": "Success.",
+    "export_time": 401,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 20,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 265.3725891113281,
+                "Bridge": 1245.28125,
+                "Custom": 286.43963623046875,
+                "Flush": 358.0,
+                "Gap infill": 24.25155258178711,
+                "Inner wall": 1048.5509033203125,
+                "Internal solid infill": 1833.14404296875,
+                "Outer wall": 1451.4404296875,
+                "Prime tower": 1136.9791259765625,
+                "Sparse infill": 1480.03466796875,
+                "Support": 383.1734313964844,
+                "Support interface": 333.4500732421875,
+                "Support transition": 308.1404113769531,
+                "Top surface": 728.6912231445313,
+                "Travel": 1431.28125,
+                "Undefined": 1424.4293212890625
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFA01",
+                    "id": 1,
+                    "main_used_g": 83.99706268310547,
+                    "total_used_g": 88.49949645996094
+                },
+                {
+                    "filament_id": "GFS02",
+                    "id": 2,
+                    "main_used_g": 1.4374635219573975,
+                    "total_used_g": 4.651434898376465
+                }
+            ],
+            "generate_support_material_time": 76,
+            "id": 1,
+            "infill_time": 1257,
+            "layer_filament_change": 0,
+            "main_predication": 10499.0478515625,
+            "make_perimeters_time": 57,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 111.88836669921875,
+                        "height": 22.348909378051758,
+                        "width": 198.77999877929688,
+                        "x": 38.859989166259766,
+                        "y": 72.05581665039063,
+                        "z": 1.0974121167350859e-08
+                    },
+                    "id": 5,
+                    "name": "BottomRight",
+                    "triangle_count": 3818
+                }
+            ],
+            "sliced_time": 2943,
+            "sliced_time_with_cache": 1405,
+            "total_predication": 12302.615234375,
+            "triangle_count": 3818,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 20.0,
+    "upward_compatible_machine": [
+        "Bambu Lab A1 0.4 nozzle",
+        "Bambu Lab P2S 0.4 nozzle",
+        "Bambu Lab H2S 0.4 nozzle",
+        "Bambu Lab H2D 0.4 nozzle",
+        "Bambu Lab H2D Pro 0.4 nozzle",
+        "Bambu Lab H2C 0.4 nozzle",
+        "Bambu Lab A2L 0.4 nozzle"
+    ],
+    "wall_loops": 4
+}

@@ -1,0 +1,105 @@
+{
+  "status": "SLICE_VALIDATED",
+  "version": "v7.18-council-refined",
+  "part": "RightHalf",
+  "file": "maru60-top-right-v718-blue-pla-ewhite.gcode.3mf",
+  "source_sha256": "4bcd4e6ce3978a0cb22e022f224706573fec5a4d6dd50c4ff3b28247debc585a",
+  "gcode_3mf_sha256": "03f7d72d2f09a688f157de908eca509688bedac8569fb30b3920db992e0d526a",
+  "gcode_sha256": "9eb8b52e876d218fd608254a7b8a579ae20803c3e663a387b6ef2c06fcaa5891",
+  "gcode_3mf_md5": "06bf0c19d0f1d63831cde3d8f630d100",
+  "bytes": 3663649,
+  "filament": "Bambu PLA Matte Blue (#0078BF, GFA01)",
+  "intended_ams_slot": 4,
+  "estimated_seconds": 14518.63671875,
+  "filament_g": 85.79,
+  "layer_count": 126,
+  "painted_triangles": 172,
+  "painted_area_mm2": 7317.79,
+  "outer_wall_fuzzy": {
+    "front_outer_y_z3": {
+      "segs": 278,
+      "arc_segs": 226,
+      "short_fuzzy_segs": 63,
+      "covered_mm": 131.78,
+      "std_mm": 0.0526,
+      "ptp_mm": 0.256
+    },
+    "back_outer_y_z3": {
+      "segs": 166,
+      "arc_segs": 126,
+      "short_fuzzy_segs": 42,
+      "covered_mm": 80.34,
+      "std_mm": 0.0536,
+      "ptp_mm": 0.245
+    },
+    "side_outer_x_z3": {
+      "segs": 355,
+      "arc_segs": 294,
+      "short_fuzzy_segs": 78,
+      "covered_mm": 175.21,
+      "std_mm": 0.0574,
+      "ptp_mm": 0.273
+    }
+  },
+  "mating_seam_straight": {
+    "front_seam_x_z3": {
+      "segs": 1,
+      "arc_segs": 0,
+      "short_fuzzy_segs": 0,
+      "covered_mm": 90.8,
+      "std_mm": 0.0,
+      "ptp_mm": 0.0
+    },
+    "back_seam_x_z1": {
+      "segs": 1,
+      "arc_segs": 0,
+      "short_fuzzy_segs": 0,
+      "covered_mm": 10.68,
+      "std_mm": 0.0,
+      "ptp_mm": 0.0
+    },
+    "back_lap_y_z12": {
+      "segs": 1,
+      "arc_segs": 0,
+      "short_fuzzy_segs": 0,
+      "covered_mm": 7.65,
+      "std_mm": 0.0,
+      "ptp_mm": 0.0
+    },
+    "back_lap_y_z18": {
+      "segs": 1,
+      "arc_segs": 0,
+      "short_fuzzy_segs": 0,
+      "covered_mm": 7.65,
+      "std_mm": 0.0,
+      "ptp_mm": 0.0
+    }
+  },
+  "main_z_seam_sampled_world_xy": {
+    "1.0": [
+      147.66,
+      196.25
+    ],
+    "3.0": [
+      147.63,
+      196.26
+    ],
+    "9.6": [
+      147.59,
+      196.34
+    ],
+    "12.0": [
+      147.66,
+      196.22
+    ],
+    "18.0": [
+      147.7,
+      196.25
+    ]
+  },
+  "main_z_seam_violations": [],
+  "cad_verification": {
+    "topcase": "ALL_PASSED",
+    "bottomcase": "ALL_PASSED"
+  }
+}

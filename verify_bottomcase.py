@@ -120,22 +120,23 @@ def main() -> None:
     assert caps_seated < 0.01, f"Cap flanges collide with the recess walls: {caps_seated} mm^3"
     assert caps_bear > sum(c.area for c in caps_plan) * 0.09 * 0.95, f"Cap flanges do not all bear on the recess floors: {caps_bear}"
 
-    # Probe the USB-side entry shown in the B-L render, not the separate cavity-side ends of all six pockets.
+    # Probe the USB-side gasket recess corner (closed R1.80 inside the solid full-depth USB bridge roof).
     usb = REPORT["usb_slot_world"]
     slot_plan = sg.box(usb["x"] - usb["width"] / 2, usb["y"][0], usb["x"] + usb["width"] / 2, usb["y"][1])
     mouth_material = []
     for recess in (bc.plate_to_world(p) for p in bc.cap_recesses_p()):
         if 0.0 < slot_plan.distance(recess) < 0.8:
-            rx0, _, _, ry1 = recess.bounds
-            x_tip, inward = (slot_plan.bounds[2] - 0.01, 1) if rx0 >= slot_plan.bounds[2] else (slot_plan.bounds[0] + 0.01, -1)
-            y_tip = min(slot_plan.bounds[3], ry1)
+            rx0, _, rx1, ry1 = recess.bounds
+            x_tip, inward = (rx0, 1) if rx0 >= slot_plan.bounds[2] else (rx1, -1)
+            y_tip = ry1
             samples = []
-            for d in (0.05, 0.20):
+            r_mouth = top.CAP_POCKET_R
+            for d in (round(r_mouth * 0.15, 4), round(r_mouth * 0.40, 4)):
                 x, y = x_tip + inward * d, y_tip - d
                 probe = box(x - 0.03, y - 0.03, x + 0.03, y + 0.03, 9.75, 10.15)
                 samples.append(vol(probe ^ bottom))
-            # A square pocket fails the first witness; a straight R0.5-sized chamfer fails the second.
-            assert samples[0] > 0.0013 and samples[1] == 0.0, f"USB-side cap entry is not rounded: {samples}"
+            # A square pocket fails the first witness; a straight chamfer fails the second (arc meets diagonal at 0.293*R).
+            assert samples[0] > 0.0013 and samples[1] == 0.0, f"USB-side cap corner is not rounded (R{r_mouth}): {samples}"
             mouth_material.append(samples)
 
     # 4. Ball catches: strike plates and tongues clear; each catch body sits on its notch floor, clear of both cases,
@@ -518,7 +519,7 @@ def main() -> None:
     # Probe exported geometry: both the ceiling-less exit and recessed-roof revisions must fail.
     sy0, sy1 = REPORT["usb_slot_world"]["y"]
     open_y = sy0 + 1.0
-    bridge_probe = box(gaps[0][0] + 0.02, open_y + bc.USB_RAIL_NOTCH_D + 0.02, gaps[0][1] - 0.02, bc.Y_BACK - 0.02,
+    bridge_probe = box(gaps[0][0] + 0.02, open_y + 0.02, gaps[0][1] - 0.02, bc.Y_BACK - 0.02,
                        Z["rim_top"] + 0.02, 11.88)
     # A cap recess that reaches into the slot (PH60 Rev.3: 0.06 mm) keeps its full depth; the bridge must fill the rest.
     for recess in bc.cap_recesses_p():
@@ -526,7 +527,7 @@ def main() -> None:
                             Z["rim_top"] - 1.0, bc.CAP_SEAT_ZP + 0.02)
     bridge_missing = vol(bridge_probe - bottom)
     assert bridge_missing < 0.0001, f"Lower USB bridge missing: {bridge_missing} mm^3"
-    bridge_bounds = (bottom ^ box(gaps[0][0] + 0.02, open_y + bc.USB_RAIL_NOTCH_D + 0.02, gaps[0][1] - 0.02,
+    bridge_bounds = (bottom ^ box(gaps[0][0] + 0.02, open_y + 0.02, gaps[0][1] - 0.02,
                                   bc.Y_BACK - 0.02, 9.0, 12.4)).bounding_box()
     # Both upper inside corners follow the top-case radius, not a square corner or a chamfer.
     radius = notch["closed_end_corner_r"]
@@ -582,14 +583,15 @@ def main() -> None:
                 - box(usb_xw - hw - 0.02, py0 - 0.02, usb_xw + hw + 0.02, open_y + 1.0, 18.0, 21.0))
     pocket_oversize = vol(rim_band - bottom)
     assert pocket_oversize < 0.0001, f"USB port pocket larger than measured: {pocket_oversize} mm^3"
-    # The rail's inner face is notched to the pocket width, full height, USB_RAIL_NOTCH_D deep; the wall beyond stays.
+    # The rail's inner face is notched to the pocket width below the bridge roof (Z_p >= USB_BRIDGE_BOTTOM_ZP),
+    # USB_RAIL_NOTCH_D deep; the solid full-depth bridge above and the wall beyond stay intact.
     nd = bc.USB_RAIL_NOTCH_D
     rail_notch_air = box(usb_xw - hw + bc.USB_PORT_POCKET_R, open_y + 0.02, usb_xw + hw - bc.USB_PORT_POCKET_R,
-                         open_y + nd - 0.02, Z["rim_top"] + 0.02, bc.USB_TUNNEL_FLOOR_ZP - 0.02)
+                         open_y + nd - 0.02, bc.USB_BRIDGE_BOTTOM_ZP + 0.02, bc.USB_TUNNEL_FLOOR_ZP - 0.02)
     rail_notch_blockage = vol(bottom ^ rail_notch_air)
-    assert rail_notch_blockage < 0.0001, f"Rail notch over the USB pocket not cut: {rail_notch_blockage} mm^3"
-    # Side probes start below the cap seat: a nearby cap recess and its slot-fin relief (6095) are cut down to it.
-    rail_beyond = (box(gaps[0][0] + 0.02, open_y + nd + 0.05, gaps[0][1] - 0.02, open_y + nd + 0.6,
+    assert rail_notch_blockage < 0.0001, f"Rail notch under the USB bridge not cut: {rail_notch_blockage} mm^3"
+    # Side probes verify the wall outside the pocket stays intact, and the bridge above the notch stays solid.
+    rail_beyond = (box(gaps[0][0] + 0.02, open_y + 0.05, gaps[0][1] - 0.02, open_y + nd + 0.6,
                        Z["rim_top"] + 0.02, 11.88)
                    + box(usb_xw - hw - 1.0, open_y + 0.02, usb_xw - hw - 0.05, open_y + nd + 0.6, bc.CAP_SEAT_ZP + 0.02, 18.0)
                    + box(usb_xw + hw + 0.05, open_y + 0.02, usb_xw + hw + 1.0, open_y + nd + 0.6, bc.CAP_SEAT_ZP + 0.02, 18.0))
@@ -598,19 +600,17 @@ def main() -> None:
                            Z["rim_top"] - 1.0, bc.CAP_SEAT_ZP + 0.02)
     rail_overcut = vol(rail_beyond - bottom)
     assert rail_overcut < 0.0001, f"Rail notch deeper or wider than intended: {rail_overcut} mm^3"
-    # 8a. The slot leaves no fin: apart from the R0.5 closed-end blend, keep SLOT_MIN_WALL or cut the web away.
+    # 8a. The full-depth bridge leaves a continuous solid wall beside the back-left cap recess (no thin fin).
     slot_plan = sg.box(gaps[0][0], sy0, gaps[0][1], sy1)
     rim = slice_material(bottom, Z["rim_top"] + 0.25)
     walls = []
     for r in (bc.plate_to_world(p) for p in bc.cap_recesses_p()):
-        if slot_plan.intersects(r):  # the recess reaches into the slot: no rail left between them
-            walls.append(0.0)
-        elif slot_plan.distance(r) < 3.0:
+        if slot_plan.distance(r) < 3.0:
             (_, ry0, _, ry1), (rx0, rx1) = r.bounds, (r.bounds[0], r.bounds[2])
-            x0, x1 = (gaps[0][1], rx0) if rx0 >= gaps[0][1] else (rx1, gaps[0][0])
-            # The last 0.5 mm is the attached corner blend checked above, not a free-standing thin fin.
-            between = rim.intersection(sg.box(x0, max(sy0, ry0), x1, min(sy1, ry1) - 0.50))
-            walls.append(round(between.bounds[2] - between.bounds[0], 3) if between.area > 1e-4 else 0.0)
+            # Measure continuous solid wall immediately past the recess end (into the solid USB bridge roof).
+            wx0, wx1 = (rx1, rx1 + 10.0) if rx1 <= gaps[0][1] else (rx0 - 10.0, rx0)
+            beside = rim.intersection(sg.box(wx0, max(open_y, ry0), wx1, min(bc.Y_BACK, ry1)))
+            walls.append(round(beside.bounds[2] - beside.bounds[0], 3) if beside.area > 1e-4 else 0.0)
     slot_check = {"cap_recess_walls_mm": walls, "tunnel_blockage_mm3": tunnel_blockage,
                   "back_slope_missing_mm3": slope_missing, "matching_lip_corner_rounds": lip_corner_checks,
                   "arch_corner_missing_mm3": arch_missing, "arch_corner_blockage_mm3": arch_blockage,

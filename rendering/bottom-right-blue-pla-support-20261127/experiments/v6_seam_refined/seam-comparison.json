@@ -1,0 +1,72 @@
+{
+  "variant": "v6_seam_refined",
+  "time_hm": "3h 17m",
+  "time_s": 11838.0,
+  "blue_pla_g": 89.97,
+  "support_pla_g": 4.84,
+  "support_pla_main_g": 1.63,
+  "warning": "",
+  "paint_meta": {
+    "support_tris": 156,
+    "step_area_mm2": 950.8,
+    "deco_area_mm2": 1971.7,
+    "seam_blocker_tris": 731,
+    "seam_enforcer_tris": 34,
+    "enforcer_rear_tray_tris": 32,
+    "enforcer_rear_base_tris": 34
+  },
+  "audit": {
+    "layer_count": 145,
+    "upper_dz_mm": [
+      0.12
+    ],
+    "tool_switches": 60,
+    "l1_t1_model_moves": 32,
+    "t1_z_range": [
+      0.2,
+      12.0
+    ],
+    "t1_x_min": 38.87,
+    "prime_tower_gap_y_mm": 29.91,
+    "seam_violations": {
+      "back_leg": 3,
+      "cross_leg": 9,
+      "front_leg": 3,
+      "total": 15
+    }
+  },
+  "seam_stats": {
+    "total_outer_loops": 352,
+    "buckets": {
+      "rear_right_corner": 85,
+      "front_right_corner": 4,
+      "mid_right_side": 3,
+      "rear_wall_exposed": 0,
+      "front_wall_exposed": 0,
+      "internal_and_holes": 260
+    },
+    "scarf_z_ramp_moves": 3856,
+    "scarf_active_layers": 144,
+    "scarf_z_range": [
+      0.4,
+      22.28
+    ],
+    "scarf_upper_layers_ge_12p2": 85
+  },
+  "file": "rendering/bottom-right-blue-pla-support-20261127/experiments/v6_seam_refined/maru60-bottom-right-v6_seam_refined.gcode.3mf",
+  "v6_seam_stats": {
+    "total_outer_loops": 352,
+    "buckets": {
+      "rear_right_corner": 98,
+      "front_right_corner": 60,
+      "mid_right_side": 28,
+      "rear_wall_exposed": 0,
+      "front_wall_exposed": 0,
+      "internal_and_holes": 166
+    },
+    "scarf_z_ramp_moves": 0,
+    "scarf_active_layers": 0,
+    "scarf_z_range": [],
+    "scarf_upper_layers_ge_12p2": 0
+  }
+}

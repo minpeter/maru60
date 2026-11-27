@@ -1,0 +1,148 @@
+{
+  "results": [
+    {
+      "variant": "bl_plate_only",
+      "plate_only": true,
+      "bed_bounds_xy": [
+        36.45,
+        72.06,
+        240.05,
+        183.94
+      ],
+      "time_hm": "5h 25m",
+      "time_s": 19505.3,
+      "blue_pla_g": 129.52,
+      "support_pla_g": 7.88,
+      "support_pla_main_g": 3.14,
+      "warning": "",
+      "layer_count": 139,
+      "tool_switches": 80,
+      "t1_x_min": 40.26,
+      "t1_z_range": [
+        0.52,
+        20.04
+      ],
+      "prime_tower_gap_y_mm": 29.9,
+      "l1_t1_model_moves_exact": 0,
+      "l1_t1_tower_moves_exact": 0,
+      "aux_fan_last_before_l1": [
+        994,
+        "M106 P2 S0 ; ensure aux fan is OFF for flat PLA"
+      ],
+      "aux_fan_non_s0_during_print": 0,
+      "support_ironing_moves": 9824,
+      "usb_bridge_t1_moves": 762,
+      "usb_bridge_t1_ironing_moves": 398,
+      "outer_wall_speed_pct": {
+        "10": 1.8,
+        "15": 0.1,
+        "20": 0.1,
+        "25": 0.1,
+        "30": 0.0,
+        "35": 0.1,
+        "40": 0.0,
+        "45": 79.2,
+        "50": 18.7
+      },
+      "paint_meta": {
+        "support_tris_painted": 271,
+        "rear_and_usb_outer_area_mm2": 1027.1,
+        "usb_inner_bridge_area_mm2": 17.5,
+        "deco_area_mm2": 5448.7,
+        "seam_blocker_tris": 1242,
+        "seam_enforcer_tris": 36
+      },
+      "seam_stats": {
+        "total_outer_loops": 436,
+        "buckets": {
+          "rear_left_corner": 127,
+          "front_left_corner": 1,
+          "mid_left_side": 0,
+          "usb_port_rim": 0,
+          "rear_wall_exposed": 0,
+          "front_wall_exposed": 0,
+          "internal_and_holes": 308
+        },
+        "scarf_z_ramp_moves": 4390,
+        "scarf_active_layers": 138,
+        "scarf_z_range": [
+          0.36,
+          22.28
+        ]
+      },
+      "file": "rendering/bottom-left-blue-pla-support-20261127/experiments/bl_plate_only/maru60-bottom-left-bl_plate_only.gcode.3mf"
+    },
+    {
+      "variant": "bl_full_usb_bridge",
+      "plate_only": false,
+      "bed_bounds_xy": [
+        36.45,
+        72.06,
+        240.05,
+        183.94
+      ],
+      "time_hm": "5h 25m",
+      "time_s": 19533.8,
+      "blue_pla_g": 129.59,
+      "support_pla_g": 7.9,
+      "support_pla_main_g": 3.17,
+      "warning": "",
+      "layer_count": 139,
+      "tool_switches": 80,
+      "t1_x_min": 40.26,
+      "t1_z_range": [
+        0.52,
+        20.04
+      ],
+      "prime_tower_gap_y_mm": 29.9,
+      "l1_t1_model_moves_exact": 0,
+      "l1_t1_tower_moves_exact": 0,
+      "aux_fan_last_before_l1": [
+        994,
+        "M106 P2 S0 ; ensure aux fan is OFF for flat PLA"
+      ],
+      "aux_fan_non_s0_during_print": 0,
+      "support_ironing_moves": 9841,
+      "usb_bridge_t1_moves": 862,
+      "usb_bridge_t1_ironing_moves": 438,
+      "outer_wall_speed_pct": {
+        "10": 1.8,
+        "15": 0.1,
+        "20": 0.1,
+        "25": 0.1,
+        "30": 0.0,
+        "35": 0.1,
+        "40": 0.0,
+        "45": 79.2,
+        "50": 18.7
+      },
+      "paint_meta": {
+        "support_tris_painted": 312,
+        "rear_and_usb_outer_area_mm2": 1027.1,
+        "usb_inner_bridge_area_mm2": 17.5,
+        "deco_area_mm2": 5448.7,
+        "seam_blocker_tris": 1242,
+        "seam_enforcer_tris": 36
+      },
+      "seam_stats": {
+        "total_outer_loops": 436,
+        "buckets": {
+          "rear_left_corner": 127,
+          "front_left_corner": 1,
+          "mid_left_side": 0,
+          "usb_port_rim": 0,
+          "rear_wall_exposed": 0,
+          "front_wall_exposed": 0,
+          "internal_and_holes": 308
+        },
+        "scarf_z_ramp_moves": 4390,
+        "scarf_active_layers": 138,
+        "scarf_z_range": [
+          0.36,
+          22.28
+        ]
+      },
+      "file": "rendering/bottom-left-blue-pla-support-20261127/experiments/bl_full_usb_bridge/maru60-bottom-left-bl_full_usb_bridge.gcode.3mf"
+    }
+  ]
+}

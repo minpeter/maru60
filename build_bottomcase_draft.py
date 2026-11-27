@@ -67,7 +67,7 @@ CAP_SEAT_ZP = round(top.Z_PLATE + spec.value("plate.thickness") + spec.value("ga
                     + CAP_SEAT_RELIEF, 2)  # 11.10
 CAP_REACH = round(top.CAP_FOOT_L / 2 + top.CAP_CLEAR - top.CAP_INSET, 3)  # Recess end past the tab end (1.55), as top
 CAP_SIDE = round(top.CAP_FOOT_W / 2 + top.CAP_CLEAR, 3)  # Recess skirt side from the cap centreline (2.65), as top
-CAP_MOUTH_R = 0.50      # Round the closed end of the USB-side cap entry, preserving the flat bearing seat and its height
+CAP_MOUTH_R = top.CAP_POCKET_R  # Match the other gasket corners (R1.80) at the USB-side cap entry, preserving the flat bearing seat
 _CATCH = spec.value("ball_catch.catch_body")
 CATCH_TOP_ZP = 7.60      # Catch barrel top: 0.60 under the strike plate (Z_p 5.55 + 1.45); the tongue tip is at 12.70
 CATCH_FLOOR_ZP = round(CATCH_TOP_ZP + _CATCH["height"], 2)  # Notch floor the catch stands on (15.30)
@@ -340,7 +340,7 @@ def build(board: str, *, battery_bay: bool = True, inserts: bool = False, catch_
 
     # Cavity between the rails, through both short ends (no end walls).
     cuts = [prism(plate_box(RIM_P[0] - 1.0, LEDGE_FRONT_P, RIM_P[2] + 1.0, LEDGE_BACK_P), Z_RIM_TOP - 1.0, FLOOR_ZP)]
-    cuts += [prism(plate_to_world(p), Z_RIM_TOP - 1.0, CAP_SEAT_ZP) for p in cap_recesses_p()]
+    cap_cuts = [prism(plate_to_world(p), Z_RIM_TOP - 1.0, CAP_SEAT_ZP) for p in cap_recesses_p()]
     sites = catch_sites_p(purchased=purchased_catches, luban=luban_catches)
     pilots = []
     for s in sites:
@@ -382,12 +382,13 @@ def build(board: str, *, battery_bay: bool = True, inserts: bool = False, catch_
     inner_relief = sg.box(px0, py0, px1, usb_open_y).buffer(-USB_PORT_POCKET_R).buffer(USB_PORT_POCKET_R, quad_segs=16)
     inner_relief = inner_relief.union(sg.box(px0, py0 + USB_PORT_POCKET_R, px1, usb_open_y))
     cuts.append(prism(inner_relief, FLOOR_ZP - 0.01, FLOOR_ZP + USB_PORT_POCKET_DEPTH))
-    # The R2 tool's last pass along the pocket's back edge runs USB_RAIL_NOTCH_D into the wall, from above the rim down
-    # to the passage floor (not the pocket floor, so the back slope stays whole): a shallow notch with tool-radius ends.
+    # The R2 pocket clearance extends USB_RAIL_NOTCH_D into the rail below the USB bridge roof (Z_p >= USB_BRIDGE_BOTTOM_ZP),
+    # keeping the upper rail & bridge solid across the full rail depth so the adjacent back-left gasket recess keeps a solid
+    # wall and full R1.80 corner with no knife-edge cusp, while keeping the 14.75 mm USB exit flush with the printed top case.
     tool_y = usb_open_y + USB_RAIL_NOTCH_D - USB_PORT_POCKET_R
     rail_notch = sg.LineString([(px0 + USB_PORT_POCKET_R, tool_y), (px1 - USB_PORT_POCKET_R, tool_y)]).buffer(
         USB_PORT_POCKET_R, quad_segs=16)
-    cuts.append(prism(rail_notch, Z_RIM_TOP - 1.0, USB_TUNNEL_FLOOR_ZP))
+    cuts.append(prism(rail_notch, USB_BRIDGE_BOTTOM_ZP, USB_TUNNEL_FLOOR_ZP))
     # Overlap the deeper pocket (which contains this section) so no zero-thickness membrane is left at usb_open_y.
     cuts.append(prism(sg.box(usb_x - usb_w / 2, usb_open_y - 0.1, usb_x + usb_w / 2, usb_y1),
                       Z_RIM_TOP - 1.0, USB_TUNNEL_FLOOR_ZP))
@@ -395,39 +396,20 @@ def build(board: str, *, battery_bay: bool = True, inserts: bool = False, catch_
     # show behind its rounds; kept off the base so the slope stays whole.
     cuts.append(top.prism_xz(top.usb_lip_round_xz(usb_x, usb_w, TRAY_BOTTOM_ZP + 1.0),
                              Y_BACK - BACK_LEDGE_W + 0.3, usb_y1))  # 0.3 clear of the base edge: no shared edge
-    # Continue the rim plane over the port, preserving its existing cap recesses and fin relief.
-    # Match the top-case opening's upper corner curves without lowering the central ceiling.
+    # Continue the rim plane over the port across the full rail depth (usb_open_y..Y_BACK), matching the top-case opening's
+    # upper corner curves without lowering the central ceiling.
     arch_box = sg.box(usb_x - usb_w / 2, USB_BRIDGE_BOTTOM_ZP, usb_x + usb_w / 2, USB_TUNNEL_FLOOR_ZP)
     arch_opening = arch_box.buffer(-top.USB_END_R).buffer(top.USB_END_R, quad_segs=12).union(
         sg.box(usb_x - usb_w / 2, USB_BRIDGE_BOTTOM_ZP + top.USB_END_R,
                usb_x + usb_w / 2, USB_TUNNEL_FLOOR_ZP)).simplify(1e-4)
     # Overlap the side walls beyond the arc tangency so the STL has no zero-width junction there.
-    # Its front edge follows the rail notch's R2 outline, which the stock CNC pass leaves open over the full height,
-    # so from above the notch reads as round instead of showing the passage's square corners below it.
-    bridge = prism(sg.box(usb_x - usb_w / 2 - 0.8, usb_open_y, usb_x + usb_w / 2 + 0.8, Y_BACK).difference(rail_notch),
+    bridge = prism(sg.box(usb_x - usb_w / 2 - 0.8, usb_open_y, usb_x + usb_w / 2 + 0.8, Y_BACK),
                    Z_RIM_TOP, USB_BRIDGE_BOTTOM_ZP + top.USB_END_R + 0.1)
     bridge -= top.prism_xz(arch_opening, usb_open_y - 0.1, Y_BACK + 0.1)
-    # A cap recess may reach into the slot (PH60 Rev.3: 0.06 mm with the 14.75 mm notch); the recess wins there.
-    for recess in cap_recesses_p():
-        bridge -= prism(plate_to_world(recess), Z_RIM_TOP - 1.0, CAP_SEAT_ZP)
-    slot_fins = []
-    for recess in (plate_to_world(p) for p in cap_recesses_p()):
-        wall = slot.distance(recess)
-        if 0.0 < wall < SLOT_MIN_WALL:  # join them down to the recess floor, its rounded corner included
-            (sx0, sy0, sx1, sy1), (rx0, ry0, rx1, ry1) = slot.bounds, recess.bounds
-            xa, xb = (sx1 - 0.01, rx0 + top.CAP_POCKET_R) if rx0 >= sx1 else (rx1 - top.CAP_POCKET_R, sx0 + 0.01)
-            fin_plan = sg.box(xa, max(sy0, ry0), xb, min(sy1, ry1))
-            # Keep this USB-side mouth open, but do not let its rectangular relief erase the skirt-side round.
-            # Round the closed end, not the flat bearing floor; the cavity-side open end remains square.
-            x_tip, inward = (xa, 1.0) if rx0 >= sx1 else (xb, -1.0)
-            y_tip = min(sy1, ry1)
-            cx, cy = x_tip + inward * CAP_MOUTH_R, y_tip - CAP_MOUTH_R
-            corner = sg.box(min(x_tip, cx), cy, max(x_tip, cx), y_tip)
-            fin_plan = fin_plan.difference(corner.difference(sg.Point(cx, cy).buffer(CAP_MOUTH_R, quad_segs=16)))
-            fin_cut = prism(fin_plan, Z_RIM_TOP - 1.0, CAP_SEAT_ZP)
-            cuts.append(fin_cut)
-            bridge -= fin_cut
-            slot_fins.append(round(wall, 3))
+    bridge -= prism(rail_notch, USB_BRIDGE_BOTTOM_ZP, USB_BRIDGE_BOTTOM_ZP + top.USB_END_R + 0.2)
+    # Because the full-depth bridge stays solid for Z_p = 9.69..11.90 above the USB tunnel, the adjacent back-left gasket
+    # recess (Z_p = 9.69..11.10) is cut cleanly into solid material with its standard R1.80 corner and no thin fin.
+    slot_fins: list[float] = []
     bay_y1 = LEDGE_BACK_P - BAY_BACK_GAP
     bay_cx = -DX_PW  # plate X of the case centre line (world X = 0)
     bay_p = (bay_cx - _BAY["length"] / 2, bay_y1 - _BAY["width"], bay_cx + _BAY["length"] / 2, bay_y1)
@@ -449,6 +431,7 @@ def build(board: str, *, battery_bay: bool = True, inserts: bool = False, catch_
             [px, py, z0])))
     body = body - md.Manifold.batch_boolean(cuts, md.OpType.Add)
     body += bridge
+    body = body - md.Manifold.batch_boolean(cap_cuts, md.OpType.Add)
 
     report = {
         "board": board,

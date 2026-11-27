@@ -1,0 +1,296 @@
+{
+  "v717_prev": {
+    "label": "v717_prev",
+    "elements": {
+      "left": 3008,
+      "right": 2324,
+      "strike": 64
+    },
+    "contact_pairs_total": 244,
+    "solve_seconds": 24.2,
+    "cases": {
+      "full_pull_x": {
+        "desc": "① 전체 상판 좌우 인장 (-Fx = 50 N, 팜레스트 결합)",
+        "load_point_disp_mm": 0.507,
+        "rear_seam_rel_mm": 0.015,
+        "rear_gap_x_mm": 0.015,
+        "rear_step_z_mm": 0.001,
+        "rear_shift_y_mm": 0.0,
+        "rear_vm_p99_mpa": 1.65,
+        "rear_zp_p99_mpa": 0.34,
+        "front_palmrest_vm_p99_mpa": 1.24,
+        "rear_sf": 19.42
+      },
+      "full_torsion_x": {
+        "desc": "② 전체 상판 좌우 비틀림 (+Mx = 1.5 N·m)",
+        "load_point_disp_mm": 11.977,
+        "rear_seam_rel_mm": 0.044,
+        "rear_gap_x_mm": 0.033,
+        "rear_step_z_mm": 0.029,
+        "rear_shift_y_mm": 0.002,
+        "rear_vm_p99_mpa": 8.45,
+        "rear_zp_p99_mpa": 2.85,
+        "front_palmrest_vm_p99_mpa": 4.54,
+        "rear_sf": 3.79
+      },
+      "rear_local_bend_y": {
+        "desc": "③ 결합 상태 후면 수평 굽힘 (+Fy = 30 N)",
+        "load_point_disp_mm": 0.335,
+        "rear_seam_rel_mm": 0.029,
+        "rear_gap_x_mm": 0.002,
+        "rear_step_z_mm": 0.002,
+        "rear_shift_y_mm": 0.029,
+        "rear_vm_p99_mpa": 4.78,
+        "rear_zp_p99_mpa": 0.73,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 6.69
+      },
+      "rear_ball_pulloff": {
+        "desc": "④ 결합 상태 후면 볼캐치 탈착 (+Fz = 30 N)",
+        "load_point_disp_mm": 0.23,
+        "rear_seam_rel_mm": 0.034,
+        "rear_gap_x_mm": 0.014,
+        "rear_step_z_mm": 0.03,
+        "rear_shift_y_mm": 0.005,
+        "rear_vm_p99_mpa": 3.44,
+        "rear_zp_p99_mpa": 0.95,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 9.3
+      }
+    }
+  },
+  "v718_printing": {
+    "label": "v718_printing",
+    "elements": {
+      "left": 2288,
+      "right": 3063,
+      "strike": 64
+    },
+    "contact_pairs_total": 285,
+    "solve_seconds": 23.5,
+    "cases": {
+      "full_pull_x": {
+        "desc": "① 전체 상판 좌우 인장 (-Fx = 50 N, 팜레스트 결합)",
+        "load_point_disp_mm": 1.062,
+        "rear_seam_rel_mm": 0.187,
+        "rear_gap_x_mm": 0.103,
+        "rear_step_z_mm": 0.154,
+        "rear_shift_y_mm": 0.03,
+        "rear_vm_p99_mpa": 3.77,
+        "rear_zp_p99_mpa": 0.51,
+        "front_palmrest_vm_p99_mpa": 1.24,
+        "rear_sf": 8.5
+      },
+      "full_torsion_x": {
+        "desc": "② 전체 상판 좌우 비틀림 (+Mx = 1.5 N·m)",
+        "load_point_disp_mm": 13.514,
+        "rear_seam_rel_mm": 1.461,
+        "rear_gap_x_mm": 0.341,
+        "rear_step_z_mm": 1.414,
+        "rear_shift_y_mm": 0.138,
+        "rear_vm_p99_mpa": 11.43,
+        "rear_zp_p99_mpa": 2.2,
+        "front_palmrest_vm_p99_mpa": 4.54,
+        "rear_sf": 2.8
+      },
+      "rear_local_bend_y": {
+        "desc": "③ 결합 상태 후면 수평 굽힘 (+Fy = 30 N)",
+        "load_point_disp_mm": 0.325,
+        "rear_seam_rel_mm": 0.126,
+        "rear_gap_x_mm": 0.008,
+        "rear_step_z_mm": 0.072,
+        "rear_shift_y_mm": 0.103,
+        "rear_vm_p99_mpa": 4.21,
+        "rear_zp_p99_mpa": 0.69,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 7.6
+      },
+      "rear_ball_pulloff": {
+        "desc": "④ 결합 상태 후면 볼캐치 탈착 (+Fz = 30 N)",
+        "load_point_disp_mm": 16.413,
+        "rear_seam_rel_mm": 16.152,
+        "rear_gap_x_mm": 0.358,
+        "rear_step_z_mm": 16.148,
+        "rear_shift_y_mm": 0.045,
+        "rear_vm_p99_mpa": 17.11,
+        "rear_zp_p99_mpa": 3.18,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 1.87
+      }
+    }
+  },
+  "gooseneck": {
+    "label": "gooseneck",
+    "elements": {
+      "left": 2634,
+      "right": 2729,
+      "strike": 64
+    },
+    "contact_pairs_total": 407,
+    "solve_seconds": 26.8,
+    "cases": {
+      "full_pull_x": {
+        "desc": "① 전체 상판 좌우 인장 (-Fx = 50 N, 팜레스트 결합)",
+        "load_point_disp_mm": 0.507,
+        "rear_seam_rel_mm": 0.015,
+        "rear_gap_x_mm": 0.014,
+        "rear_step_z_mm": 0.001,
+        "rear_shift_y_mm": 0.001,
+        "rear_vm_p99_mpa": 1.51,
+        "rear_zp_p99_mpa": 0.31,
+        "front_palmrest_vm_p99_mpa": 1.24,
+        "rear_sf": 21.21
+      },
+      "full_torsion_x": {
+        "desc": "② 전체 상판 좌우 비틀림 (+Mx = 1.5 N·m)",
+        "load_point_disp_mm": 11.977,
+        "rear_seam_rel_mm": 0.203,
+        "rear_gap_x_mm": 0.035,
+        "rear_step_z_mm": 0.197,
+        "rear_shift_y_mm": 0.035,
+        "rear_vm_p99_mpa": 8.12,
+        "rear_zp_p99_mpa": 2.89,
+        "front_palmrest_vm_p99_mpa": 4.54,
+        "rear_sf": 3.94
+      },
+      "rear_local_bend_y": {
+        "desc": "③ 결합 상태 후면 수평 굽힘 (+Fy = 30 N)",
+        "load_point_disp_mm": 0.407,
+        "rear_seam_rel_mm": 0.094,
+        "rear_gap_x_mm": 0.015,
+        "rear_step_z_mm": 0.007,
+        "rear_shift_y_mm": 0.093,
+        "rear_vm_p99_mpa": 5.83,
+        "rear_zp_p99_mpa": 0.66,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 5.49
+      },
+      "rear_ball_pulloff": {
+        "desc": "④ 결합 상태 후면 볼캐치 탈착 (+Fz = 30 N)",
+        "load_point_disp_mm": 0.458,
+        "rear_seam_rel_mm": 0.258,
+        "rear_gap_x_mm": 0.005,
+        "rear_step_z_mm": 0.257,
+        "rear_shift_y_mm": 0.023,
+        "rear_vm_p99_mpa": 5.37,
+        "rear_zp_p99_mpa": 1.61,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 5.96
+      }
+    }
+  },
+  "kama_bolt": {
+    "label": "kama_bolt",
+    "elements": {
+      "left": 2651,
+      "right": 2688,
+      "strike": 64
+    },
+    "contact_pairs_total": 385,
+    "solve_seconds": 28.2,
+    "cases": {
+      "full_pull_x": {
+        "desc": "① 전체 상판 좌우 인장 (-Fx = 50 N, 팜레스트 결합)",
+        "load_point_disp_mm": 0.507,
+        "rear_seam_rel_mm": 0.01,
+        "rear_gap_x_mm": 0.01,
+        "rear_step_z_mm": 0.004,
+        "rear_shift_y_mm": 0.0,
+        "rear_vm_p99_mpa": 1.42,
+        "rear_zp_p99_mpa": 0.26,
+        "front_palmrest_vm_p99_mpa": 1.24,
+        "rear_sf": 22.51
+      },
+      "full_torsion_x": {
+        "desc": "② 전체 상판 좌우 비틀림 (+Mx = 1.5 N·m)",
+        "load_point_disp_mm": 11.977,
+        "rear_seam_rel_mm": 0.099,
+        "rear_gap_x_mm": 0.023,
+        "rear_step_z_mm": 0.096,
+        "rear_shift_y_mm": 0.012,
+        "rear_vm_p99_mpa": 9.69,
+        "rear_zp_p99_mpa": 2.14,
+        "front_palmrest_vm_p99_mpa": 4.54,
+        "rear_sf": 3.3
+      },
+      "rear_local_bend_y": {
+        "desc": "③ 결합 상태 후면 수평 굽힘 (+Fy = 30 N)",
+        "load_point_disp_mm": 0.242,
+        "rear_seam_rel_mm": 0.063,
+        "rear_gap_x_mm": 0.01,
+        "rear_step_z_mm": 0.007,
+        "rear_shift_y_mm": 0.062,
+        "rear_vm_p99_mpa": 4.66,
+        "rear_zp_p99_mpa": 0.72,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 6.86
+      },
+      "rear_ball_pulloff": {
+        "desc": "④ 결합 상태 후면 볼캐치 탈착 (+Fz = 30 N)",
+        "load_point_disp_mm": 0.146,
+        "rear_seam_rel_mm": 0.059,
+        "rear_gap_x_mm": 0.0,
+        "rear_step_z_mm": 0.056,
+        "rear_shift_y_mm": 0.015,
+        "rear_vm_p99_mpa": 3.22,
+        "rear_zp_p99_mpa": 0.92,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 9.94
+      }
+    }
+  },
+  "kama_bolt_rect": {
+    "label": "kama_bolt_rect",
+    "note": "Orthogonal rectilinear architectural step (M2x6 90-deg CSK, bolt_xy=(28.30, 191.75))",
+    "cases": {
+      "full_pull_x": {
+        "desc": "① 전체 상판 좌우 인장 (-Fx = 50 N, 팜레스트 결합)",
+        "load_point_disp_mm": 0.507,
+        "rear_seam_rel_mm": 0.013,
+        "rear_gap_x_mm": 0.012,
+        "rear_step_z_mm": 0.0,
+        "rear_shift_y_mm": 0.002,
+        "rear_vm_p99_mpa": 1.56,
+        "rear_zp_p99_mpa": 0.34,
+        "front_palmrest_vm_p99_mpa": 1.24,
+        "rear_sf": 20.45
+      },
+      "full_torsion_x": {
+        "desc": "② 전체 상판 좌우 비틀림 (+Mx = 1.5 N·m)",
+        "load_point_disp_mm": 11.977,
+        "rear_seam_rel_mm": 0.14,
+        "rear_gap_x_mm": 0.065,
+        "rear_step_z_mm": 0.123,
+        "rear_shift_y_mm": 0.013,
+        "rear_vm_p99_mpa": 9.47,
+        "rear_zp_p99_mpa": 2.35,
+        "front_palmrest_vm_p99_mpa": 4.54,
+        "rear_sf": 3.38
+      },
+      "rear_local_bend_y": {
+        "desc": "③ 결합 상태 후면 수평 굽힘 (+Fy = 30 N)",
+        "load_point_disp_mm": 0.286,
+        "rear_seam_rel_mm": 0.081,
+        "rear_gap_x_mm": 0.014,
+        "rear_step_z_mm": 0.006,
+        "rear_shift_y_mm": 0.079,
+        "rear_vm_p99_mpa": 5.49,
+        "rear_zp_p99_mpa": 0.67,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 5.83
+      },
+      "rear_ball_pulloff": {
+        "desc": "④ 결합 상태 후면 볼캐치 탈착 (+Fz = 30 N)",
+        "load_point_disp_mm": 0.171,
+        "rear_seam_rel_mm": 0.065,
+        "rear_gap_x_mm": 0.004,
+        "rear_step_z_mm": 0.062,
+        "rear_shift_y_mm": 0.017,
+        "rear_vm_p99_mpa": 2.75,
+        "rear_zp_p99_mpa": 1.03,
+        "front_palmrest_vm_p99_mpa": 0.0,
+        "rear_sf": 11.63
+      }
+    }
+  }
+}
