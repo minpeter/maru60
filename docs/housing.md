@@ -48,7 +48,10 @@ contains all four verified top/bottom print files, with the inner strike ledge r
 and no battery bay. The owner reports that the corrected local coupon engages well;
 the approximately 0.4 mm gap is between the metal catch parts only, so the geometry
 is retained. Full housing assembly remains untested. These are geometry files for
-slicing; the bottom-left USB bridge needs support.
+slicing; the bottom-left USB bridge needs support. For an experimental 100%
+3D-printer-only drop-in bottom case that removes extra hardware, glue, and print
+supports on a single X2D plate, see
+[`3pc-Core208-PrinterOnly`](bottomcase-3pc-core208-printer-only.md).
 
 The Maru bottom case pairs with the top case and owns everything below the rim:
 battery bay or wired floor, weight-plate recess and the chosen catch hardware.

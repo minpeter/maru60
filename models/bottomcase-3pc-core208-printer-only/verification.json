@@ -1,0 +1,203 @@
+{
+  "status": "ALL_PASSED",
+  "architecture": "3pc-Core208-PrinterOnly",
+  "board": "6095-trimode",
+  "inter_part_collision_mm3": {
+    "core_vs_cheek-left": 0.0,
+    "core_vs_cheek-right": 0.0,
+    "core_vs_chigiri-left": 0.0,
+    "core_vs_chigiri-right": 0.0,
+    "cheek-left_vs_cheek-right": 0.0,
+    "cheek-left_vs_chigiri-left": 0.0,
+    "cheek-left_vs_chigiri-right": 0.0,
+    "cheek-right_vs_chigiri-left": 0.0,
+    "cheek-right_vs_chigiri-right": 0.0,
+    "chigiri-left_vs_chigiri-right": 0.0
+  },
+  "kinematic_assembly": {
+    "core_vertical_drop_collision_mm3": 0.0,
+    "chigiri_vertical_drop_collision_mm3": 0.0,
+    "downward_z_stop_engagement_at_0p5mm_mm3": 74.5572,
+    "x_pull_dovetail_engagement_at_0p5mm_mm3": 6.7159,
+    "x_pull_chigiri_engagement_at_0p5mm_mm3": 12.5367
+  },
+  "parts": {
+    "core": {
+      "volume_cm3": 189.24,
+      "watertight": true,
+      "components": 1,
+      "print_extents_mm": [
+        217.0,
+        111.9,
+        22.35
+      ],
+      "bed_contact_mm2": 20606.7,
+      "horiz_overhang_lt_35deg_mm2": 175.5,
+      "z0_shift_mm": 0.001
+    },
+    "cheek-left": {
+      "volume_cm3": 35.77,
+      "watertight": true,
+      "components": 1,
+      "print_extents_mm": [
+        42.05,
+        111.9,
+        22.35
+      ],
+      "bed_contact_mm2": 3468.4,
+      "horiz_overhang_lt_35deg_mm2": 485.7,
+      "z0_shift_mm": 0.001
+    },
+    "cheek-right": {
+      "volume_cm3": 36.8,
+      "watertight": true,
+      "components": 1,
+      "print_extents_mm": [
+        42.05,
+        111.9,
+        22.35
+      ],
+      "bed_contact_mm2": 3469.1,
+      "horiz_overhang_lt_35deg_mm2": 384.4,
+      "z0_shift_mm": 0.001
+    }
+  },
+  "chigiri_keys": {
+    "loose": {
+      "symbol": "-",
+      "clear_mm": 0.18,
+      "volume_cm3": 1.278,
+      "watertight": true,
+      "print_extents_mm": [
+        20.61,
+        13.01,
+        6.8
+      ]
+    },
+    "nom": {
+      "symbol": "0",
+      "clear_mm": 0.12,
+      "volume_cm3": 1.303,
+      "watertight": true,
+      "print_extents_mm": [
+        20.73,
+        13.13,
+        6.8
+      ]
+    },
+    "tight": {
+      "symbol": "+",
+      "clear_mm": 0.06,
+      "volume_cm3": 1.332,
+      "watertight": true,
+      "print_extents_mm": [
+        20.85,
+        13.25,
+        6.8
+      ]
+    }
+  },
+  "single_plate_x2d_bounds": {
+    "x_mm": [
+      27.0,
+      244.0
+    ],
+    "y_mm": [
+      11.1,
+      244.9
+    ],
+    "z_mm": [
+      0.0,
+      22.35
+    ],
+    "min_inter_part_xy_gap_mm": 9.88
+  },
+  "coupon_plate_x2d_bounds": {
+    "x_mm": [
+      92.4,
+      178.72
+    ],
+    "y_mm": [
+      90.8,
+      165.32
+    ],
+    "z_mm": [
+      0.0,
+      12.18
+    ],
+    "stub_collision_mm3": 0.0
+  },
+  "v718_compatibility": {
+    "top_seated_mm3": 0.0,
+    "top_lateral_0p10_mm3": 0.0,
+    "rim_bearing_mm2": 1827.2,
+    "skirt_lip_contact_mm3": 0.0,
+    "plate_interf_mm3": 0.0,
+    "caps_interf_mm3": 0.0,
+    "caps_bearing_mm3": 40.235,
+    "catch_interf_mm3": 0.0,
+    "catch_bearing_mm3": 30.1684,
+    "pcb_interf_mm3": 0.0,
+    "usb_plug_interf_mm3": 0.0,
+    "desk_min_z_mm": 0.001
+  },
+  "bumpon_5foot_verification": {
+    "total_pockets": 5,
+    "corner_depth_mm": 1.5,
+    "center_depth_mm": 1.62,
+    "center_touchstop_recess_mm": 0.12,
+    "center_world_xy_mm": [
+      0.0,
+      96.15
+    ],
+    "holes_at_z0p24": 5,
+    "holes_at_z1p56_touchstop_only": 1,
+    "holes_at_z1p70_all_closed": 0,
+    "min_solid_floor_above_center_pocket_mm": 1.27
+  },
+  "serialized_3mf_reload": {
+    "1plate": {
+      "file": "maru60-bottomcase-3pc-1plate.3mf",
+      "size_kb": 173.5,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 267.08
+    },
+    "coupon": {
+      "file": "maru60-bottomcase-3pc-coupon.3mf",
+      "size_kb": 32.9,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 19.09
+    },
+    "chigiri-keys-pack": {
+      "file": "maru60-bottomcase-3pc-chigiri-keys-pack.3mf",
+      "size_kb": 22.2,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 3.91
+    },
+    "core": {
+      "file": "maru60-bottomcase-3pc-core.3mf",
+      "size_kb": 110.2,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 189.24
+    },
+    "cheek-left": {
+      "file": "maru60-bottomcase-3pc-cheek-left.3mf",
+      "size_kb": 23.0,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 35.77
+    },
+    "cheek-right": {
+      "file": "maru60-bottomcase-3pc-cheek-right.3mf",
+      "size_kb": 16.6,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 36.8
+    }
+  },
+  "elapsed_s": 5.36
+}
