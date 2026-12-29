@@ -17,6 +17,8 @@ from maru60.mesh_io import to_trimesh, write_3mf
 from tools.bottomcase_printer_only.geometry import (
     BOARD,
     KEY_GRADES,
+    PLUG_GRADES,
+    _hardware_seam_spec,
     build_fit_coupon,
     build_printer_only_bottomcase,
     place_coupon_plate_hot_center,
@@ -85,47 +87,52 @@ def build_and_export(
     for kname, kmf in built.keys_seated.items():
         to_trimesh(kmf, single_shell=True).export(out_dir / f"{kname}-world.stl")
 
-    # Export local print-frame hardware STLs + standalone replacement pack (3 Chigiri grades + Z-lock key + plug)
+    # Export local print-frame hardware STLs + standalone replacement pack (3 Chigiri + Z-lock key + 3 Z-lock plugs)
     key_meshes_print = {}
     zlock_key_tm = to_trimesh(built.zlock_key_local, single_shell=True)
     zlock_key_tm.apply_translation([0.0, 0.0, -float(zlock_key_tm.bounds[0][2])])
     zlock_key_tm.export(out_dir / "zlock-key-print.stl")
 
-    zlock_plug_tm = to_trimesh(built.zlock_plug_local, single_shell=True)
-    zlock_plug_tm.apply_translation([0.0, 0.0, -float(zlock_plug_tm.bounds[0][2])])
-    zlock_plug_tm.export(out_dir / "zlock-plug-print.stl")
+    zlock_plugs_print = {}
+    for grade in ("loose", "nom", "tight"):
+        ptm = to_trimesh(built.zlock_plug_variants_local[grade], single_shell=True)
+        ptm.apply_translation([0.0, 0.0, -float(ptm.bounds[0][2])])
+        zlock_plugs_print[grade] = ptm
+        ptm.export(out_dir / f"zlock-plug-{grade}-print.stl")
+    zlock_plugs_print["nom"].export(out_dir / "zlock-plug-print.stl")
 
-    pack_items: list[tuple[str, Any]] = []
+    pack_items: list[tuple[str, Any, str]] = []
     for grade in ("loose", "nom", "tight"):
         ktm = to_trimesh(built.key_variants_local[grade], single_shell=True)
         ktm.apply_translation([0.0, 0.0, -float(ktm.bounds[0][2])])
         key_meshes_print[grade] = ktm
         ktm.export(out_dir / f"chigiri-key-{grade}-print.stl")
-        pack_items.append((f"Chigiri_{grade}", ktm))
-    pack_items.append(("ZLock_Key", zlock_key_tm))
-    pack_items.append(("ZLock_Plug", zlock_plug_tm))
+        pack_items.append((f"Chigiri_{grade}", ktm, "chigiri"))
+    pack_items.append(("ZLock_Key", zlock_key_tm, "zlock_key"))
+    for grade in ("loose", "nom", "tight"):
+        pack_items.append((f"ZLock_Plug_{grade}", zlock_plugs_print[grade], "zlock_plug"))
 
-    gap_pack = 12.0
-    widths = [float(m.bounds[1][0] - m.bounds[0][0]) for _, m in pack_items]
+    gap_pack = 11.5
+    widths = [float(m.bounds[1][0] - m.bounds[0][0]) for _, m, _ in pack_items]
     tot_w = sum(widths) + (len(pack_items) - 1) * gap_pack
     xk = 135.5 - tot_w / 2.0
     key_pack_placed = []
-    for (pname_k, km), wk in zip(pack_items, widths):
+    for (pname_k, km, hkind), wk in zip(pack_items, widths):
         kc = km.copy()
         (kx0, ky0, kz0), (_, ky1, _) = kc.bounds
         kc.apply_translation([xk - kx0, 128.0 - (ky0 + ky1) / 2.0, -kz0])
-        key_pack_placed.append((pname_k, kc, None))
+        key_pack_placed.append((pname_k, kc, _hardware_seam_spec(kc, hkind)))
         xk += wk + gap_pack
 
     key_pack_3mf = out_dir / "maru60-bottomcase-3pc-chigiri-keys-pack.3mf"
     write_single_object_painted_3mf(
         key_pack_placed,
         key_pack_3mf,
-        title="Maru60 3pc-Core208-PrinterOnly — Replacement Hardware Pack (Chigiri -, 0, + & Z-Lock Key + Plug)",
+        title="Maru60 3pc-Core208-PrinterOnly — Replacement Hardware Pack (Chigiri -, 0, + & Z-Lock Key + Plugs -, 0, +)",
         obj_name="Maru60_PrinterOnly_HardwarePack",
     )
 
-    # Export single-plate painted 3MF (all 11 parts: Core + 2 Cheeks + 4 Chigiri + 2 Z-Lock Keys + 2 Z-Lock Plugs)
+    # Export single-plate painted 3MF (all 13 parts: Core + 2 Cheeks + 4 Chigiri + 2 Z-Lock Keys + 4 Z-Lock Plugs 0/+)
     placed_main = place_single_plate_hot_center(
         orig_print_meshes["core"],
         orig_print_meshes["cheek-right"],
@@ -133,7 +140,8 @@ def build_and_export(
         key_meshes_print["nom"],
         key_meshes_print["tight"],
         zlock_key_tm,
-        zlock_plug_tm,
+        zlock_plugs_print["nom"],
+        zlock_plugs_print["tight"],
         core_orig_print=orig_print_meshes["core"],
         cheek_right_orig_print=orig_print_meshes["cheek-right"],
         cheek_left_orig_print=orig_print_meshes["cheek-left"],
@@ -141,14 +149,14 @@ def build_and_export(
     one_plate_3mf = out_dir / "maru60-bottomcase-3pc-1plate.3mf"
     write_single_object_painted_3mf(placed_main, one_plate_3mf)
 
-    # Export expanded calibration coupon 3MF (front/rear seam pairs + CANOT lug + 3 Chigiri + Z-lock + plug)
+    # Export expanded 12-part calibration coupon 3MF (front+mid dovetails, Z-lock+3 plugs, Chigiri+3 keys, USB-C, CANOT lug)
     coupon_meshes_print = {}
     for cname, cmf in coupon.parts.items():
         ctm = to_trimesh(cmf.transform(bc.TO_PRINT), single_shell=True)
         ctm.apply_translation([0.0, 0.0, -float(ctm.bounds[0][2])])
         ctm.export(out_dir / f"{cname}-print.stl")
         coupon_meshes_print[cname] = ctm
-    placed_coupon = place_coupon_plate_hot_center(coupon_meshes_print, key_meshes_print, zlock_key_tm, zlock_plug_tm)
+    placed_coupon = place_coupon_plate_hot_center(coupon_meshes_print, key_meshes_print, zlock_key_tm, zlock_plugs_print)
     coupon_3mf = out_dir / "maru60-bottomcase-3pc-coupon.3mf"
     write_single_object_painted_3mf(
         placed_coupon,
@@ -189,6 +197,7 @@ def build_and_export(
             "default_filament": built.metadata["default_filament"],
             "verification_status": verification["status"],
             "key_grades": KEY_GRADES,
+            "plug_grades": PLUG_GRADES,
             "files": published_files,
             "spec": built.metadata,
             "coupon": coupon.metadata,

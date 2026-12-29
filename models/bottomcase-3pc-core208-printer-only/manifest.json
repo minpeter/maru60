@@ -21,36 +21,53 @@
       "label": "Tight (+ / -0.02 mm @ ref, locks +0.28 mm proud)"
     }
   },
+  "plug_grades": {
+    "loose": {
+      "symbol": "-",
+      "clear_mm": 0.05,
+      "label": "Loose (- / +0.05 mm @ ref, locks -0.60 mm, 0.36 mm reserve)"
+    },
+    "nom": {
+      "symbol": "0",
+      "clear_mm": 0.01,
+      "label": "Nominal (0 / +0.01 mm @ ref, locks -0.12 mm, 0.84 mm reserve)"
+    },
+    "tight": {
+      "symbol": "+",
+      "clear_mm": -0.03,
+      "label": "Tight (+ / -0.03 mm @ ref, locks +0.36 mm proud, 1.32 mm reserve)"
+    }
+  },
   "files": {
     "maru60-bottomcase-3pc-1plate.3mf": {
       "role": "1plate",
-      "bytes": 204459,
-      "sha256": "0b2179af534966d388d7e80766b1c317e6b5ed15da413fb41308f2dde515549a"
+      "bytes": 222933,
+      "sha256": "8ab5e41158064d2f17690deb8ce3a8dbcbbbf988c4645c500d2bfdf7383b07a0"
     },
     "maru60-bottomcase-3pc-coupon.3mf": {
       "role": "coupon",
-      "bytes": 55479,
-      "sha256": "109201d323136e9e995b918f641bba118b31c23b8da50a4f06af86a847dfe33e"
+      "bytes": 77246,
+      "sha256": "0b8cbc98077f8c0a829d548b07c317e0ffbfed3f4ccb299c755d800df2fa122c"
     },
     "maru60-bottomcase-3pc-chigiri-keys-pack.3mf": {
       "role": "chigiri-keys-pack",
-      "bytes": 23670,
-      "sha256": "7c4de1cad9954e16a5a6c0d8f133e81229112c1ed6ebab14f09ff88eda0bc6b7"
+      "bytes": 28768,
+      "sha256": "52943063521f57916c317981cfc08cc297060091c3ae3d11c47421d694cd16c8"
     },
     "maru60-bottomcase-3pc-core.3mf": {
       "role": "core",
-      "bytes": 121164,
-      "sha256": "a065beb0a4134cd4ec9503e3fd11b23bbdaed424a5abf4d4cc6471efa8163332"
+      "bytes": 125487,
+      "sha256": "e8c4ff888edef71230209e190864cc7dd635070c4454c3f009c8ce1806d264a9"
     },
     "maru60-bottomcase-3pc-cheek-left.3mf": {
       "role": "cheek-left",
-      "bytes": 31950,
-      "sha256": "b043ee70c51d8a7c7b418faec7b1ae0231a566c1d75fd85b9356a4793226ff0e"
+      "bytes": 32255,
+      "sha256": "291a42ba8d56b62b6df081a95ae6f2e130131c7ac4712f33533ab4e9d5e08964"
     },
     "maru60-bottomcase-3pc-cheek-right.3mf": {
       "role": "cheek-right",
-      "bytes": 25233,
-      "sha256": "ca350d2999aa1a99c742d6fc24d514c6a2789a2b7d0268772f987d8fcaa77860"
+      "bytes": 27628,
+      "sha256": "ebf2cd9ec4c96d03bf25fd56e45f833dc7a64ff18917d9341ed1971e77056b57"
     }
   },
   "spec": {
@@ -60,6 +77,27 @@
     "extra_hardware_skus": 0,
     "glue_required": false,
     "supports_required": false,
+    "has_battery_bay": false,
+    "has_weight_plate_recess": false,
+    "base_land_z_mm": 0.36,
+    "seam_relief_depth_mm": 0.4,
+    "seam_relief_yw": {
+      "core": [
+        98.5,
+        155.5,
+        179.0
+      ],
+      "cheek": [
+        94.5,
+        151.0,
+        183.0
+      ]
+    },
+    "vgroove_half_w_mm": 0.25,
+    "usb_bridge_bottom_zp_mm": 11.55,
+    "usb_roof_corbel_mm": 1.0,
+    "usb_roof_corbel_full_depth": true,
+    "usb_lower_lip_chamfered": true,
     "default_filament": "Bambu PLA Matte @BBL X2D 0.4 nozzle",
     "optional_filament": "Bambu PET-CF @BBL X2D 0.4 nozzle",
     "seams_x_mm": [
@@ -131,41 +169,64 @@
       "seat_x_in": 95.0,
       "seat_x_out": 113.0,
       "slot_x_out": 113.3,
-      "entry_x_in": 76.6,
+      "entry_x_in": 76.0,
       "entry_x_out": 95.0,
-      "z_key_bot": 2.4,
-      "z_key_top": 5.2,
-      "slot_z_bot": 2.28,
+      "z_key_bot": 1.76,
+      "z_key_top": 4.56,
+      "slot_z_bot": 1.64,
       "w_bot_half": 5.4,
       "w_top_half": 2.6,
       "normal_clear": 0.12,
       "chamfer_bot": 0.32,
-      "entry_taper_ratio": 16.0,
-      "plug_x_in": 76.85,
+      "entry_taper_ratio": 12.0,
+      "plug_x_in": 76.25,
       "plug_x_out": 94.8,
-      "plug_z_bot": 2.4,
-      "plug_z_top": 5.4,
-      "plug_xy_clear": 0.02
+      "plug_z_bot": 2.6,
+      "plug_z_top": 5.48,
+      "plug_xy_clear": 0.01,
+      "mark_depth": 0.48,
+      "default_plug_grade": "nom",
+      "plug_grades": {
+        "loose": {
+          "symbol": "-",
+          "clear_mm": 0.05,
+          "label": "Loose (- / +0.05 mm @ ref, locks -0.60 mm, 0.36 mm reserve)"
+        },
+        "nom": {
+          "symbol": "0",
+          "clear_mm": 0.01,
+          "label": "Nominal (0 / +0.01 mm @ ref, locks -0.12 mm, 0.84 mm reserve)"
+        },
+        "tight": {
+          "symbol": "+",
+          "clear_mm": -0.03,
+          "label": "Tight (+ / -0.03 mm @ ref, locks +0.36 mm proud, 1.32 mm reserve)"
+        }
+      }
     },
     "rail_splines": [
       {
         "name": "front-rail-spline",
-        "yp_min": -89.4,
-        "yp_max": -86.6,
+        "yp_min": -88.67,
+        "yp_max": -86.27,
         "z_ramp_start": 1.6,
+        "z_tongue_top": 9.16,
         "z_top": 25.0,
         "proj": 2.4,
+        "tip_taper": 0.12,
         "xy_clear": 0.12,
         "z_clear": 0.12,
         "ramp_slope": 1.08
       },
       {
         "name": "rear-rail-spline",
-        "yp_min": -192.8,
-        "yp_max": -189.6,
+        "yp_min": -192.05,
+        "yp_max": -189.7,
         "z_ramp_start": 11.6,
+        "z_tongue_top": 19.88,
         "z_top": 25.0,
         "proj": 2.4,
+        "tip_taper": 0.12,
         "xy_clear": 0.12,
         "z_clear": 0.12,
         "ramp_slope": 1.08
@@ -174,15 +235,16 @@
     "chigiri_wedge_key": {
       "yw": 167.0,
       "half_len": 10.0,
+      "pocket_end_relief_mm": 0.45,
       "waist_half": 3.0,
       "waist_half_len": 3.2,
       "end_half": 6.2,
       "corner_r": 1.0,
       "taper_ratio": 14.0,
-      "pocket_floor_z": 1.4,
+      "pocket_floor_z": 1.48,
       "key_seated_z0": 3.0,
       "key_height": 6.8,
-      "chamfer_bot": 0.48,
+      "chamfer_bot": 0.36,
       "mark_depth": 0.48,
       "default_grade": "nom",
       "grades": {
@@ -225,18 +287,18 @@
     ]
   },
   "coupon": {
-    "purpose": "Expanded X2D dry-fit coupon (front/rear splines, 35-deg dovetail, Z-lock+plug, 1:14 Chigiri 3-grades, CANOT M2 bore)",
+    "purpose": "Expanded X2D dry-fit coupon (front/rear splines, front+mid 35-deg dovetails, Z-lock+3 plug grades, 1:14 pulling Chigiri 3 grades, USB-C bridge, CANOT M2 bore)",
     "seam_x_mm": 104.0,
     "crops_world_mm": {
       "front_seam": {
-        "x_min": 72.0,
+        "x_min": 70.0,
         "x_max": 118.0,
         "yw_min": 82.0,
-        "yw_max": 130.5
+        "yw_max": 149.0
       },
       "rear_seam": {
-        "x_min": 90.0,
-        "x_max": 116.5,
+        "x_min": 89.0,
+        "x_max": 136.0,
         "yw_min": 156.0,
         "yw_max": 196.5
       },
@@ -248,11 +310,12 @@
       }
     },
     "included_features": [
-      "Front rail alignment spline + Y_w=108.0 35-deg ramped blind dovetail (0.10 mm normal clear, R0.50 head fillet)",
-      "Y_w=122.3 X-sliding 45-deg trapezoidal Z-lock channel, open-top 1:16 entry window, Z-lock key & filler plug",
-      "Y_w=167.0 1:14 tapered Chigiri butterfly pocket (1.40 mm solid PEI floor, 1.60 mm stroke reserve) + rear rail spline",
+      "Front rail spline + BOTH front (Y_w=108.0) & mid (Y_w=138.0) 35-deg ramped blind dovetails (0.10 mm normal clear, R0.50 fillet)",
+      "Y_w=122.3 X-sliding 45-deg trapezoidal Z-lock channel (1.64 mm solid 10-layer floor), 1:12 entry window, Z-lock key with top pull-back grip notches & 3 plug grades ('-', '0', '+')",
+      "Y_w=167.0 1:14 pulling Chigiri butterfly pocket (+0.45 mm end relief, 1.48 mm exact L9 solid floor, 1.52 mm stroke reserve) + rear rail spline",
+      "Full-depth 45-deg corbelled 6095-trimode USB-C bridge & chamfered lower outlet lip on CouponRearCheek for live plug fit test",
       "Real FL-catch CANOT M2 OD3.5xL3 volcano-relieved heat-set insert test lug",
-      "3x labeled Chigiri wedge keys: '-' (+0.06 mm), '0' (+0.02 mm), '+' (-0.02 mm)"
+      "3x Chigiri wedge keys ('-', '0', '+') + 1x Z-lock key + 3x Z-lock filler plugs ('-', '0', '+') (12 parts total)"
     ]
   }
 }

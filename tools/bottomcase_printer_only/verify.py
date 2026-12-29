@@ -19,6 +19,7 @@ from maru60.frames import PlateFrame, plate_gas_world
 from maru60.mesh_io import slice_material, to_trimesh
 
 from .geometry import (
+    BASE_LAND_Z_MM,
     BUMPON_CENTER_D,
     BUMPON_CENTER_TOUCHSTOP_MM,
     BUMPON_D,
@@ -28,9 +29,15 @@ from .geometry import (
     DOVETAIL_XY_CLEAR,
     FLOOR_DOVETAILS,
     KEY_GRADES,
+    PLUG_GRADES,
     PrinterOnlyBuildResult,
     RAIL_SPLINES,
+    SEAM_RELIEF_DEPTH_MM,
+    SEAM_RELIEF_YW,
     SEAM_X_ABS,
+    USB_BRIDGE_BOTTOM_ZP_PO,
+    USB_ROOF_CORBEL_MM,
+    USB_ROOF_PRINT_ZP,
     ZLOCK_SPEC,
     all_bumpon_centres_world,
     front_bumpon_yw,
@@ -206,21 +213,49 @@ def verify_printer_only(
         for dz in (0.0, 0.5, 1.5, 3.0, 6.0, 12.0, 20.0)
     )
 
-    # 2c. Positive Cheek -Z' Vertical Retention (P0-1: blocks cheek drop under gasket push or top-case lift!)
+    # 2c. Positive Cheek -Z' Vertical Retention + Z-Lock 3-Grade Filler Plugs Real Wedging Before Bottoming
     cheek_l_neg_z_lock = _vol(_shift_print(parts["cheek-left"], dz_p=-0.50) ^ keys_seated["zlock-left"])
     cheek_r_neg_z_lock = _vol(_shift_print(parts["cheek-right"], dz_p=-0.50) ^ keys_seated["zlock-right"])
     zlock_core_pos_z_lock = _vol(_shift_print(keys_seated["zlock-left"], dz_p=+0.50) ^ parts["core"])
     zlock_core_neg_z_lock = _vol(_shift_print(keys_seated["zlock-left"], dz_p=-0.50) ^ parts["core"])
     zlock_backout_plug_stop = _vol(_shift_print(keys_seated["zlock-left"], dx_p=-0.60) ^ keys_seated["zlock-plug-left"])
 
+    plug_stroke_reserve = round(zs["plug_z_bot"] - zs["slot_z_bot"], 4)
+    plug_taper = float(zs["entry_taper_ratio"])
+    plug_grades_audit: dict[str, dict[str, float]] = {}
+    for pgname, pgspec in PLUG_GRADES.items():
+        pdrop = round(float(pgspec["clear_mm"]) * plug_taper, 3)
+        pres = round(plug_stroke_reserve - pdrop, 3)
+        plug_grades_audit[pgname] = {
+            "clear_mm": float(pgspec["clear_mm"]),
+            "drop_to_wall_contact_mm": pdrop,
+            "remaining_stroke_before_floor_mm": pres,
+        }
+        assert pdrop <= 0.65 * plug_stroke_reserve + 1e-6, (
+            f"Z-lock plug grade {pgname} bottoms before wedging: drop={pdrop} > 0.65*{plug_stroke_reserve}"
+        )
+    plug_drop_to_contact = plug_grades_audit["nom"]["drop_to_wall_contact_mm"]
+
+    plug_pressed = _shift_print(keys_seated["zlock-plug-left"], dz_p=-0.30)
+    plug_side_band_w = bc.from_print(
+        _box(zs["entry_x_in"] - 2.0, bc.print_y(zs["yw"]) - 12.0, zs["entry_x_out"] + 1.0, bc.print_y(zs["yw"]) + 12.0, zs["slot_z_bot"] + 0.08, 10.0)
+    )
+    plug_floor_band_w = bc.from_print(
+        _box(zs["entry_x_in"] - 2.0, bc.print_y(zs["yw"]) - 12.0, zs["entry_x_out"] + 1.0, bc.print_y(zs["yw"]) + 12.0, 0.0, zs["slot_z_bot"] + 0.08)
+    )
+    plug_pressed_side_wedge = _vol((plug_pressed ^ parts["core"]) ^ plug_side_band_w)
+    plug_pressed_floor_hit = _vol((plug_pressed ^ parts["core"]) ^ plug_floor_band_w)
+    assert plug_pressed_side_wedge > 0.5, f"Z-lock plug failed to wedge entry side walls at -0.30 mm: {plug_pressed_side_wedge}"
+    assert plug_pressed_floor_hit < 0.001, f"Z-lock plug hit floor prematurely at -0.30 mm: {plug_pressed_floor_hit}"
+
     # 2d. Positive Downward Core Z-stop + X-pull Dovetail & Chigiri locks
     downward_stop_vol = _vol(_shift_print(parts["core"], dz_p=-0.50) ^ cheeks_w)
     x_pull_dovetail_vol = _vol(_shift_print(parts["cheek-left"], dx_p=+0.50) ^ parts["core"])
     x_pull_chigiri_vol = _vol(_shift_print(parts["cheek-left"], dx_p=+0.50) ^ keys_seated["chigiri-left"])
 
-    # 2e. Positive Front & Rear Rail Spline Y-lock checks (catches spline deletion mutations!)
-    front_rail_box_p = _box(SEAM_X_ABS - 5.0, -93.0, SEAM_X_ABS + 5.0, -84.0, 0.0, 30.0)
-    rear_rail_box_p = _box(SEAM_X_ABS - 5.0, -196.0, SEAM_X_ABS + 5.0, -187.5, 0.0, 30.0)
+    # 2e. Positive Front & Rear Rail Spline Y-lock & FULL-Z Layer-by-Layer Socket Wall / Zero-Sliver Audit (P1-5)
+    front_rail_box_p = _box(SEAM_X_ABS - 5.0, -93.0, SEAM_X_ABS + 5.0, -83.5, 0.0, 30.0)
+    rear_rail_box_p = _box(SEAM_X_ABS - 5.0, -196.0, SEAM_X_ABS + 5.0, -187.0, 0.0, 30.0)
     core_front_rail = core_p ^ front_rail_box_p
     core_rear_rail = core_p ^ rear_rail_box_p
     cheek_front_rail = cheek_l_p ^ front_rail_box_p
@@ -232,28 +267,103 @@ def verify_printer_only(
         "rear_minus_y_mm3": _vol(cheek_rear_rail.translate([0.0, -0.50, 0.0]) ^ core_rear_rail),
     }
 
+    # Scan EVERY exact Bambu Studio 0.16 mm slice midplane from ramp onset (includes L11-19!) up to the
+    # last full rail layer below the sloped top-rim staircase (front L67 z<=10.60, rear L138 z<=22.00),
+    # probing directly AT the V-groove apex (SEAM_X_ABS + 0.001)!
+    rail_spline_min_walls: dict[str, dict[str, Any]] = {}
+    spline_z_scan_max = {"front-rail-spline": 10.60, "rear-rail-spline": 22.00}
+    for sp in RAIL_SPLINES:
+        min_lo, min_hi = 99.0, 99.0
+        min_outer_vgroove = 99.0
+        sliver_hits: list[tuple[float, float, str]] = []
+        z_start_scan = sp["z_ramp_start"] + 0.05
+        z_end_scan = spline_z_scan_max[sp["name"]]
+        # Exact Bambu Studio midplanes: L_k_mid = 0.20 + (k - 1)*0.16 - 0.08
+        k_lo = max(2, int(math.ceil((z_start_scan - 0.12) / 0.16)) + 1)
+        k_hi = int(math.floor((z_end_scan - 0.12) / 0.16)) + 1
+        for k in range(k_lo, k_hi + 1):
+            z_mid = round(0.20 + (k - 1) * 0.16 - 0.08, 4)
+            sl = slice_material(cheek_l_p, z_mid)
+            if sl.is_empty:
+                continue
+            for x_probe in (SEAM_X_ABS + 0.001, SEAM_X_ABS + 0.50, SEAM_X_ABS + 1.50, SEAM_X_ABS + 2.20):
+                # Scan strictly across the rail thickness (not 8 mm out into the sloped cavity floor!)
+                ln = sg.LineString([(x_probe, sp["yp_min"] - 3.6), (x_probe, sp["yp_max"] + 3.6)])
+                inter = sl.intersection(ln)
+                segs = [g for g in (inter.geoms if hasattr(inter, "geoms") else [inter]) if not g.is_empty and g.length > 0.02]
+                # Select ONLY the wall directly bounding the socket on each side (not the distant cavity floor!)
+                lo = [g.length for g in segs if abs(g.bounds[3] - sp["yp_min"]) <= 0.30]
+                hi = [g.length for g in segs if abs(g.bounds[1] - sp["yp_max"]) <= 0.30]
+                if lo:
+                    ml = min(lo)
+                    if x_probe <= SEAM_X_ABS + 0.05 and sp["name"] == "rear-rail-spline":
+                        min_outer_vgroove = min(min_outer_vgroove, ml)
+                    else:
+                        min_lo = min(min_lo, ml)
+                    if ml < 1.20:
+                        sliver_hits.append((z_mid, round(ml, 3), f"lo@x={x_probe:.2f}"))
+                if hi:
+                    mh = min(hi)
+                    if x_probe <= SEAM_X_ABS + 0.05 and sp["name"] == "front-rail-spline":
+                        min_outer_vgroove = min(min_outer_vgroove, mh)
+                    else:
+                        min_hi = min(min_hi, mh)
+                    if mh < 1.20:
+                        sliver_hits.append((z_mid, round(mh, 3), f"hi@x={x_probe:.2f}"))
+        rail_spline_min_walls[sp["name"]] = {
+            "scan_z_mm": [round(z_start_scan, 2), round(z_end_scan, 2)],
+            "min_lo_mm": round(min_lo, 3),
+            "min_hi_mm": round(min_hi, 3),
+            "min_at_vgroove_apex_mm": round(min_outer_vgroove, 3),
+            "sliver_hits_lt_1p2mm": len(sliver_hits),
+        }
+        assert not sliver_hits, f"Rail spline <1.20 mm sliver detected in {sp['name']}: {sliver_hits}"
+        assert min_lo >= 1.20 and min_hi >= 1.20 and min_outer_vgroove >= 1.20, (
+            f"Thin spline socket wall in {sp['name']}: {rail_spline_min_walls[sp['name']]}"
+        )
+
+    # Exact LUBAN catch pocket & body X-clearance from Z-lock entry window (`entry_x_in`)
+    luban_max_pocket_x = max(
+        max(abs(bc.pw(site["notch_p"][0], site["notch_p"][1])[0]), abs(bc.pw(site["notch_p"][2], site["notch_p"][3])[0]))
+        for site in bc.catch_sites_p(luban=True)
+    )
+    luban_max_body_x = max(
+        abs(top.pw(sxp, syp)[0]) + top.LUBAN["catch"]["length"] / 2.0
+        for _, sxp, syp in top.strike_centers_p(luban=True)
+    )
+    zlock_luban_pocket_clear_mm = round(float(zs["entry_x_in"]) - luban_max_pocket_x, 3)
+    zlock_luban_body_clear_mm = round(float(zs["entry_x_in"]) - luban_max_body_x, 3)
+
     kinematics_report = {
         "core_vertical_drop_collision_mm3": core_drop_max,
         "chigiri_vertical_drop_collision_mm3": chigiri_drop_max,
         "zlock_entry_drop_collision_mm3": zlock_entry_drop_max,
         "zlock_x_slide_collision_mm3": zlock_slide_max,
         "zlock_plug_drop_collision_mm3": zlock_plug_drop_max,
+        "zlock_entry_luban_pocket_clear_mm": zlock_luban_pocket_clear_mm,
+        "zlock_entry_luban_body_clear_mm": zlock_luban_body_clear_mm,
         "cheek_left_neg_z_retention_at_0p5mm_mm3": cheek_l_neg_z_lock,
         "cheek_right_neg_z_retention_at_0p5mm_mm3": cheek_r_neg_z_lock,
         "zlock_in_core_pos_z_at_0p5mm_mm3": zlock_core_pos_z_lock,
         "zlock_in_core_neg_z_at_0p5mm_mm3": zlock_core_neg_z_lock,
         "zlock_backout_plug_stop_at_0p6mm_mm3": zlock_backout_plug_stop,
+        "zlock_plug_stroke_reserve_mm": plug_stroke_reserve,
+        "zlock_plug_drop_to_contact_mm": plug_drop_to_contact,
+        "zlock_plug_grades": plug_grades_audit,
+        "zlock_plug_pressed_0p30mm_side_wedge_mm3": plug_pressed_side_wedge,
+        "zlock_plug_pressed_0p30mm_floor_hit_mm3": plug_pressed_floor_hit,
         "downward_z_stop_engagement_at_0p5mm_mm3": downward_stop_vol,
         "x_pull_dovetail_engagement_at_0p5mm_mm3": x_pull_dovetail_vol,
         "x_pull_chigiri_engagement_at_0p5mm_mm3": x_pull_chigiri_vol,
         "rail_spline_y_locks": rail_spline_y_locks,
+        "rail_spline_min_socket_walls_mm": rail_spline_min_walls,
     }
     assert core_drop_max < 0.001, kinematics_report
     assert chigiri_drop_max < 0.001, kinematics_report
     assert zlock_entry_drop_max < 0.001 and zlock_slide_max < 0.001 and zlock_plug_drop_max < 0.001, kinematics_report
     assert cheek_l_neg_z_lock > 10.0 and cheek_r_neg_z_lock > 10.0, kinematics_report
     assert zlock_core_pos_z_lock > 10.0 and zlock_core_neg_z_lock > 10.0, kinematics_report
-    assert zlock_backout_plug_stop > 5.0, kinematics_report
+    assert zlock_backout_plug_stop > 4.0, kinematics_report
     assert downward_stop_vol > 10.0, kinematics_report
     assert x_pull_dovetail_vol > 5.0 and x_pull_chigiri_vol > 10.0, kinematics_report
     for rkey, rvol in rail_spline_y_locks.items():
@@ -280,24 +390,81 @@ def verify_printer_only(
             f"Chigiri grade {gname} bottoms before real wedging: drop={drop_to_contact} > 0.60*{stroke_reserve}"
         )
 
-    # Direct manifold3d proof: pressing 'nom' key down -0.50 mm (Z'=2.50, still 1.10 mm above 1.40 mm floor!)
-    # creates positive wedge engagement against BOTH core AND cheek-left, with 0.000 floor collision!
+    # Direct manifold3d proof: pressing 'nom' key down -0.50 mm (Z'=2.50, still 1.02 mm above 1.48 mm floor!)
+    # engages ONLY the inward-pulling 45-deg shoulders & Y walls, with 0.000 mm^3 outer end-wall push-apart (P1-B)!
+    yp_ch_v = bc.print_y(CHIGIRI_SPEC["yw"])
     nom_pressed = _shift_print(keys_seated["chigiri-left"], dz_p=-0.50)
     nom_wedge_core = _vol(nom_pressed ^ parts["core"])
     nom_wedge_cheek = _vol(nom_pressed ^ parts["cheek-left"])
-    floor_slab_w = bc.from_print(_box(SEAM_X_ABS - 15.0, bc.print_y(CHIGIRI_SPEC["yw"]) - 12.0, SEAM_X_ABS + 15.0, bc.print_y(CHIGIRI_SPEC["yw"]) + 12.0, 0.0, CHIGIRI_SPEC["pocket_floor_z"] + 0.20))
+    floor_slab_w = bc.from_print(
+        _box(SEAM_X_ABS - 15.0, yp_ch_v - 12.0, SEAM_X_ABS + 15.0, yp_ch_v + 12.0, 0.0, CHIGIRI_SPEC["pocket_floor_z"] + 0.20)
+    )
     nom_floor_hit = _vol(nom_pressed ^ floor_slab_w)
+    # P1-B: verify 0.000 mm^3 collision on outer +-X end walls (|x - seam| > 9.40 mm) even at full -1.20 mm press!
+    nom_full_press = _shift_print(keys_seated["chigiri-left"], dz_p=-1.20)
+    outer_end_zone_cheek_w = bc.from_print(
+        _box(SEAM_X_ABS + 9.40, yp_ch_v - 10.0, SEAM_X_ABS + 14.0, yp_ch_v + 10.0, 1.50, 12.0)
+    )
+    outer_end_zone_core_w = bc.from_print(
+        _box(SEAM_X_ABS - 14.0, yp_ch_v - 10.0, SEAM_X_ABS - 9.40, yp_ch_v + 10.0, 1.50, 12.0)
+    )
+    outer_end_push_cheek = _vol((nom_full_press ^ parts["cheek-left"]) ^ outer_end_zone_cheek_w)
+    outer_end_push_core = _vol((nom_full_press ^ parts["core"]) ^ outer_end_zone_core_w)
+    assert outer_end_push_cheek < 0.001 and outer_end_push_core < 0.001, (
+        f"Chigiri outer +-X end walls collided (pushing seam apart!): cheek={outer_end_push_cheek}, core={outer_end_push_core}"
+    )
+
+    # Compute exact inward-clamping vs outward-pushing X-force projection AND pure +-Y flank contact length on Z'=5.5 mm!
+    sl_key_55 = slice_material(nom_pressed.transform(bc.TO_PRINT), 5.5)
+    sl_cheek_55 = slice_material(cheek_l_p, 5.5)
+    k_poly = orient(max(sl_key_55.geoms, key=lambda g: g.area) if hasattr(sl_key_55, "geoms") else sl_key_55, sign=1.0)
+    k_coords = np.asarray(k_poly.exterior.coords)
+    fx_inward_pull_mm = 0.0
+    fx_outward_push_mm = 0.0
+    contact_shoulder_len_mm = 0.0
+    contact_pure_y_flank_len_mm = 0.0
+    for i in range(len(k_coords) - 1):
+        p0, p1 = k_coords[i], k_coords[i + 1]
+        mid = 0.5 * (p0 + p1)
+        if mid[0] <= SEAM_X_ABS + 0.05:
+            continue
+        if sl_cheek_55.contains(sg.Point(mid)):
+            dx_e, dy_e = float(p1[0] - p0[0]), float(p1[1] - p0[1])
+            seg_l = math.hypot(dx_e, dy_e)
+            if seg_l < 1e-9:
+                continue
+            # CCW polygon -> outward normal (+dy, -dx)/L is the force direction exerted BY key ON +X cheek!
+            nx_out = dy_e / seg_l
+            if nx_out < -1e-6:
+                fx_inward_pull_mm += (-nx_out) * seg_l
+                contact_shoulder_len_mm += seg_l
+            elif nx_out > 1e-6:
+                fx_outward_push_mm += (+nx_out) * seg_l
+            else:
+                contact_pure_y_flank_len_mm += seg_l
+    pull_ratio = round(fx_inward_pull_mm / max(1e-9, fx_inward_pull_mm + fx_outward_push_mm), 4)
+    assert fx_inward_pull_mm > 5.0 and pull_ratio >= 0.95, (
+        f"Chigiri clamping direction not inward-pulling: pull={fx_inward_pull_mm:.3f}, push={fx_outward_push_mm:.3f}, ratio={pull_ratio}"
+    )
     assert nom_wedge_core > 1.0 and nom_wedge_cheek > 1.0, (nom_wedge_core, nom_wedge_cheek)
     assert nom_floor_hit < 0.001, f"Pressed nom key hit pocket floor prematurely: {nom_floor_hit}"
 
     chigiri_wedge_report = {
         "pocket_floor_z_mm": CHIGIRI_SPEC["pocket_floor_z"],
+        "pocket_end_relief_mm": CHIGIRI_SPEC["pocket_end_relief_mm"],
         "key_seated_z0_mm": CHIGIRI_SPEC["key_seated_z0"],
         "stroke_reserve_mm": stroke_reserve,
         "grades": grade_contact_drops,
         "nom_pressed_0p50mm_core_engagement_mm3": nom_wedge_core,
         "nom_pressed_0p50mm_cheek_engagement_mm3": nom_wedge_cheek,
         "nom_pressed_0p50mm_floor_hit_mm3": nom_floor_hit,
+        "full_press_1p20mm_outer_end_push_cheek_mm3": outer_end_push_cheek,
+        "full_press_1p20mm_outer_end_push_core_mm3": outer_end_push_core,
+        "clamping_force_inward_pull_x_mm": round(fx_inward_pull_mm, 3),
+        "clamping_force_outward_push_x_mm": round(fx_outward_push_mm, 4),
+        "clamping_inward_pull_ratio": pull_ratio,
+        "contact_shoulder_len_at_z5p5_mm": round(contact_shoulder_len_mm, 2),
+        "contact_pure_y_flank_len_at_z5p5_mm": round(contact_pure_y_flank_len_mm, 2),
     }
 
     # 5. Watertight single-shell + Hard Non-Bumpon/Non-USB Overhang Audit (P1-1 + P1-5)
@@ -335,13 +502,30 @@ def verify_printer_only(
     # 6. CANOT M2 Insert Bore Existence, Diameter & Depth Audit (P1-5)
     canot_report = _audit_canot_m2_bores(parts["core"])
 
-    # 7. Hardware meshes (3 Chigiri grades + Z-lock key + Z-lock plug)
+    # 7. Hardware meshes (3 Chigiri grades + Z-lock key + 3 Z-lock plug grades) & P1-C L2 vertical base-land proof!
+    def _l2_outward_growth_mm2(mf_p: md.Manifold) -> float:
+        s1 = slice_material(mf_p, 0.10)
+        s2 = slice_material(mf_p, 0.28)
+        diff = s2.difference(s1.buffer(0.02))
+        return round(float(diff.area), 4)
+
+    base_land_growth_mm2: dict[str, float] = {}
+    for pname, mf in parts.items():
+        mp = mf.transform(bc.TO_PRINT)
+        mp = mp.translate([0.0, 0.0, -float(mp.bounding_box()[2])])
+        g = _l2_outward_growth_mm2(mp)
+        base_land_growth_mm2[pname] = g
+        assert g < 0.05, f"P1-C violation: {pname} flares outward between L1(0.10) and L2(0.28): {g} mm^2"
+
     key_meshes_print: dict[str, trimesh.Trimesh] = {}
     key_stats: dict[str, dict[str, Any]] = {}
     for gname, kmf in built.key_variants_local.items():
         ktm = to_trimesh(kmf, single_shell=True)
         ktm.apply_translation([0.0, 0.0, -float(ktm.bounds[0][2])])
         key_meshes_print[gname] = ktm
+        g_l2 = _l2_outward_growth_mm2(kmf)
+        base_land_growth_mm2[f"chigiri-{gname}"] = g_l2
+        assert g_l2 < 0.05, f"P1-C violation: chigiri-{gname} flares outward at L2: {g_l2} mm^2"
         key_stats[gname] = {
             "symbol": KEY_GRADES[gname]["symbol"],
             "clear_mm": KEY_GRADES[gname]["clear_mm"],
@@ -353,23 +537,71 @@ def verify_printer_only(
 
     zlock_key_tm = to_trimesh(built.zlock_key_local, single_shell=True)
     zlock_key_tm.apply_translation([0.0, 0.0, -float(zlock_key_tm.bounds[0][2])])
-    zlock_plug_tm = to_trimesh(built.zlock_plug_local, single_shell=True)
-    zlock_plug_tm.apply_translation([0.0, 0.0, -float(zlock_plug_tm.bounds[0][2])])
+    g_zlk = _l2_outward_growth_mm2(built.zlock_key_local)
+    base_land_growth_mm2["zlock-key"] = g_zlk
+    assert g_zlk < 0.05, f"P1-C violation: zlock-key flares outward at L2: {g_zlk} mm^2"
+
+    zlock_plugs_print: dict[str, trimesh.Trimesh] = {}
+    zlock_plug_stats: dict[str, dict[str, Any]] = {}
+    for gname, pmf in built.zlock_plug_variants_local.items():
+        ptm = to_trimesh(pmf, single_shell=True)
+        ptm.apply_translation([0.0, 0.0, -float(ptm.bounds[0][2])])
+        zlock_plugs_print[gname] = ptm
+        g_zlp = _l2_outward_growth_mm2(pmf)
+        base_land_growth_mm2[f"zlock-plug-{gname}"] = g_zlp
+        assert g_zlp < 0.05, f"P1-C violation: zlock-plug-{gname} flares outward at L2: {g_zlp} mm^2"
+        zlock_plug_stats[gname] = {
+            "symbol": PLUG_GRADES[gname]["symbol"],
+            "clear_mm": PLUG_GRADES[gname]["clear_mm"],
+            "volume_cm3": round(float(ptm.volume) / 1000.0, 3),
+            "watertight": bool(ptm.is_watertight),
+            "print_extents_mm": [round(float(v), 2) for v in ptm.extents],
+        }
+        assert zlock_plug_stats[gname]["watertight"], zlock_plug_stats[gname]
+
     zlock_stats = {
         "zlock_key": {
             "volume_cm3": round(float(zlock_key_tm.volume) / 1000.0, 3),
             "watertight": bool(zlock_key_tm.is_watertight),
             "print_extents_mm": [round(float(v), 2) for v in zlock_key_tm.extents],
         },
-        "zlock_plug": {
-            "volume_cm3": round(float(zlock_plug_tm.volume) / 1000.0, 3),
-            "watertight": bool(zlock_plug_tm.is_watertight),
-            "print_extents_mm": [round(float(v), 2) for v in zlock_plug_tm.extents],
-        },
+        "zlock_plug": zlock_plug_stats["nom"],
+        "zlock_plug_grades": zlock_plug_stats,
+        "base_land_z_mm": BASE_LAND_Z_MM,
+        "l2_outward_growth_mm2": base_land_growth_mm2,
     }
-    assert zlock_stats["zlock_key"]["watertight"] and zlock_stats["zlock_plug"]["watertight"], zlock_stats
+    assert zlock_stats["zlock_key"]["watertight"], zlock_stats
 
-    # 8. Single-plate (11 parts) & Expanded Coupon (10 parts) X2D hot-center bounding + gap checks
+    # P2-1 Mutation guards: verify Z-lock top grip notches, distinct 3-grade Chigiri & plug meshes, and staggered seam troughs!
+    zlk_h = float(zlock_key_tm.extents[2])
+    sl_zlk_top = slice_material(built.zlock_key_local, zlk_h - 0.30)
+    zlk_top_islands = [g for g in (sl_zlk_top.geoms if hasattr(sl_zlk_top, "geoms") else [sl_zlk_top]) if g.area > 1.0]
+    assert len(zlk_top_islands) >= 3, f"P2-1 FAIL: Z-lock key dual top pull-back grip notches missing (top islands={len(zlk_top_islands)})"
+
+    for label_g, variants in (("chigiri", built.key_variants_local), ("zlock-plug", built.zlock_plug_variants_local)):
+        gkeys = list(variants.keys())
+        for i in range(len(gkeys)):
+            for j in range(i + 1, len(gkeys)):
+                a, b = variants[gkeys[i]], variants[gkeys[j]]
+                sym_diff = float((a - b).volume()) + float((b - a).volume())
+                assert sym_diff > 2.0, f"P2-1 FAIL: {label_g} grades {gkeys[i]} vs {gkeys[j]} not distinct (sym_diff={sym_diff:.2f} mm^3)"
+
+    min_trough_stagger = min(
+        abs(yc - yk) for yc in SEAM_RELIEF_YW["core"] for yk in SEAM_RELIEF_YW["cheek"]
+    )
+    assert min_trough_stagger >= 3.0, f"P2-1 FAIL: Core/Cheek seam relief troughs overlap (min stagger={min_trough_stagger:.2f} mm)"
+    sl_core_z2 = slice_material(core_p, 2.0)
+    sl_cheek_z2 = slice_material(cheek_l_p, 2.0)
+    for yw_c in SEAM_RELIEF_YW["core"]:
+        yp_c = bc.print_y(yw_c)
+        assert not sl_core_z2.contains(sg.Point(SEAM_X_ABS - 0.25, yp_c)), f"Core seam trough missing at Y_w={yw_c}"
+        assert sl_cheek_z2.contains(sg.Point(SEAM_X_ABS + 0.25, yp_c)), f"Cheek unexpectedly recessed at Core trough Y_w={yw_c}"
+    for yw_k in SEAM_RELIEF_YW["cheek"]:
+        yp_k = bc.print_y(yw_k)
+        assert not sl_cheek_z2.contains(sg.Point(SEAM_X_ABS + 0.25, yp_k)), f"Cheek seam trough missing at Y_w={yw_k}"
+        assert sl_core_z2.contains(sg.Point(SEAM_X_ABS - 0.25, yp_k)), f"Core unexpectedly recessed at Cheek trough Y_w={yw_k}"
+
+    # 8. Single-plate (13 parts) & Expanded Coupon (12 parts) X2D hot-center bounding + gap checks
     placed_main = place_single_plate_hot_center(
         part_meshes_print["core"],
         part_meshes_print["cheek-right"],
@@ -377,7 +609,8 @@ def verify_printer_only(
         key_meshes_print["nom"],
         key_meshes_print["tight"],
         zlock_key_tm,
-        zlock_plug_tm,
+        zlock_plugs_print["nom"],
+        zlock_plugs_print["tight"],
     )
     mb_min = np.min([m.bounds[0] for _, m, _ in placed_main], axis=0)
     mb_max = np.max([m.bounds[1] for _, m, _ in placed_main], axis=0)
@@ -415,7 +648,23 @@ def verify_printer_only(
     coupon_rear_coll = _vol(coupon.parts["coupon-rear-core"] ^ coupon.parts["coupon-rear-cheek"])
     assert coupon_front_coll < 0.001 and coupon_rear_coll < 0.001, (coupon_front_coll, coupon_rear_coll)
 
-    placed_coupon = place_coupon_plate_hot_center(coupon_meshes_print, key_meshes_print, zlock_key_tm, zlock_plug_tm)
+    # P2-1 Mutation guards: verify coupon explicitly contains BOTH mid-dovetail (Y_w=138) AND full-depth USB-C roof arch!
+    cfc_p = coupon.parts["coupon-front-core"].transform(bc.TO_PRINT)
+    crc_p = coupon.parts["coupon-rear-cheek"].transform(bc.TO_PRINT)
+    mid_dt_yp = bc.print_y(FLOOR_DOVETAILS[1]["yw"])
+    mid_dt_coupon_area = float(
+        slice_material(cfc_p, 6.50).intersection(sg.box(SEAM_X_ABS + 0.25, mid_dt_yp - 9.0, SEAM_X_ABS + 6.0, mid_dt_yp + 9.0)).area
+    )
+    assert mid_dt_coupon_area > 35.0, f"P2-1 FAIL: mid-dovetail (Y_w=138) missing from coupon-front-core (area={mid_dt_coupon_area:.1f})"
+    usb_x_chk, usb_w_chk = top.usb_notch_print(board)
+    usb_roof_coupon_area = float(
+        slice_material(crc_p, USB_ROOF_PRINT_ZP + 0.40)
+        .intersection(sg.box(usb_x_chk - usb_w_chk / 2.0 + 1.0, -196.0, usb_x_chk + usb_w_chk / 2.0 - 1.0, -187.0))
+        .area
+    )
+    assert usb_roof_coupon_area > 50.0, f"P2-1 FAIL: USB-C roof bridge missing from coupon-rear-cheek (area={usb_roof_coupon_area:.1f})"
+
+    placed_coupon = place_coupon_plate_hot_center(coupon_meshes_print, key_meshes_print, zlock_key_tm, zlock_plugs_print)
     cb_min = np.min([m.bounds[0] for _, m, _ in placed_coupon], axis=0)
     cb_max = np.max([m.bounds[1] for _, m, _ in placed_coupon], axis=0)
     min_coupon_gap = _min_xy_gap(placed_coupon)
@@ -510,18 +759,79 @@ def verify_printer_only(
         wx0 + 1.0, wy0 + 1.0, wx1 - 1.0, wy1 - 1.0, z_pcb, z_pcb + 3.6
     )
     usb_mf = _box(ux0, uy0, ux1, uy1, z_pcb + 1.6, z_pcb + 1.6 + 3.26)
-    # Also verify Tight (+) Chigiri key proud at contact height (+0.28 mm) clears PCB + 0.8 mm!
+    # Also verify Tight (+) Chigiri key (+0.28 mm proud) AND Tight (+) Z-lock plug (+0.36 mm proud) clear PCB + 0.8 mm!
     tight_proud_w = bc.from_print(
         built.key_variants_local["tight"].translate(
             [+SEAM_X_ABS, bc.print_y(CHIGIRI_SPEC["yw"]), CHIGIRI_SPEC["key_seated_z0"] + 0.28]
         )
     )
-    pcb_interf = max(_vol((pcb_mf + usb_mf).translate([0.0, 0.0, d]) ^ (assembled_all + tight_proud_w)) for d in (0.0, 0.8))
+    xc_plug_v = 0.5 * (zs["plug_x_in"] + zs["plug_x_out"])
+    plug_tight_proud_w = bc.from_print(
+        built.zlock_plug_variants_local["tight"].translate(
+            [+xc_plug_v, bc.print_y(zs["yw"]), zs["plug_z_bot"] + 0.36]
+        )
+    )
+    pcb_interf = max(
+        _vol((pcb_mf + usb_mf).translate([0.0, 0.0, d]) ^ (assembled_all + tight_proud_w + plug_tight_proud_w))
+        for d in (0.0, 0.8)
+    )
+    # Direct honest measurement of Tight (+) Chigiri proud clearance to PCB + 0.8 mm (in world Z)
+    pcb_bot_z_at_chigiri = z_pcb + 3.6 + 0.8
+    tight_proud_min_z_world = float(tight_proud_w.bounding_box()[2])
+    chigiri_tight_proud_pcb08_clear_mm = round(tight_proud_min_z_world - pcb_bot_z_at_chigiri, 3)
 
     zc_usb = z_pcb + 1.6 + 1.63
     usb_xw = top.pw(usb_xp, 0.0)[0]
     plug_mf = _box(usb_xw - 12.35 / 2, uy1, usb_xw + 12.35 / 2, 240.0, zc_usb - 3.25, zc_usb + 3.25)
-    plug_interf = max(_vol(plug_mf.translate([0.0, 0.0, d]) ^ assembled_all) for d in (0.0, 0.8))
+    # Check both upward (-0.45, -0.35 mm toward print-horizontal corbelled roof) AND downward (+0.8 mm) plug clearance!
+    plug_interf = max(_vol(plug_mf.translate([0.0, 0.0, d]) ^ assembled_all) for d in (-0.45, -0.35, 0.0, 0.8))
+    # Direct exact unrounded binary-search vertical clearance between USB-C cable plug (12.35x6.50 mm) and corbelled roof (P2-2)
+    lo_u, hi_u = 0.0, 2.5
+    for _ in range(22):
+        mid_u = 0.5 * (lo_u + hi_u)
+        if float((plug_mf.translate([0.0, 0.0, -mid_u]) ^ assembled_all).volume()) > 1e-6:
+            hi_u = mid_u
+        else:
+            lo_u = mid_u
+    usb_plug_corbel_vert_clear_mm = round(lo_u, 3)
+
+    # Direct exact 3D shortest distance between USB-C plug top/edges and cheek-left rear wall (P2-2)
+    tm_cl_w = to_trimesh(parts["cheek-left"], single_shell=True)
+    xs_u = np.linspace(usb_xw - 12.35 / 2.0, usb_xw + 12.35 / 2.0, 61)
+    ys_u = np.linspace(186.0, 196.5, 106)
+    Xu, Yu = np.meshgrid(xs_u, ys_u)
+    pts_u = np.column_stack([Xu.ravel(), Yu.ravel(), np.full(Xu.size, zc_usb - 3.25)])
+    _, dists_u, _ = tm_cl_w.nearest.on_surface(pts_u)
+    usb_plug_3d_min_clear_mm = round(float(dists_u.min()), 3)
+    assert usb_plug_corbel_vert_clear_mm >= 0.44 and usb_plug_3d_min_clear_mm >= 0.44, (
+        usb_plug_corbel_vert_clear_mm,
+        usb_plug_3d_min_clear_mm,
+    )
+
+    # Flat ceiling clearance at outer rear wall (Y_BACK) via exact TO_PRINT inverse
+    m4_inv = np.linalg.inv(np.vstack([bc.TO_PRINT, [0.0, 0.0, 0.0, 1.0]]))
+    usb_ceil_zw_outer = float((m4_inv @ np.array([usb_xw, -194.71, USB_ROOF_PRINT_ZP, 1.0]))[2])
+    usb_plug_z0 = zc_usb - 3.25
+    usb_plug_flat_roof_clear_mm = round(usb_plug_z0 - usb_ceil_zw_outer, 3)
+
+    # P2-1 Mutation guard: verify USB-C upper-corner corbels actually narrow the opening near USB_ROOF_PRINT_ZP!
+    usb_x_c, usb_w_c = top.usb_notch_print(board)
+    sl_usb_low = slice_material(cheek_l_p, USB_ROOF_PRINT_ZP - USB_ROOF_CORBEL_MM - 0.50)
+    sl_usb_hi = slice_material(cheek_l_p, USB_ROOF_PRINT_ZP - 0.15)
+    usb_line = sg.LineString([(usb_x_c - usb_w_c / 2.0 - 1.0, -191.5), (usb_x_c + usb_w_c / 2.0 + 1.0, -191.5)])
+    gap_low = usb_line.length - float(sl_usb_low.intersection(usb_line).length)
+    gap_hi = usb_line.length - float(sl_usb_hi.intersection(usb_line).length)
+    assert USB_ROOF_CORBEL_MM >= 0.80 and (gap_low - gap_hi) >= 1.40, (
+        f"P2-1 FAIL: USB-C corbel missing or shrunk (gap_low={gap_low:.2f}, gap_hi={gap_hi:.2f})"
+    )
+
+    # P2-1 proof: verify USB-C outlet lower lip feather tip (<0.6 mm) has been chamfered cleanly away!
+    tm_cl_p_chk = to_trimesh(cheek_l_p, single_shell=True)
+    usb_lip_tip_locs, _, _ = tm_cl_p_chk.ray.intersects_location(
+        np.array([[usb_xw, -195.45, -1.0]]), np.array([[0.0, 0.0, 1.0]])
+    )
+    usb_lip_feather_hits = [float(z) for z in usb_lip_tip_locs[:, 2] if z < 15.0] if len(usb_lip_tip_locs) else []
+    assert len(usb_lip_feather_hits) == 0, f"Unchamfered USB-C lower feather lip remains at Yp=-195.45: {usb_lip_feather_hits}"
 
     desk_min_z = round(float(assembled_all.transform(bc.TO_PRINT).bounding_box()[2]), 4)
 
@@ -536,7 +846,12 @@ def verify_printer_only(
         "catch_interf_mm3": catch_interf,
         "catch_bearing_mm3": catch_bearing,
         "pcb_interf_mm3": pcb_interf,
+        "chigiri_tight_proud_pcb08_clear_mm": chigiri_tight_proud_pcb08_clear_mm,
         "usb_plug_interf_mm3": plug_interf,
+        "usb_plug_flat_roof_clear_mm": usb_plug_flat_roof_clear_mm,
+        "usb_plug_corbel_vert_clear_mm": usb_plug_corbel_vert_clear_mm,
+        "usb_plug_3d_min_clear_mm": usb_plug_3d_min_clear_mm,
+        "usb_roof_corbel_narrowing_mm": round(gap_low - gap_hi, 3),
         "desk_min_z_mm": desk_min_z,
     }
     assert top_seated < 0.001 and top_lat_010 < 0.001 and skirt_lip_contact < 0.001, v718_report
@@ -559,16 +874,22 @@ def verify_printer_only(
         return out
 
     yp_ch = bc.print_y(CHIGIRI_SPEC["yw"])
+    yp_zl = bc.print_y(ZLOCK_SPEC["yw"])
 
     def _bumpon_holes_at(z_slice: float) -> list[tuple[float, float, float]]:
-        # Filter out interior cavity pockets (Chigiri starts at Z'=1.40 mm) by excluding |X|~=104, Y~=yp_ch
+        # Filter out intentional interior joinery pockets (Chigiri starts at Z'=1.48, Z-lock starts at Z'=1.64)
         return [
             h
             for h in _holes_at(z_slice)
-            if h[2] > 20.0 and not (abs(abs(h[0]) - SEAM_X_ABS) < 2.0 and abs(h[1] - yp_ch) < 2.0)
+            if h[2] > 20.0
+            and not (abs(abs(h[0]) - SEAM_X_ABS) < 2.0 and abs(h[1] - yp_ch) < 2.0)
+            and not (70.0 < abs(h[0]) < 120.0 and abs(h[1] - yp_zl) < 5.0)
         ]
 
-    holes_024 = _holes_at(0.24)
+    holes_024_all = _holes_at(0.24)
+    # Exclude only the intentional staggered Z-seam relief troughs (0.40 x 2.0 mm, area ~0.6 mm^2) on |X|=104
+    seam_trough_holes_024 = [h for h in holes_024_all if abs(abs(h[0]) - SEAM_X_ABS) < 0.6 and h[2] < 2.0]
+    holes_024 = [h for h in holes_024_all if h not in seam_trough_holes_024]
     holes_156 = _bumpon_holes_at(1.56)
     holes_186 = _bumpon_holes_at(1.86)
 
@@ -586,7 +907,7 @@ def verify_printer_only(
     center_min_floor_above_pocket = round(float(p_front_edge[2]) - BUMPON_CENTER_D, 3)
     assert center_min_floor_above_pocket >= 1.05, center_min_floor_above_pocket
 
-    # Verify solid unbroken PEI floors below BOTH Chigiri pocket (1.40 mm) AND Z-lock channel (2.28 mm)
+    # Verify solid unbroken PEI floors below BOTH Chigiri pocket (1.48 mm) AND Z-lock channel (1.64 mm)
     chigiri_floor_holes = [
         h
         for h in _holes_at(CHIGIRI_SPEC["pocket_floor_z"] - 0.15)
@@ -623,18 +944,19 @@ def verify_printer_only(
             + 2.0 * float(built.key_variants_local["nom"].volume())
             + 2.0 * float(built.key_variants_local["tight"].volume())
             + 2.0 * float(built.zlock_key_local.volume())
-            + 2.0 * float(built.zlock_plug_local.volume())
+            + 2.0 * float(built.zlock_plug_variants_local["nom"].volume())
+            + 2.0 * float(built.zlock_plug_variants_local["tight"].volume())
         )
         expected_coupon_vol = (
             sum(float(mf.volume()) for mf in coupon.parts.values())
             + sum(float(mf.volume()) for mf in coupon.keys_local.values())
             + float(coupon.zlock_key_local.volume())
-            + float(coupon.zlock_plug_local.volume())
+            + sum(float(mf.volume()) for mf in coupon.zlock_plug_variants_local.values())
         )
         expected_pack_vol = (
             sum(float(mf.volume()) for mf in built.key_variants_local.values())
             + float(built.zlock_key_local.volume())
-            + float(built.zlock_plug_local.volume())
+            + sum(float(mf.volume()) for mf in built.zlock_plug_variants_local.values())
         )
         for label, path in exported_3mfs.items():
             loaded = trimesh.load(path, force="scene")

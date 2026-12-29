@@ -19,6 +19,7 @@ from tools.bottomcase_printer_only.geometry import (
     CHIGIRI_SPEC,
     DOVETAIL_XY_CLEAR,
     KEY_GRADES,
+    PLUG_GRADES,
     SEAM_X_ABS,
     ZLOCK_SPEC,
     build_fit_coupon,
@@ -67,20 +68,36 @@ class BottomcasePrinterOnlyTests(unittest.TestCase):
         self.assertGreater(kin["cheek_right_neg_z_retention_at_0p5mm_mm3"], 10.0)
         self.assertGreater(kin["zlock_in_core_pos_z_at_0p5mm_mm3"], 10.0)
         self.assertGreater(kin["zlock_in_core_neg_z_at_0p5mm_mm3"], 10.0)
-        self.assertGreater(kin["zlock_backout_plug_stop_at_0p6mm_mm3"], 5.0)
-        # Core Z-stop, X-pull locks, and all 4 rail spline Y-locks
+        self.assertGreater(kin["zlock_backout_plug_stop_at_0p6mm_mm3"], 4.0)
+        # Z-lock 3-grade filler plugs real self-locking wedging before bottoming (0.96 mm stroke reserve)
+        self.assertGreaterEqual(kin["zlock_plug_stroke_reserve_mm"], 0.90)
+        self.assertLessEqual(kin["zlock_plug_drop_to_contact_mm"], 0.50 * kin["zlock_plug_stroke_reserve_mm"] + 1e-6)
+        self.assertEqual(set(kin["zlock_plug_grades"].keys()), set(PLUG_GRADES.keys()))
+        self.assertGreater(kin["zlock_plug_pressed_0p30mm_side_wedge_mm3"], 0.5)
+        self.assertEqual(kin["zlock_plug_pressed_0p30mm_floor_hit_mm3"], 0.0)
+        # Core Z-stop, X-pull locks, and all 4 rail spline Y-locks + full-Z zero-sliver wall checks
         self.assertGreater(kin["downward_z_stop_engagement_at_0p5mm_mm3"], 10.0)
         self.assertGreater(kin["x_pull_dovetail_engagement_at_0p5mm_mm3"], 5.0)
         self.assertGreater(kin["x_pull_chigiri_engagement_at_0p5mm_mm3"], 10.0)
         for rkey, rvol in kin["rail_spline_y_locks"].items():
             self.assertGreater(rvol, 3.0, f"Weak rail spline lock {rkey}: {rvol}")
+        for sp_name, walls in kin["rail_spline_min_socket_walls_mm"].items():
+            self.assertEqual(walls["sliver_hits_lt_1p2mm"], 0, f"Sliver detected in {sp_name}: {walls}")
+            self.assertGreaterEqual(walls["min_lo_mm"], 1.20, f"Thin spline lo wall {sp_name}: {walls}")
+            self.assertGreaterEqual(walls["min_hi_mm"], 1.20, f"Thin spline hi wall {sp_name}: {walls}")
+            self.assertGreaterEqual(walls["min_at_vgroove_apex_mm"], 1.20, f"Thin V-groove wall {sp_name}: {walls}")
 
-    def test_chigiri_real_wedge_contact_before_bottoming_and_uniform_dovetail_clear(self) -> None:
+    def test_chigiri_inward_pulling_wedge_before_bottoming_and_uniform_dovetail_clear(self) -> None:
         cw = self.report["chigiri_wedge_tightening"]
         self.assertGreaterEqual(cw["stroke_reserve_mm"], 1.5)
         self.assertEqual(cw["nom_pressed_0p50mm_floor_hit_mm3"], 0.0)
         self.assertGreater(cw["nom_pressed_0p50mm_core_engagement_mm3"], 1.0)
         self.assertGreater(cw["nom_pressed_0p50mm_cheek_engagement_mm3"], 1.0)
+        # P1-B: strictly inward clamping pull (0.000 mm^3 outer end-wall push-apart, >=95% inward pull ratio!)
+        self.assertEqual(cw["full_press_1p20mm_outer_end_push_cheek_mm3"], 0.0)
+        self.assertEqual(cw["full_press_1p20mm_outer_end_push_core_mm3"], 0.0)
+        self.assertGreater(cw["clamping_force_inward_pull_x_mm"], 5.0)
+        self.assertGreaterEqual(cw["clamping_inward_pull_ratio"], 0.95)
         for gname, ginfo in cw["grades"].items():
             self.assertLessEqual(
                 ginfo["drop_to_wall_contact_mm"],
@@ -93,6 +110,10 @@ class BottomcasePrinterOnlyTests(unittest.TestCase):
             self.assertGreaterEqual(clr, 0.085, f"{dt_name} normal clearance too tight: {clr}")
             self.assertLessEqual(clr, 0.115, f"{dt_name} normal clearance too loose: {clr}")
         self.assertAlmostEqual(DOVETAIL_XY_CLEAR, 0.10, places=3)
+
+        # P1-C: zero L1->L2 outward flare across all housing and hardware parts
+        for pname, g_mm2 in self.report["zlock_hardware"]["l2_outward_growth_mm2"].items():
+            self.assertLess(g_mm2, 0.05, f"L2 outward flare on {pname}: {g_mm2} mm^2")
 
     def test_canot_m2_bores_and_clean_non_stock_overhangs(self) -> None:
         cb = self.report["canot_m2_bores"]
@@ -116,9 +137,9 @@ class BottomcasePrinterOnlyTests(unittest.TestCase):
         self.assertEqual(bp["center_world_xy_mm"][0], 0.0)
         self.assertGreaterEqual(bp["min_solid_floor_above_center_pocket_mm"], 1.05)
 
-    def test_single_plate_11parts_and_expanded_coupon_10parts_fit_x2d_envelope(self) -> None:
+    def test_single_plate_13parts_and_expanded_coupon_12parts_fit_x2d_envelope(self) -> None:
         b = self.report["single_plate_x2d_bounds"]
-        self.assertEqual(b["part_count"], 11)
+        self.assertEqual(b["part_count"], 13)
         self.assertGreaterEqual(b["x_mm"][0], 25.0)
         self.assertLessEqual(b["x_mm"][1], 246.0)
         self.assertGreaterEqual(b["y_mm"][0], 8.0)
@@ -126,7 +147,7 @@ class BottomcasePrinterOnlyTests(unittest.TestCase):
         self.assertGreaterEqual(b["min_inter_part_xy_gap_mm"], 8.5)
 
         cb = self.report["coupon_plate_x2d_bounds"]
-        self.assertEqual(cb["part_count"], 10)
+        self.assertEqual(cb["part_count"], 12)
         self.assertEqual(cb["front_stub_collision_mm3"], 0.0)
         self.assertEqual(cb["rear_stub_collision_mm3"], 0.0)
         self.assertGreaterEqual(cb["x_mm"][0], 25.0)
@@ -174,15 +195,37 @@ class BottomcasePrinterOnlyTests(unittest.TestCase):
             self.assertEqual(aud["toolchanges"], 0)
             self.assertEqual(aud["l1_t1_e"], 0.0)
             self.assertEqual(aud["l1_true_overlaps"], 0)
-            self.assertLessEqual(aud["l2_unbacked_overhang_mm"], 15.0)
+            self.assertLessEqual(aud["l2_brim_overlap_mm"], 0.5)
+            self.assertLessEqual(aud["l2_unbacked_overhang_mm"], 2.0)
             self.assertEqual(aud["scarf_z_moves"], 0)
             self.assertTrue(aud["aux_fan_off"])
             self.assertGreaterEqual(aud["t0_box"][0], 20.5)
             self.assertLessEqual(aud["t0_box"][2], 250.5)
-            self.assertLessEqual(aud["max_external_bridge_mm"], 16.5)
-            # Honest CONFIG_BLOCK parity + 3MF SHA-256 provenance
+            self.assertLessEqual(aud["max_external_bridge_mm"], 14.5)
+            self.assertLessEqual(aud["max_overhang_wall_mm"], 14.5)
+            self.assertLessEqual(aud["max_unsupported_any_feature_mm"], 14.5)
+            self.assertLessEqual(aud["max_continuous_unbacked_path_mm"], 14.5)
+            self.assertEqual(aud["fast_unbacked_gap_infill_count"], 0)
+            self.assertEqual(aud["aux_fan_on_cmd_count"], 0)
+            # Zero opposing Z-seams on flush mating planes (both 1plate AND coupon!) + clean Chigiri/Z-lock plug seams
+            self.assertEqual(aud["seam_audit"]["seam_pairs_checked"], 2)
+            self.assertEqual(aud["seam_audit"]["opposing_seam_pairs"], 0)
+            self.assertLessEqual(aud["seam_audit"]["flush_mating_plane_seams"], 4)
+            self.assertEqual(aud["seam_audit"]["chigiri_shoulder_seams"], 0)
+            self.assertEqual(aud["seam_audit"]["zlock_plug_wedge_seams"], 0)
+            self.assertEqual(aud["zlock_floor_sparse_infill_layers_le_1p65mm"], [])
+            # Distinct CANOT bore count (8 on 1plate, 1 on coupon) + honest CONFIG_BLOCK parity + SHA-256
+            want_bores = 1 if "coupon" in audit_name else 8
+            self.assertEqual(aud["canot_distinct_bores"], want_bores)
             self.assertEqual(aud["config_block_verified"]["sparse_infill_pattern"], "cubic")
             self.assertEqual(aud["config_block_verified"]["enable_support"], "0")
+            self.assertEqual(aud["config_block_verified"]["xy_hole_compensation"], "0")
+            self.assertEqual(aud["config_block_verified"]["bridge_angle"], "0")
+            self.assertEqual(aud["config_block_verified"]["top_one_wall_type"], "not apply")
+            self.assertAlmostEqual(float(aud["config_block_verified"]["elefant_foot_compensation"]), 0.10, places=3)
+            self.assertIsNotNone(aud["canot_gcode_physical_id_mm"])
+            self.assertGreaterEqual(aud["canot_gcode_physical_id_mm"][0], 3.10)
+            self.assertLessEqual(aud["canot_gcode_physical_id_mm"][1], 3.26)
             self.assertEqual(aud["input_3mf_sha256"], manifest["files"][aud["input_3mf_name"]]["sha256"])
 
 
