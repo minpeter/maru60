@@ -1,0 +1,87 @@
+{
+  "layers": 139,
+  "printer_model_id": "N6",
+  "outside": "false",
+  "prediction_s": 26701,
+  "prediction_h": 7.42,
+  "weight_g": 172.86,
+  "support_and_tower_g": 0.0,
+  "filaments": [
+    {
+      "id": 1,
+      "type": "PLA-CF",
+      "used_g": 172.86
+    }
+  ],
+  "toolchanges": 0,
+  "l1_t1_e": 0.0,
+  "t0_box": [
+    27.9,
+    11.3,
+    243.1,
+    247.4
+  ],
+  "scarf_z_moves": 0,
+  "l1_true_overlaps": 0,
+  "max_external_bridge_mm": 0.0,
+  "max_internal_bridge_mm": 0.0,
+  "max_m620_temp": 250,
+  "aux_fan_off": true,
+  "bed_soak_10m": true,
+  "filament_recipe": "placf",
+  "filament_profile": "Bambu PLA-CF @BBL X2D 0.4 nozzle",
+  "process_overrides": {
+    "enable_support": "0",
+    "wall_loops": "5",
+    "line_width": "0.48",
+    "outer_wall_line_width": "0.46",
+    "inner_wall_line_width": "0.48",
+    "sparse_infill_line_width": "0.48",
+    "top_surface_line_width": "0.45",
+    "sparse_infill_density": "20%",
+    "sparse_infill_pattern": "rectilinear",
+    "infill_direction": "0",
+    "top_surface_pattern": "alignedrectilinear",
+    "bottom_surface_pattern": "alignedrectilinear",
+    "internal_solid_infill_pattern": "alignedrectilinear",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "wall_sequence": "inner-outer-inner wall",
+    "precise_outer_wall": "1",
+    "xy_hole_compensation": "0.08",
+    "brim_type": "outer_only",
+    "brim_width": "4",
+    "brim_object_gap": "0.14",
+    "initial_layer_speed": [
+      "20",
+      "20",
+      "20",
+      "20",
+      "20",
+      "20"
+    ],
+    "initial_layer_infill_speed": [
+      "35",
+      "35",
+      "35",
+      "35",
+      "35",
+      "35"
+    ],
+    "initial_layer_acceleration": [
+      "250",
+      "250",
+      "250",
+      "250",
+      "250",
+      "250"
+    ],
+    "seam_position": "aligned",
+    "override_filament_scarf_seam_setting": "0",
+    "seam_slope_type": "none",
+    "bridge_angle": "90",
+    "thick_bridges": "0"
+  },
+  "slice_wall_s": 8.5,
+  "warning": ""
+}
