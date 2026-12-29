@@ -1,0 +1,175 @@
+{
+  "status": "ALL_PASSED",
+  "architecture": "NG1 (3pc-Core208-TripleSpar)",
+  "board": "6095-trimode",
+  "inter_part_collision_mm3": {
+    "core_vs_cheek-left": 0.0,
+    "core_vs_cheek-right": 0.0,
+    "cheek-left_vs_cheek-right": 0.0
+  },
+  "parts": {
+    "core": {
+      "volume_cm3": 126.7,
+      "watertight": true,
+      "components": 1,
+      "print_extents_mm": [
+        210.0,
+        111.9,
+        22.35
+      ],
+      "bed_contact_mm2": 20751.7,
+      "horiz_overhang_lt_35deg_mm2": 265.6,
+      "z0_shift_mm": 0.001
+    },
+    "cheek-left": {
+      "volume_cm3": 27.97,
+      "watertight": true,
+      "components": 1,
+      "print_extents_mm": [
+        42.05,
+        111.9,
+        22.35
+      ],
+      "bed_contact_mm2": 3468.4,
+      "horiz_overhang_lt_35deg_mm2": 564.2,
+      "z0_shift_mm": 0.001
+    },
+    "cheek-right": {
+      "volume_cm3": 29.0,
+      "watertight": true,
+      "components": 1,
+      "print_extents_mm": [
+        42.05,
+        111.9,
+        22.35
+      ],
+      "bed_contact_mm2": 3469.1,
+      "horiz_overhang_lt_35deg_mm2": 462.9,
+      "z0_shift_mm": 0.001
+    }
+  },
+  "single_plate_x2d_bounds": {
+    "x_mm": [
+      30.5,
+      240.5
+    ],
+    "y_mm": [
+      11.1,
+      244.9
+    ],
+    "z_mm": [
+      0.0,
+      22.35
+    ]
+  },
+  "v718_compatibility": {
+    "top_seated_mm3": 0.0,
+    "top_lateral_0p10_mm3": 0.0,
+    "rim_bearing_mm2": 1827.6,
+    "skirt_lip_contact_mm3": 0.0,
+    "plate_interf_mm3": 0.0,
+    "caps_interf_mm3": 0.0,
+    "caps_bearing_mm3": 40.235,
+    "catch_interf_mm3": 0.0,
+    "catch_bearing_mm3": 30.1684,
+    "pcb_interf_mm3": 0.0,
+    "usb_plug_interf_mm3": 0.0,
+    "desk_min_z_mm": 0.001
+  },
+  "hardware_checks": {
+    "front-bar-272x8x4": {
+      "vs_shell_mm3": 0.0,
+      "vs_pcb_down0p8_mm3": 0.0,
+      "vs_bumpon_mm3": 0.0,
+      "vs_usb_plug_mm3": 0.0
+    },
+    "mgn9-250": {
+      "vs_shell_mm3": 0.0,
+      "vs_pcb_down0p8_mm3": 0.0,
+      "vs_bumpon_mm3": 0.0,
+      "vs_usb_plug_mm3": 0.0
+    },
+    "rear-bar-270x25x5": {
+      "vs_shell_mm3": 0.0,
+      "vs_pcb_down0p8_mm3": 0.0,
+      "vs_bumpon_mm3": 0.0,
+      "vs_usb_plug_mm3": 0.0
+    },
+    "clamp-bolts-and-washers": {
+      "vs_shell_mm3": 0.0,
+      "vs_pcb_down0p8_mm3": 0.0,
+      "vs_bumpon_mm3": 0.0,
+      "vs_usb_plug_mm3": 0.0
+    },
+    "clamp-din562-nuts": {
+      "vs_shell_mm3": 0.0,
+      "vs_pcb_down0p8_mm3": 0.0,
+      "vs_bumpon_mm3": 0.0,
+      "vs_usb_plug_mm3": 0.0
+    },
+    "seam-tie-bolts-m3": {
+      "vs_shell_mm3": 0.0,
+      "vs_pcb_down0p8_mm3": 0.0,
+      "vs_bumpon_mm3": 0.0,
+      "vs_usb_plug_mm3": 0.0
+    },
+    "seam-din562-m3-nuts": {
+      "vs_shell_mm3": 0.0,
+      "vs_pcb_down0p8_mm3": 0.0,
+      "vs_bumpon_mm3": 0.0,
+      "vs_usb_plug_mm3": 0.0
+    }
+  },
+  "clamp_engagement": {
+    "front-bar-272x8x4": {
+      "washer_bar_bite_mm": 0.835,
+      "din562_slide_path_hit_mm3": 0.0
+    },
+    "mgn9-250": {
+      "washer_bar_bite_mm": 1.134,
+      "din562_slide_path_hit_mm3": 0.0
+    },
+    "rear-bar-270x25x5": {
+      "washer_bar_bite_mm": 1.435,
+      "din562_slide_path_hit_mm3": 0.0
+    }
+  },
+  "tie_bolt_insertion_paths": {
+    "seam_+104_bolt_drop_mm3": 0.0,
+    "seam_+104_nut_drop_mm3": 0.0,
+    "seam_-104_bolt_drop_mm3": 0.0,
+    "seam_-104_nut_drop_mm3": 0.0
+  },
+  "underside_z0p24_holes_count": 4,
+  "serialized_3mf_reload": {
+    "1plate": {
+      "file": "maru60-bottomcase-ng1-1plate.3mf",
+      "size_kb": 215.1,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 183.67
+    },
+    "core": {
+      "file": "maru60-bottomcase-ng1-core.3mf",
+      "size_kb": 143.6,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 126.7
+    },
+    "cheek-left": {
+      "file": "maru60-bottomcase-ng1-cheek-left.3mf",
+      "size_kb": 41.5,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 27.97
+    },
+    "cheek-right": {
+      "file": "maru60-bottomcase-ng1-cheek-right.3mf",
+      "size_kb": 34.6,
+      "mesh_count": 1,
+      "watertight": true,
+      "volume_cm3": 29.0
+    }
+  },
+  "elapsed_s": 2.15
+}

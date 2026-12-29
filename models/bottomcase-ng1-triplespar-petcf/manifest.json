@@ -1,0 +1,142 @@
+{
+  "architecture": "NG1 (3pc-Core208-TripleSpar)",
+  "board": "6095-trimode",
+  "compatible_topcase": "v7.18 6095-trimode / LUBAN 32 mm / CANOT M2 OD3.5xL3 inserts",
+  "default_filament": "Bambu PET-CF @BBL X2D 0.4 nozzle",
+  "verification_status": "ALL_PASSED",
+  "files": {
+    "maru60-bottomcase-ng1-1plate.3mf": {
+      "role": "1plate",
+      "bytes": 220214,
+      "sha256": "b4e9ae3362c67db70e01925e1bbefc8f1ec2627bddafe69cff0b1331146043d4"
+    },
+    "maru60-bottomcase-ng1-core.3mf": {
+      "role": "core",
+      "bytes": 147047,
+      "sha256": "095ff346d90cb98a7343feaf094cbbb90f20e2fe78803bf3d59403aea55f1079"
+    },
+    "maru60-bottomcase-ng1-cheek-left.3mf": {
+      "role": "cheek-left",
+      "bytes": 42506,
+      "sha256": "ae121be7a293bfda0ee7afbfdc7b5d34f594cb94405733e68af0d24eae0e3ad5"
+    },
+    "maru60-bottomcase-ng1-cheek-right.3mf": {
+      "role": "cheek-right",
+      "bytes": 35460,
+      "sha256": "89702c0befa0da8de8941b8a74ba863430d27b02805b59eb6843c2bcc641b21e"
+    }
+  },
+  "spec": {
+    "architecture": "NG1 (3pc-Core208-TripleSpar)",
+    "board": "6095-trimode",
+    "compatible_topcase": "v7.18 6095-trimode / LUBAN 32 mm / CANOT M2 OD3.5xL3 inserts",
+    "default_filament": "Bambu PET-CF @BBL X2D 0.4 nozzle",
+    "seams_x_mm": [
+      -104.0,
+      104.0
+    ],
+    "skirt_chamfer_deg": 47.0,
+    "bumpon_pocket_d_mm": 13.6,
+    "bumpon_pocket_depth_mm": 1.5,
+    "chords": [
+      {
+        "name": "front-bar-272x8x4",
+        "sku": "SUS304 272 x 8.0 x 4.0T",
+        "yw_mm": 108.0,
+        "z_print_mm": [
+          0.8,
+          4.8
+        ],
+        "clamp_count": 6,
+        "clamp_xs_mm": [
+          -124.0,
+          -86.0,
+          -32.0,
+          32.0,
+          86.0,
+          124.0
+        ],
+        "clamp_yw_mm": 114.8,
+        "screw_spec": "M2x4 low-profile button/wafer",
+        "nut_spec": "DIN 562 M2 (4.0x4.0x1.2)"
+      },
+      {
+        "name": "mgn9-250",
+        "sku": "MGN9-250 linear rail (250 x 9.0 x 6.5)",
+        "yw_mm": 128.0,
+        "z_print_mm": [
+          1.0,
+          7.5
+        ],
+        "clamp_count": 5,
+        "clamp_xs_mm": [
+          -118.0,
+          -76.0,
+          0.0,
+          76.0,
+          118.0
+        ],
+        "clamp_yw_mm": 135.4,
+        "screw_spec": "M2.5x6 ultra-low wafer head (head_h <= 0.60 mm)",
+        "nut_spec": "DIN 562 M2.5 (5.0x5.0x1.6)"
+      },
+      {
+        "name": "rear-bar-270x25x5",
+        "sku": "SUS304 270 x 25.0 x 5.0T",
+        "yw_mm": 156.5,
+        "z_print_mm": [
+          2.4,
+          7.4
+        ],
+        "clamp_count": 6,
+        "clamp_xs_mm": [
+          -117.5,
+          -66.0,
+          -22.0,
+          22.0,
+          66.0,
+          117.5
+        ],
+        "clamp_yw_mm": 171.8,
+        "screw_spec": "M2.5x6 ISO 7380 button head",
+        "nut_spec": "DIN 562 M2.5 (5.0x5.0x1.6)"
+      }
+    ],
+    "rear_tie_bolts": {
+      "count": 2,
+      "seams_x_mm": [
+        -104.0,
+        104.0
+      ],
+      "yw_mm": 179.2,
+      "z_print_mm": 5.5,
+      "screw_spec": "M3x18 DIN 912 socket head + DIN 433 M3 (\u00d86.0x0.5) narrow washer",
+      "nut_spec": "DIN 562 M3 square nut (5.5x5.5x1.8 mm)",
+      "core_trench_x_abs_mm": [
+        74.5,
+        96.0
+      ],
+      "cheek_nut_x_abs_mm": 111.0
+    },
+    "xform_to_print": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.9945218953682733,
+        -0.10452846326765347,
+        0.0
+      ],
+      [
+        0.0,
+        0.10452846326765347,
+        -0.9945218953682733,
+        11.647722938587723
+      ]
+    ]
+  }
+}

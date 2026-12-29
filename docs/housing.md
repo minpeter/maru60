@@ -50,6 +50,14 @@ the approximately 0.4 mm gap is between the metal catch parts only, so the geome
 is retained. Full housing assembly remains untested. These are geometry files for
 slicing; the bottom-left USB bridge needs support.
 
+For a **zero-glue, zero-support, single-plate Bambu Lab X2D** bottom case that drops
+directly onto the `v7.18` `6095-trimode / LUBAN 32 mm / CANOT insert` top case using a
+dry-clamped Triple-Spar steel skeleton (`SUS304 272×8×4T` + `MGN9-250` + `SUS304 270×25×5T`,
+default Bambu PET-CF), see the
+[NG1 TripleSpar engineering guide](bottomcase-ng1-triplespar.md) and
+[NG1 print package](../models/bottomcase-ng1-triplespar-petcf/README.md)
+(`tools/bottomcase_ng1/`).
+
 The Maru bottom case pairs with the top case and owns everything below the rim:
 battery bay or wired floor, weight-plate recess and the chosen catch hardware.
 The wired case (`--no-battery-bay`) is the current one. The battery-bay case is
