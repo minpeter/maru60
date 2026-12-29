@@ -7,50 +7,50 @@
   "key_grades": {
     "loose": {
       "symbol": "-",
-      "clear_mm": 0.18,
-      "label": "Loose (- / 0.18 mm)"
+      "clear_mm": 0.06,
+      "label": "Loose (- / +0.06 mm @ ref, locks -0.84 mm)"
     },
     "nom": {
       "symbol": "0",
-      "clear_mm": 0.12,
-      "label": "Nominal (0 / 0.12 mm)"
+      "clear_mm": 0.02,
+      "label": "Nominal (0 / +0.02 mm @ ref, locks -0.28 mm)"
     },
     "tight": {
       "symbol": "+",
-      "clear_mm": 0.06,
-      "label": "Tight (+ / 0.06 mm)"
+      "clear_mm": -0.02,
+      "label": "Tight (+ / -0.02 mm @ ref, locks +0.28 mm proud)"
     }
   },
   "files": {
     "maru60-bottomcase-3pc-1plate.3mf": {
       "role": "1plate",
-      "bytes": 177690,
-      "sha256": "df8fced20153efe7c25dd136f7a4c4ef83cab567c5312a9c0859c5e27c6f9a48"
+      "bytes": 204459,
+      "sha256": "0b2179af534966d388d7e80766b1c317e6b5ed15da413fb41308f2dde515549a"
     },
     "maru60-bottomcase-3pc-coupon.3mf": {
       "role": "coupon",
-      "bytes": 33716,
-      "sha256": "51b9c9c150df2dcb08fa343160682f3ecdd4b4039b803455b1538fe008a32186"
+      "bytes": 55479,
+      "sha256": "109201d323136e9e995b918f641bba118b31c23b8da50a4f06af86a847dfe33e"
     },
     "maru60-bottomcase-3pc-chigiri-keys-pack.3mf": {
       "role": "chigiri-keys-pack",
-      "bytes": 22684,
-      "sha256": "bdb93d1f03505429a601a761399e71d520c82ede85379ac6dc78f8937256ff7a"
+      "bytes": 23670,
+      "sha256": "7c4de1cad9954e16a5a6c0d8f133e81229112c1ed6ebab14f09ff88eda0bc6b7"
     },
     "maru60-bottomcase-3pc-core.3mf": {
       "role": "core",
-      "bytes": 112879,
-      "sha256": "e1c4001798a24fda8e9c3971cde5f3e5697b4544f3be2e32b1d21cc25b2da908"
+      "bytes": 121164,
+      "sha256": "a065beb0a4134cd4ec9503e3fd11b23bbdaed424a5abf4d4cc6471efa8163332"
     },
     "maru60-bottomcase-3pc-cheek-left.3mf": {
       "role": "cheek-left",
-      "bytes": 23564,
-      "sha256": "0e24557cdf26bb8eedb59ae588ca9a7df80ff3dec453c9b87bbc00882f8b6d7b"
+      "bytes": 31950,
+      "sha256": "b043ee70c51d8a7c7b418faec7b1ae0231a566c1d75fd85b9356a4793226ff0e"
     },
     "maru60-bottomcase-3pc-cheek-right.3mf": {
       "role": "cheek-right",
-      "bytes": 17028,
-      "sha256": "945bed974489b7bdcffa7ecc2f046f36bf8e9e7722296ea5e754188555d3870a"
+      "bytes": 25233,
+      "sha256": "ca350d2999aa1a99c742d6fc24d514c6a2789a2b7d0268772f987d8fcaa77860"
     }
   },
   "spec": {
@@ -67,6 +67,7 @@
       104.0
     ],
     "skirt_chamfer_deg": 47.0,
+    "skirt_side_hug_deg": 48.5,
     "bumpons_world": [
       {
         "x_mm": 130.0,
@@ -95,32 +96,57 @@
       {
         "x_mm": 0.0,
         "y_mm": 96.15,
-        "depth_mm": 1.62,
-        "role": "center-touchstop"
+        "depth_mm": 1.8,
+        "role": "optional-center-touchstop-default-empty"
       }
     ],
     "bumpon_pocket_d_mm": 13.6,
     "bumpon_corner_depth_mm": 1.5,
-    "bumpon_center_depth_mm": 1.62,
-    "bumpon_center_touchstop_mm": 0.12,
+    "bumpon_center_depth_mm": 1.8,
+    "bumpon_center_touchstop_mm": 0.3,
     "floor_dovetails": [
       {
         "name": "front-dovetail",
         "yw": 108.0,
         "neck_half": 4.0,
-        "head_half": 5.4,
+        "head_half": 6.101,
         "proj": 3.0,
-        "land": 0.64
+        "land": 0.0
       },
       {
         "name": "mid-dovetail",
         "yw": 138.0,
         "neck_half": 4.4,
-        "head_half": 6.5,
+        "head_half": 7.551,
         "proj": 4.5,
-        "land": 0.8
+        "land": 0.0
       }
     ],
+    "dovetail_flank_deg": 35.0,
+    "dovetail_tip_fillet_r_mm": 0.5,
+    "dovetail_normal_xy_clear_mm": 0.1,
+    "zlock_trapezoidal_key": {
+      "yw": 122.3,
+      "key_len": 18.0,
+      "seat_x_in": 95.0,
+      "seat_x_out": 113.0,
+      "slot_x_out": 113.3,
+      "entry_x_in": 76.6,
+      "entry_x_out": 95.0,
+      "z_key_bot": 2.4,
+      "z_key_top": 5.2,
+      "slot_z_bot": 2.28,
+      "w_bot_half": 5.4,
+      "w_top_half": 2.6,
+      "normal_clear": 0.12,
+      "chamfer_bot": 0.32,
+      "entry_taper_ratio": 16.0,
+      "plug_x_in": 76.85,
+      "plug_x_out": 94.8,
+      "plug_z_bot": 2.4,
+      "plug_z_top": 5.4,
+      "plug_xy_clear": 0.02
+    },
     "rail_splines": [
       {
         "name": "front-rail-spline",
@@ -129,7 +155,7 @@
         "z_ramp_start": 1.6,
         "z_top": 25.0,
         "proj": 2.4,
-        "xy_clear": 0.14,
+        "xy_clear": 0.12,
         "z_clear": 0.12,
         "ramp_slope": 1.08
       },
@@ -140,7 +166,7 @@
         "z_ramp_start": 11.6,
         "z_top": 25.0,
         "proj": 2.4,
-        "xy_clear": 0.14,
+        "xy_clear": 0.12,
         "z_clear": 0.12,
         "ramp_slope": 1.08
       }
@@ -153,7 +179,7 @@
       "end_half": 6.2,
       "corner_r": 1.0,
       "taper_ratio": 14.0,
-      "pocket_floor_z": 2.2,
+      "pocket_floor_z": 1.4,
       "key_seated_z0": 3.0,
       "key_height": 6.8,
       "chamfer_bot": 0.48,
@@ -162,18 +188,18 @@
       "grades": {
         "loose": {
           "symbol": "-",
-          "clear_mm": 0.18,
-          "label": "Loose (- / 0.18 mm)"
+          "clear_mm": 0.06,
+          "label": "Loose (- / +0.06 mm @ ref, locks -0.84 mm)"
         },
         "nom": {
           "symbol": "0",
-          "clear_mm": 0.12,
-          "label": "Nominal (0 / 0.12 mm)"
+          "clear_mm": 0.02,
+          "label": "Nominal (0 / +0.02 mm @ ref, locks -0.28 mm)"
         },
         "tight": {
           "symbol": "+",
-          "clear_mm": 0.06,
-          "label": "Tight (+ / 0.06 mm)"
+          "clear_mm": -0.02,
+          "label": "Tight (+ / -0.02 mm @ ref, locks +0.28 mm proud)"
         }
       }
     },
@@ -199,18 +225,34 @@
     ]
   },
   "coupon": {
-    "purpose": "~1 h / 20 g X2D dry dovetail + 3-grade Chigiri wedge key calibration coupon",
+    "purpose": "Expanded X2D dry-fit coupon (front/rear splines, 35-deg dovetail, Z-lock+plug, 1:14 Chigiri 3-grades, CANOT M2 bore)",
     "seam_x_mm": 104.0,
-    "crop_world_mm": {
-      "x_min": 86.0,
-      "x_max": 122.0,
-      "yw_min": 128.0,
-      "yw_max": 177.0
+    "crops_world_mm": {
+      "front_seam": {
+        "x_min": 72.0,
+        "x_max": 118.0,
+        "yw_min": 82.0,
+        "yw_max": 130.5
+      },
+      "rear_seam": {
+        "x_min": 90.0,
+        "x_max": 116.5,
+        "yw_min": 156.0,
+        "yw_max": 196.5
+      },
+      "canot_lug": {
+        "x_min": 59.5,
+        "x_max": 71.0,
+        "yw_min": 81.5,
+        "yw_max": 92.5
+      }
     },
     "included_features": [
-      "Full-size Y_w=138.0 ramped blind-underside sliding dovetail (0.14 mm XY / 0.08 mm Z clear)",
-      "Full-size Y_w=167.0 1:14 tapered Chigiri butterfly pocket (2.20 mm solid PEI floor)",
-      "3x labeled Chigiri wedge keys: '-' (0.18 mm), '0' (0.12 mm), '+' (0.06 mm)"
+      "Front rail alignment spline + Y_w=108.0 35-deg ramped blind dovetail (0.10 mm normal clear, R0.50 head fillet)",
+      "Y_w=122.3 X-sliding 45-deg trapezoidal Z-lock channel, open-top 1:16 entry window, Z-lock key & filler plug",
+      "Y_w=167.0 1:14 tapered Chigiri butterfly pocket (1.40 mm solid PEI floor, 1.60 mm stroke reserve) + rear rail spline",
+      "Real FL-catch CANOT M2 OD3.5xL3 volcano-relieved heat-set insert test lug",
+      "3x labeled Chigiri wedge keys: '-' (+0.06 mm), '0' (+0.02 mm), '+' (-0.02 mm)"
     ]
   }
 }

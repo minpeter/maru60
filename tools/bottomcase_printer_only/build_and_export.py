@@ -1,4 +1,4 @@
-"""Build, strictly verify, and optionally publish Maru60 `3pc-Core208-PrinterOnly` 3MFs & fit coupon."""
+"""Build, strictly verify, and optionally publish Maru60 `3pc-Core208-PrinterOnly` 3MFs & expanded fit coupon."""
 from __future__ import annotations
 
 import argparse
@@ -56,17 +56,21 @@ def build_and_export(
     built = build_printer_only_bottomcase(board=board)
     coupon = build_fit_coupon(built)
 
-    # Export world + print STLs + individual 3MFs
-    print_meshes = {}
+    # Export world + print STLs + individual 3MFs (keep unshifted TO_PRINT meshes for exact seam-plane painting!)
+    orig_print_meshes = {}
+    print_meshes_centered = {}
     individual_3mfs: dict[str, Path] = {}
     for pname, mf in built.parts.items():
         tm_w = to_trimesh(mf, single_shell=True)
         tm_w.export(out_dir / f"{pname}-world.stl")
 
         tm_p = to_trimesh(mf.transform(bc.TO_PRINT), single_shell=True)
+        tm_p.apply_translation([0.0, 0.0, -float(tm_p.bounds[0][2])])
+        orig_print_meshes[pname] = tm_p
+
         tm_p_centered = _center_for_bed(tm_p)
         tm_p_centered.export(out_dir / f"{pname}-print.stl")
-        print_meshes[pname] = tm_p_centered
+        print_meshes_centered[pname] = tm_p_centered
 
         p3mf = out_dir / f"maru60-bottomcase-3pc-{pname}.3mf"
         write_3mf(
@@ -77,54 +81,79 @@ def build_and_export(
         )
         individual_3mfs[pname] = p3mf
 
-    # Export seated world-frame Chigiri keys + standalone 3-grade key pack 3MF
+    # Export seated world-frame Chigiri + Z-lock + filler plug STLs
     for kname, kmf in built.keys_seated.items():
         to_trimesh(kmf, single_shell=True).export(out_dir / f"{kname}-world.stl")
 
+    # Export local print-frame hardware STLs + standalone replacement pack (3 Chigiri grades + Z-lock key + plug)
     key_meshes_print = {}
-    key_pack_placed = []
-    xk = 135.5 - 36.0
+    zlock_key_tm = to_trimesh(built.zlock_key_local, single_shell=True)
+    zlock_key_tm.apply_translation([0.0, 0.0, -float(zlock_key_tm.bounds[0][2])])
+    zlock_key_tm.export(out_dir / "zlock-key-print.stl")
+
+    zlock_plug_tm = to_trimesh(built.zlock_plug_local, single_shell=True)
+    zlock_plug_tm.apply_translation([0.0, 0.0, -float(zlock_plug_tm.bounds[0][2])])
+    zlock_plug_tm.export(out_dir / "zlock-plug-print.stl")
+
+    pack_items: list[tuple[str, Any]] = []
     for grade in ("loose", "nom", "tight"):
         ktm = to_trimesh(built.key_variants_local[grade], single_shell=True)
         ktm.apply_translation([0.0, 0.0, -float(ktm.bounds[0][2])])
         key_meshes_print[grade] = ktm
         ktm.export(out_dir / f"chigiri-key-{grade}-print.stl")
-        kc = ktm.copy()
-        (kx0, ky0, kz0), (kx1, ky1, _) = kc.bounds
-        kc.apply_translation([xk - (kx0 + kx1) / 2.0, 128.0 - (ky0 + ky1) / 2.0, -kz0])
-        key_pack_placed.append((f"Chigiri_{grade}", kc, "none"))
-        xk += 36.0
+        pack_items.append((f"Chigiri_{grade}", ktm))
+    pack_items.append(("ZLock_Key", zlock_key_tm))
+    pack_items.append(("ZLock_Plug", zlock_plug_tm))
+
+    gap_pack = 12.0
+    widths = [float(m.bounds[1][0] - m.bounds[0][0]) for _, m in pack_items]
+    tot_w = sum(widths) + (len(pack_items) - 1) * gap_pack
+    xk = 135.5 - tot_w / 2.0
+    key_pack_placed = []
+    for (pname_k, km), wk in zip(pack_items, widths):
+        kc = km.copy()
+        (kx0, ky0, kz0), (_, ky1, _) = kc.bounds
+        kc.apply_translation([xk - kx0, 128.0 - (ky0 + ky1) / 2.0, -kz0])
+        key_pack_placed.append((pname_k, kc, None))
+        xk += wk + gap_pack
 
     key_pack_3mf = out_dir / "maru60-bottomcase-3pc-chigiri-keys-pack.3mf"
     write_single_object_painted_3mf(
         key_pack_placed,
         key_pack_3mf,
-        title="Maru60 3pc-Core208-PrinterOnly — Chigiri Wedge Keys (-, 0, +)",
-        obj_name="Maru60_ChigiriKeys_3Grades",
+        title="Maru60 3pc-Core208-PrinterOnly — Replacement Hardware Pack (Chigiri -, 0, + & Z-Lock Key + Plug)",
+        obj_name="Maru60_PrinterOnly_HardwarePack",
     )
 
-    # Export single-plate painted 3MF (Core + 2 Cheeks + 2x Nom '0' + 2x Tight '+' keys)
+    # Export single-plate painted 3MF (all 11 parts: Core + 2 Cheeks + 4 Chigiri + 2 Z-Lock Keys + 2 Z-Lock Plugs)
     placed_main = place_single_plate_hot_center(
-        print_meshes["core"],
-        print_meshes["cheek-right"],
-        print_meshes["cheek-left"],
+        orig_print_meshes["core"],
+        orig_print_meshes["cheek-right"],
+        orig_print_meshes["cheek-left"],
         key_meshes_print["nom"],
         key_meshes_print["tight"],
+        zlock_key_tm,
+        zlock_plug_tm,
+        core_orig_print=orig_print_meshes["core"],
+        cheek_right_orig_print=orig_print_meshes["cheek-right"],
+        cheek_left_orig_print=orig_print_meshes["cheek-left"],
     )
     one_plate_3mf = out_dir / "maru60-bottomcase-3pc-1plate.3mf"
     write_single_object_painted_3mf(placed_main, one_plate_3mf)
 
-    # Export ~1 h / 20 g fit-test coupon 3MF (CoreStub + CheekStub + all 3 key grades)
-    coupon_core_tm = to_trimesh(coupon.parts["coupon-core"].transform(bc.TO_PRINT), single_shell=True)
-    coupon_cheek_tm = to_trimesh(coupon.parts["coupon-cheek"].transform(bc.TO_PRINT), single_shell=True)
-    coupon_core_tm.export(out_dir / "coupon-core-print.stl")
-    coupon_cheek_tm.export(out_dir / "coupon-cheek-print.stl")
-    placed_coupon = place_coupon_plate_hot_center(coupon_core_tm, coupon_cheek_tm, key_meshes_print)
+    # Export expanded calibration coupon 3MF (front/rear seam pairs + CANOT lug + 3 Chigiri + Z-lock + plug)
+    coupon_meshes_print = {}
+    for cname, cmf in coupon.parts.items():
+        ctm = to_trimesh(cmf.transform(bc.TO_PRINT), single_shell=True)
+        ctm.apply_translation([0.0, 0.0, -float(ctm.bounds[0][2])])
+        ctm.export(out_dir / f"{cname}-print.stl")
+        coupon_meshes_print[cname] = ctm
+    placed_coupon = place_coupon_plate_hot_center(coupon_meshes_print, key_meshes_print, zlock_key_tm, zlock_plug_tm)
     coupon_3mf = out_dir / "maru60-bottomcase-3pc-coupon.3mf"
     write_single_object_painted_3mf(
         placed_coupon,
         coupon_3mf,
-        title="Maru60 3pc-Core208-PrinterOnly — Dry-Fit & Chigiri Key Calibration Coupon",
+        title="Maru60 3pc-Core208-PrinterOnly — Expanded Dry-Fit, Z-Lock, Chigiri & CANOT Calibration Coupon",
         obj_name="Maru60_PrinterOnly_FitCoupon",
     )
 
@@ -181,27 +210,37 @@ def main() -> None:
     for pname, st in rep["parts"].items():
         print(
             f"  - {pname:12s}: {st['print_extents_mm']} mm | {st['volume_cm3']:5.2f} cm^3 | "
-            f"bed={st['bed_contact_mm2']:.0f} mm^2 | flat_ovh={st['horiz_overhang_lt_35deg_mm2']:.1f} mm^2"
+            f"bed={st['bed_contact_mm2']:.0f} mm^2 | non_stock_ovh<35={st['horiz_overhang_lt_35deg_non_stock_mm2']:.1f} mm^2"
         )
     print(
-        f"  - 1-plate X2D : X={rep['single_plate_x2d_bounds']['x_mm']} Y={rep['single_plate_x2d_bounds']['y_mm']} "
+        f"  - 1-plate X2D : {rep['single_plate_x2d_bounds']['part_count']} parts | "
+        f"X={rep['single_plate_x2d_bounds']['x_mm']} Y={rep['single_plate_x2d_bounds']['y_mm']} "
         f"(min_gap={rep['single_plate_x2d_bounds']['min_inter_part_xy_gap_mm']} mm)"
     )
     print(
-        f"  - Coupon X2D  : X={rep['coupon_plate_x2d_bounds']['x_mm']} Y={rep['coupon_plate_x2d_bounds']['y_mm']}"
+        f"  - Coupon X2D  : {rep['coupon_plate_x2d_bounds']['part_count']} parts | "
+        f"X={rep['coupon_plate_x2d_bounds']['x_mm']} Y={rep['coupon_plate_x2d_bounds']['y_mm']} "
+        f"(min_gap={rep['coupon_plate_x2d_bounds']['min_inter_part_xy_gap_mm']} mm)"
     )
     bp = rep["bumpon_5foot_verification"]
     print(
         f"  - 5-Foot BP   : {bp['total_pockets']} pockets (corners={bp['corner_depth_mm']} mm, "
-        f"center={bp['center_depth_mm']} mm / +{bp['center_touchstop_recess_mm']} mm touch-stop, "
+        f"center={bp['center_depth_mm']} mm / +{bp['center_touchstop_recess_mm']} mm default-empty, "
         f"min_floor_above={bp['min_solid_floor_above_center_pocket_mm']} mm)"
     )
     kin = rep["kinematic_assembly"]
+    dt = rep["dovetail_normal_clearance_mm"]
+    cw = rep["chigiri_wedge_tightening"]
+    cb = rep["canot_m2_bores"]
     print(
-        f"  - Kinematics  : drop_core={kin['core_vertical_drop_collision_mm3']} | "
-        f"drop_keys={kin['chigiri_vertical_drop_collision_mm3']} | "
-        f"z_stop={kin['downward_z_stop_engagement_at_0p5mm_mm3']} mm^3 | "
-        f"x_lock(dt/ch)={kin['x_pull_dovetail_engagement_at_0p5mm_mm3']}/{kin['x_pull_chigiri_engagement_at_0p5mm_mm3']} mm^3"
+        f"  - Z-Lock & 6DOF: cheek-Z' lock L/R={kin['cheek_left_neg_z_retention_at_0p5mm_mm3']}/{kin['cheek_right_neg_z_retention_at_0p5mm_mm3']} mm^3 | "
+        f"plug_stop={kin['zlock_backout_plug_stop_at_0p6mm_mm3']} mm^3 | "
+        f"dovetail_clear={dt}"
+    )
+    print(
+        f"  - Chigiri/CANOT: stroke={cw['stroke_reserve_mm']} mm, nom@-0.5mm core/cheek="
+        f"{cw['nom_pressed_0p50mm_core_engagement_mm3']}/{cw['nom_pressed_0p50mm_cheek_engagement_mm3']} mm^3 | "
+        f"CANOT={cb['found_deep_slice_zp18p8']}/8 d={cb['measured_diameter_range_mm']} mm"
     )
     if args.publish:
         print(f"  - Published   : {PUBLISH_DIR}")

@@ -3,16 +3,21 @@
 Follows the Bambu Lab X2D stock-first slicing runbook:
   - Official Bambu Studio CLI (`~/.local/bin/bambu-studio`) with live `inherits`/`include` flattening
   - Default `Bambu PLA Matte @BBL X2D 0.4 nozzle` (optional `Bambu PET-CF @BBL X2D 0.4 nozzle`)
-  - 0-deg longitudinal beam stiffness: `wall_loops = 5`, `infill_direction = 0`, `20%` `rectilinear`,
-    `alignedrectilinear` top/bottom/internal solid infill
-  - Symmetric top/bottom skins (`5 / 5`) to eliminate bimetallic warp
+  - Honest 3D torsional infill (`cubic`, `20%`) + `wall_loops = 5` + `0-deg` longitudinal `alignedrectilinear`
+    top/bottom/internal solid skins (`5 / 5` symmetric shells to eliminate bimetallic warp)
   - `enable_support = 0` (`0.0 g` support, `0` toolchanges, single-nozzle `T0`)
   - `M106 P2 S0` aux fan OFF + slow Layer 1 (`20 / 35 / 250`) for flat Textured PEI adhesion
+  - Strict G-code verification:
+      * Embedded `; CONFIG_BLOCK_START` .. `; CONFIG_BLOCK_END` parity check against requested overrides
+      * Fine `1.0 mm` grid bridge & overhang-wall detector (honestly reporting Ø13.6 mm bumpon & 15.1 mm USB roofs)
+      * Layer-1 duplicate overlap audit + Layer-2 brim-fusion overhang guard
+      * Input 3MF SHA-256 provenance recorded inside every audit JSON
 """
 from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import math
 import os
@@ -49,7 +54,7 @@ PROC_PRINTER_ONLY: dict[str, Any] = {
     "sparse_infill_line_width": "0.48",
     "top_surface_line_width": "0.45",
     "sparse_infill_density": "20%",
-    "sparse_infill_pattern": "rectilinear",
+    "sparse_infill_pattern": "cubic",
     "infill_direction": "0",
     "top_surface_pattern": "alignedrectilinear",
     "bottom_surface_pattern": "alignedrectilinear",
@@ -71,6 +76,28 @@ PROC_PRINTER_ONLY: dict[str, Any] = {
     "bridge_angle": "90",
     "thick_bridges": "0",
 }
+
+CONFIG_BLOCK_ASSERT_KEYS: tuple[str, ...] = (
+    "enable_support",
+    "wall_loops",
+    "sparse_infill_density",
+    "sparse_infill_pattern",
+    "infill_direction",
+    "top_surface_pattern",
+    "bottom_surface_pattern",
+    "internal_solid_infill_pattern",
+    "top_shell_layers",
+    "bottom_shell_layers",
+    "wall_sequence",
+    "precise_outer_wall",
+    "xy_hole_compensation",
+    "brim_type",
+    "brim_width",
+    "seam_position",
+    "seam_slope_type",
+    "bridge_angle",
+    "thick_bridges",
+)
 
 FILAMENT_RECIPES: dict[str, dict[str, Any]] = {
     "pla-matte": {
@@ -112,6 +139,14 @@ FILAMENT_RECIPES: dict[str, dict[str, Any]] = {
 }
 
 _PROFILE_INDEX: dict[tuple[Path, str], dict[str, dict[str, Any]]] = {}
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _load_bbl_index(bbl_root: Path, kind: str) -> dict[str, dict[str, Any]]:
@@ -197,14 +232,44 @@ def flatten_x2d_profiles(pdir: Path, filament_key: str, *, bbl_root: Path = DEFA
     return {"machinePath": str(mach_path), "processPath": str(proc_path), "filamentPath": str(fil_path)}
 
 
+def _parse_gcode_config_block(gc_txt: str) -> dict[str, str]:
+    """Extract key=value pairs from Bambu Studio's `; CONFIG_BLOCK_START`..`; CONFIG_BLOCK_END` section."""
+    cfg: dict[str, str] = {}
+    in_blk = False
+    for ln in gc_txt.splitlines():
+        if ln.startswith("; CONFIG_BLOCK_START"):
+            in_blk = True
+            continue
+        if ln.startswith("; CONFIG_BLOCK_END"):
+            break
+        if in_blk and ln.startswith("; ") and "=" in ln:
+            k, v = ln[2:].split("=", 1)
+            cfg[k.strip()] = v.strip()
+    return cfg
+
+
 def audit_gcode_3mf(gcode_3mf: Path, *, max_m620_temp_limit: int) -> dict[str, Any]:
-    """Run strict X2D single-plate G-code safety, L1 overlap, & bridge audit."""
+    """Run strict X2D single-plate G-code safety, CONFIG_BLOCK parity, L1 overlap, L2 brim-fusion, & 1 mm bridge audit."""
     with zipfile.ZipFile(gcode_3mf) as zf:
         gc_txt = zf.read("Metadata/plate_1.gcode").decode("utf-8", "ignore")
         info = zf.read("Metadata/slice_info.config").decode("utf-8", "ignore")
 
+    # 1. Verify CONFIG_BLOCK parity against requested process overrides (prevents silent slicer substitutions!)
+    cfg_block = _parse_gcode_config_block(gc_txt)
+    assert cfg_block, "Missing CONFIG_BLOCK in Metadata/plate_1.gcode"
+    config_verified: dict[str, str] = {}
+    config_mismatches: dict[str, dict[str, str]] = {}
+    for k in CONFIG_BLOCK_ASSERT_KEYS:
+        want = str(PROC_PRINTER_ONLY[k])
+        got = cfg_block.get(k, "<MISSING>")
+        config_verified[k] = got
+        if got != want:
+            config_mismatches[k] = {"wanted": want, "actual": got}
+    assert not config_mismatches, f"Bambu Studio silently overrode process keys: {config_mismatches}"
+
     tool, layer, feat = 0, 0, "?"
     lx = ly = None
+    cur_z = 0.0
     started = False
     e_by: dict[tuple[int, str], float] = collections.defaultdict(float)
     l1_t1 = 0.0
@@ -217,10 +282,18 @@ def audit_gcode_3mf(gcode_3mf: Path, *, max_m620_temp_limit: int) -> dict[str, A
     mv_idx = 0
     seen_cells: dict[tuple[int, int], tuple[int, float, float]] = {}
     true_overlaps = 0
+
+    # Fine 1.0 mm occupancy grid (sampled every 0.5 mm) for accurate unsupported bridge/overhang detection
     prev_pts: set[tuple[int, int]] = set()
     cur_pts: set[tuple[int, int]] = set()
+    l1_model_pts: set[tuple[int, int]] = set()
+    l2_brim_overhang_mm = 0.0
+
     max_ext_br = 0.0
+    max_ovh_wall = 0.0
     max_int_br = 0.0
+    ext_bridges: list[dict[str, Any]] = []
+    ovh_walls: list[dict[str, Any]] = []
 
     for ln in gc_txt.splitlines():
         if ln.startswith("M620.10"):
@@ -232,6 +305,12 @@ def audit_gcode_3mf(gcode_3mf: Path, *, max_m620_temp_limit: int) -> dict[str, A
             cur_pts = set()
             layer += 1
             started = True
+            continue
+        if ln.startswith("; Z_HEIGHT:"):
+            try:
+                cur_z = float(ln.split(":", 1)[1].strip())
+            except ValueError:
+                pass
             continue
         if ln.startswith("; FEATURE: "):
             feat = ln[11:].strip()
@@ -260,17 +339,61 @@ def audit_gcode_3mf(gcode_3mf: Path, *, max_m620_temp_limit: int) -> dict[str, A
                 b[2], b[3] = max(b[2], lx, nx), max(b[3], ly, ny)
 
                 seg = math.hypot(nx - lx, ny - ly)
-                steps = max(1, int(seg / 2.5))
-                for si in range(steps + 1):
-                    t = si / steps
-                    cur_pts.add((int((lx + (nx - lx) * t) / 5.0), int((ly + (ny - ly) * t) / 5.0)))
-                if feat == "Bridge":
-                    cx_g, cy_g = int(((lx + nx) * 0.5) / 5.0), int(((ly + ny) * 0.5) / 5.0)
-                    backed = any((cx_g + dx, cy_g + dy) in prev_pts for dx in (-1, 0, 1) for dy in (-1, 0, 1))
-                    if not backed and seg > max_ext_br:
-                        max_ext_br = seg
+                # Populate 1.0 mm occupancy grid (excluding Skirt/Brim from structural backing!)
+                steps = max(1, int(math.ceil(seg / 0.5)))
+                is_model_feat = feat not in ("Brim", "Skirt", "Prime tower")
+                if is_model_feat:
+                    for si in range(steps + 1):
+                        t = si / steps
+                        gx = int(round(lx + (nx - lx) * t))
+                        gy = int(round(ly + (ny - ly) * t))
+                        cur_pts.add((gx, gy))
+                        if layer == 1:
+                            l1_model_pts.add((gx, gy))
+
+                # Check Layer-2 overhang outside Layer-1 model footprint (catches L2-to-brim fusion!)
+                if layer == 2 and feat in ("Overhang wall", "Bridge", "Outer wall") and seg > 0.5:
+                    mx_g = int(round((lx + nx) * 0.5))
+                    my_g = int(round((ly + ny) * 0.5))
+                    backed_l1 = any((mx_g + dx, my_g + dy) in l1_model_pts for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                    if not backed_l1:
+                        l2_brim_overhang_mm += seg
+
+                # Fine 1.0 mm unsupported bridge / overhang wall audit
+                if feat in ("Bridge", "Overhang wall") and seg > 0.5:
+                    # Measure longest contiguous unbacked span along the segment using 1.0 mm grid
+                    unbacked_samples = 0
+                    max_run = 0
+                    for si in range(steps + 1):
+                        t = si / steps
+                        gx = int(round(lx + (nx - lx) * t))
+                        gy = int(round(ly + (ny - ly) * t))
+                        if (gx, gy) not in prev_pts:
+                            unbacked_samples += 1
+                            if unbacked_samples > max_run:
+                                max_run = unbacked_samples
+                        else:
+                            unbacked_samples = 0
+                    unbacked_len = (max_run / steps) * seg if steps > 0 else 0.0
+                    if unbacked_len > 2.5:
+                        rec = {
+                            "layer": layer,
+                            "z_mm": round(cur_z, 2),
+                            "x_mid": round((lx + nx) * 0.5, 1),
+                            "y_mid": round((ly + ny) * 0.5, 1),
+                            "len_mm": round(unbacked_len, 2),
+                        }
+                        if feat == "Bridge":
+                            if unbacked_len > max_ext_br:
+                                max_ext_br = unbacked_len
+                            ext_bridges.append(rec)
+                        else:
+                            if unbacked_len > max_ovh_wall:
+                                max_ovh_wall = unbacked_len
+                            ovh_walls.append(rec)
                 elif feat == "Internal bridge" and seg > max_int_br:
                     max_int_br = seg
+
                 if feat == "Outer wall" and mz is not None:
                     scarf_z_moves += 1
                 if layer == 1:
@@ -295,6 +418,9 @@ def audit_gcode_3mf(gcode_3mf: Path, *, max_m620_temp_limit: int) -> dict[str, A
     t0_box = [round(v, 1) for v in box[0]] if 0 in box else None
     pred_s = int(meta.get("prediction", 0))
 
+    top_ext_bridges = sorted(ext_bridges, key=lambda r: -r["len_mm"])[:6]
+    top_ovh_walls = sorted(ovh_walls, key=lambda r: -r["len_mm"])[:6]
+
     aud = {
         "layers": layer,
         "printer_model_id": meta.get("printer_model_id"),
@@ -310,10 +436,15 @@ def audit_gcode_3mf(gcode_3mf: Path, *, max_m620_temp_limit: int) -> dict[str, A
         "t0_box": t0_box,
         "scarf_z_moves": scarf_z_moves,
         "l1_true_overlaps": true_overlaps,
+        "l2_unbacked_overhang_mm": round(l2_brim_overhang_mm, 2),
         "max_external_bridge_mm": round(max_ext_br, 2),
+        "max_overhang_wall_mm": round(max_ovh_wall, 2),
         "max_internal_bridge_mm": round(max_int_br, 2),
+        "top_external_bridges": top_ext_bridges,
+        "top_overhang_walls": top_ovh_walls,
         "max_m620_temp": max_m620_temp,
         "aux_fan_off": "M106 P2 S0" in gc_txt,
+        "config_block_verified": config_verified,
     }
 
     assert aud["outside"] == "false", aud
@@ -323,6 +454,7 @@ def audit_gcode_3mf(gcode_3mf: Path, *, max_m620_temp_limit: int) -> dict[str, A
     assert aud["l1_t1_e"] == 0.0, aud
     assert aud["scarf_z_moves"] == 0, aud
     assert aud["l1_true_overlaps"] == 0, aud
+    assert aud["l2_unbacked_overhang_mm"] <= 15.0, f"Layer-2 overhang fused toward brim: {aud['l2_unbacked_overhang_mm']} mm"
     assert aud["aux_fan_off"], aud
     assert aud["max_m620_temp"] <= max_m620_temp_limit, aud
     assert t0_box is not None and t0_box[0] >= 20.5 and t0_box[2] <= 250.5, aud
@@ -381,6 +513,8 @@ def slice_plate_x2d(
     gcode_3mf = sdir / out_fname
     aud = audit_gcode_3mf(gcode_3mf, max_m620_temp_limit=FILAMENT_RECIPES[filament]["max_m620_temp"])
     aud["plate_tag"] = tag
+    aud["input_3mf_name"] = input_3mf.name
+    aud["input_3mf_sha256"] = _sha256(input_3mf)
     aud["filament_recipe"] = filament
     aud["filament_profile"] = FILAMENT_RECIPES[filament]["leaf"]
     aud["process_overrides"] = PROC_PRINTER_ONLY
@@ -424,7 +558,8 @@ def main() -> None:
         f"[PASS X2D {args.target.upper()} {args.filament.upper()}] {aud['prediction_h']:.2f} h ({aud['prediction_min']} min) | "
         f"{aud['weight_g']:.1f} g | sup={aud['support_and_tower_g']:.1f} g | TC={aud['toolchanges']} | "
         f"X=[{aud['t0_box'][0]}..{aud['t0_box'][2]}] Y=[{aud['t0_box'][1]}..{aud['t0_box'][3]}] | "
-        f"ext_br={aud['max_external_bridge_mm']} mm | L1_ov=0"
+        f"ext_br={aud['max_external_bridge_mm']} mm | ovh_w={aud['max_overhang_wall_mm']} mm | "
+        f"L2_ovh={aud['l2_unbacked_overhang_mm']} mm | L1_ov=0 | cfg=OK"
     )
 
 

@@ -7,23 +7,103 @@
     "core_vs_cheek-right": 0.0,
     "core_vs_chigiri-left": 0.0,
     "core_vs_chigiri-right": 0.0,
+    "core_vs_zlock-left": 0.0,
+    "core_vs_zlock-right": 0.0,
+    "core_vs_zlock-plug-left": 0.0,
+    "core_vs_zlock-plug-right": 0.0,
     "cheek-left_vs_cheek-right": 0.0,
     "cheek-left_vs_chigiri-left": 0.0,
     "cheek-left_vs_chigiri-right": 0.0,
+    "cheek-left_vs_zlock-left": 0.0,
+    "cheek-left_vs_zlock-right": 0.0,
+    "cheek-left_vs_zlock-plug-left": 0.0,
+    "cheek-left_vs_zlock-plug-right": 0.0,
     "cheek-right_vs_chigiri-left": 0.0,
     "cheek-right_vs_chigiri-right": 0.0,
-    "chigiri-left_vs_chigiri-right": 0.0
+    "cheek-right_vs_zlock-left": 0.0,
+    "cheek-right_vs_zlock-right": 0.0,
+    "cheek-right_vs_zlock-plug-left": 0.0,
+    "cheek-right_vs_zlock-plug-right": 0.0,
+    "chigiri-left_vs_chigiri-right": 0.0,
+    "chigiri-left_vs_zlock-left": 0.0,
+    "chigiri-left_vs_zlock-right": 0.0,
+    "chigiri-left_vs_zlock-plug-left": 0.0,
+    "chigiri-left_vs_zlock-plug-right": 0.0,
+    "chigiri-right_vs_zlock-left": 0.0,
+    "chigiri-right_vs_zlock-right": 0.0,
+    "chigiri-right_vs_zlock-plug-left": 0.0,
+    "chigiri-right_vs_zlock-plug-right": 0.0,
+    "zlock-left_vs_zlock-right": 0.0,
+    "zlock-left_vs_zlock-plug-left": 0.0,
+    "zlock-left_vs_zlock-plug-right": 0.0,
+    "zlock-right_vs_zlock-plug-left": 0.0,
+    "zlock-right_vs_zlock-plug-right": 0.0,
+    "zlock-plug-left_vs_zlock-plug-right": 0.0
   },
   "kinematic_assembly": {
     "core_vertical_drop_collision_mm3": 0.0,
     "chigiri_vertical_drop_collision_mm3": 0.0,
-    "downward_z_stop_engagement_at_0p5mm_mm3": 74.5572,
-    "x_pull_dovetail_engagement_at_0p5mm_mm3": 6.7159,
-    "x_pull_chigiri_engagement_at_0p5mm_mm3": 12.5367
+    "zlock_entry_drop_collision_mm3": 0.0,
+    "zlock_x_slide_collision_mm3": 0.0,
+    "zlock_plug_drop_collision_mm3": 0.0,
+    "cheek_left_neg_z_retention_at_0p5mm_mm3": 13.6997,
+    "cheek_right_neg_z_retention_at_0p5mm_mm3": 13.6997,
+    "zlock_in_core_pos_z_at_0p5mm_mm3": 13.6997,
+    "zlock_in_core_neg_z_at_0p5mm_mm3": 33.9835,
+    "zlock_backout_plug_stop_at_0p6mm_mm3": 6.0061,
+    "downward_z_stop_engagement_at_0p5mm_mm3": 69.6016,
+    "x_pull_dovetail_engagement_at_0p5mm_mm3": 9.7324,
+    "x_pull_chigiri_engagement_at_0p5mm_mm3": 19.2331,
+    "rail_spline_y_locks": {
+      "front_plus_y_mm3": 6.2072,
+      "front_minus_y_mm3": 5.9653,
+      "rear_plus_y_mm3": 7.0376,
+      "rear_minus_y_mm3": 6.7018
+    }
+  },
+  "dovetail_normal_clearance_mm": {
+    "front-dovetail": 0.0998,
+    "mid-dovetail": 0.0998
+  },
+  "chigiri_wedge_tightening": {
+    "pocket_floor_z_mm": 1.4,
+    "key_seated_z0_mm": 3.0,
+    "stroke_reserve_mm": 1.6,
+    "grades": {
+      "loose": {
+        "clear_mm": 0.06,
+        "drop_to_wall_contact_mm": 0.84,
+        "remaining_stroke_before_floor_mm": 0.76
+      },
+      "nom": {
+        "clear_mm": 0.02,
+        "drop_to_wall_contact_mm": 0.28,
+        "remaining_stroke_before_floor_mm": 1.32
+      },
+      "tight": {
+        "clear_mm": -0.02,
+        "drop_to_wall_contact_mm": -0.28,
+        "remaining_stroke_before_floor_mm": 1.88
+      }
+    },
+    "nom_pressed_0p50mm_core_engagement_mm3": 3.4542,
+    "nom_pressed_0p50mm_cheek_engagement_mm3": 3.3456,
+    "nom_pressed_0p50mm_floor_hit_mm3": 0.0
+  },
+  "canot_m2_bores": {
+    "expected_count": 8,
+    "found_top_slice_zp16p9": 8,
+    "found_deep_slice_zp18p8": 8,
+    "pierced_floor_zp19p75": 0,
+    "target_diameter_mm": 3.2,
+    "measured_diameter_range_mm": [
+      3.197,
+      3.197
+    ]
   },
   "parts": {
     "core": {
-      "volume_cm3": 189.24,
+      "volume_cm3": 186.66,
       "watertight": true,
       "components": 1,
       "print_extents_mm": [
@@ -32,11 +112,12 @@
         22.35
       ],
       "bed_contact_mm2": 20606.7,
-      "horiz_overhang_lt_35deg_mm2": 175.5,
+      "horiz_overhang_lt_35deg_total_mm2": 150.16,
+      "horiz_overhang_lt_35deg_non_stock_mm2": 5.13,
       "z0_shift_mm": 0.001
     },
     "cheek-left": {
-      "volume_cm3": 35.77,
+      "volume_cm3": 35.59,
       "watertight": true,
       "components": 1,
       "print_extents_mm": [
@@ -44,12 +125,13 @@
         111.9,
         22.35
       ],
-      "bed_contact_mm2": 3468.4,
-      "horiz_overhang_lt_35deg_mm2": 485.7,
+      "bed_contact_mm2": 3564.1,
+      "horiz_overhang_lt_35deg_total_mm2": 394.8,
+      "horiz_overhang_lt_35deg_non_stock_mm2": 4.84,
       "z0_shift_mm": 0.001
     },
     "cheek-right": {
-      "volume_cm3": 36.8,
+      "volume_cm3": 36.63,
       "watertight": true,
       "components": 1,
       "print_extents_mm": [
@@ -57,47 +139,69 @@
         111.9,
         22.35
       ],
-      "bed_contact_mm2": 3469.1,
-      "horiz_overhang_lt_35deg_mm2": 384.4,
+      "bed_contact_mm2": 3564.1,
+      "horiz_overhang_lt_35deg_total_mm2": 293.97,
+      "horiz_overhang_lt_35deg_non_stock_mm2": 3.9,
       "z0_shift_mm": 0.001
     }
   },
   "chigiri_keys": {
     "loose": {
       "symbol": "-",
-      "clear_mm": 0.18,
-      "volume_cm3": 1.278,
-      "watertight": true,
-      "print_extents_mm": [
-        20.61,
-        13.01,
-        6.8
-      ]
-    },
-    "nom": {
-      "symbol": "0",
-      "clear_mm": 0.12,
-      "volume_cm3": 1.303,
-      "watertight": true,
-      "print_extents_mm": [
-        20.73,
-        13.13,
-        6.8
-      ]
-    },
-    "tight": {
-      "symbol": "+",
       "clear_mm": 0.06,
-      "volume_cm3": 1.332,
+      "volume_cm3": 1.333,
       "watertight": true,
       "print_extents_mm": [
         20.85,
         13.25,
         6.8
       ]
+    },
+    "nom": {
+      "symbol": "0",
+      "clear_mm": 0.02,
+      "volume_cm3": 1.35,
+      "watertight": true,
+      "print_extents_mm": [
+        20.93,
+        13.33,
+        6.8
+      ]
+    },
+    "tight": {
+      "symbol": "+",
+      "clear_mm": -0.02,
+      "volume_cm3": 1.369,
+      "watertight": true,
+      "print_extents_mm": [
+        21.01,
+        13.41,
+        6.8
+      ]
+    }
+  },
+  "zlock_hardware": {
+    "zlock_key": {
+      "volume_cm3": 0.399,
+      "watertight": true,
+      "print_extents_mm": [
+        18.0,
+        10.32,
+        2.8
+      ]
+    },
+    "zlock_plug": {
+      "volume_cm3": 0.617,
+      "watertight": true,
+      "print_extents_mm": [
+        17.95,
+        11.73,
+        3.0
+      ]
     }
   },
   "single_plate_x2d_bounds": {
+    "part_count": 11,
     "x_mm": [
       27.0,
       244.0
@@ -110,27 +214,30 @@
       0.0,
       22.35
     ],
-    "min_inter_part_xy_gap_mm": 9.88
+    "min_inter_part_xy_gap_mm": 10.0
   },
   "coupon_plate_x2d_bounds": {
+    "part_count": 10,
     "x_mm": [
-      92.4,
-      178.72
+      63.13,
+      207.87
     ],
     "y_mm": [
-      90.8,
-      165.32
+      91.22,
+      164.86
     ],
     "z_mm": [
       0.0,
-      12.18
+      22.35
     ],
-    "stub_collision_mm3": 0.0
+    "min_inter_part_xy_gap_mm": 11.42,
+    "front_stub_collision_mm3": 0.0,
+    "rear_stub_collision_mm3": 0.0
   },
   "v718_compatibility": {
     "top_seated_mm3": 0.0,
     "top_lateral_0p10_mm3": 0.0,
-    "rim_bearing_mm2": 1827.2,
+    "rim_bearing_mm2": 1827.3,
     "skirt_lip_contact_mm3": 0.0,
     "plate_interf_mm3": 0.0,
     "caps_interf_mm3": 0.0,
@@ -144,60 +251,61 @@
   "bumpon_5foot_verification": {
     "total_pockets": 5,
     "corner_depth_mm": 1.5,
-    "center_depth_mm": 1.62,
-    "center_touchstop_recess_mm": 0.12,
+    "center_depth_mm": 1.8,
+    "center_touchstop_recess_mm": 0.3,
+    "center_default_state": "empty_optional",
     "center_world_xy_mm": [
       0.0,
       96.15
     ],
     "holes_at_z0p24": 5,
     "holes_at_z1p56_touchstop_only": 1,
-    "holes_at_z1p70_all_closed": 0,
-    "min_solid_floor_above_center_pocket_mm": 1.27
+    "holes_at_z1p86_all_closed": 0,
+    "min_solid_floor_above_center_pocket_mm": 1.087
   },
   "serialized_3mf_reload": {
     "1plate": {
       "file": "maru60-bottomcase-3pc-1plate.3mf",
-      "size_kb": 173.5,
+      "size_kb": 199.7,
       "mesh_count": 1,
       "watertight": true,
-      "volume_cm3": 267.08
+      "volume_cm3": 266.35
     },
     "coupon": {
       "file": "maru60-bottomcase-3pc-coupon.3mf",
-      "size_kb": 32.9,
+      "size_kb": 54.2,
       "mesh_count": 1,
       "watertight": true,
-      "volume_cm3": 19.09
+      "volume_cm3": 26.63
     },
     "chigiri-keys-pack": {
       "file": "maru60-bottomcase-3pc-chigiri-keys-pack.3mf",
-      "size_kb": 22.2,
+      "size_kb": 23.1,
       "mesh_count": 1,
       "watertight": true,
-      "volume_cm3": 3.91
+      "volume_cm3": 5.07
     },
     "core": {
       "file": "maru60-bottomcase-3pc-core.3mf",
-      "size_kb": 110.2,
+      "size_kb": 118.3,
       "mesh_count": 1,
       "watertight": true,
-      "volume_cm3": 189.24
+      "volume_cm3": 186.66
     },
     "cheek-left": {
       "file": "maru60-bottomcase-3pc-cheek-left.3mf",
-      "size_kb": 23.0,
+      "size_kb": 31.2,
       "mesh_count": 1,
       "watertight": true,
-      "volume_cm3": 35.77
+      "volume_cm3": 35.59
     },
     "cheek-right": {
       "file": "maru60-bottomcase-3pc-cheek-right.3mf",
-      "size_kb": 16.6,
+      "size_kb": 24.6,
       "mesh_count": 1,
       "watertight": true,
-      "volume_cm3": 36.8
+      "volume_cm3": 36.63
     }
   },
-  "elapsed_s": 5.36
+  "elapsed_s": 5.87
 }

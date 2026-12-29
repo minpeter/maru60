@@ -2,16 +2,16 @@
   "layers": 139,
   "printer_model_id": "N6",
   "outside": "false",
-  "prediction_s": 25815,
-  "prediction_min": 430.2,
-  "prediction_h": 7.17,
-  "weight_g": 210.01,
+  "prediction_s": 26594,
+  "prediction_min": 443.2,
+  "prediction_h": 7.39,
+  "weight_g": 214.19,
   "support_and_tower_g": 0.0,
   "filaments": [
     {
       "id": 1,
       "type": "PLA",
-      "used_g": 210.01
+      "used_g": 214.19
     }
   ],
   "toolchanges": 0,
@@ -24,11 +24,124 @@
   ],
   "scarf_z_moves": 0,
   "l1_true_overlaps": 0,
-  "max_external_bridge_mm": 0.0,
+  "l2_unbacked_overhang_mm": 0.0,
+  "max_external_bridge_mm": 12.92,
+  "max_overhang_wall_mm": 15.07,
   "max_internal_bridge_mm": 0.0,
+  "top_external_bridges": [
+    {
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 198.5,
+      "y_mid": 230.7,
+      "len_mm": 12.92
+    },
+    {
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 202.4,
+      "y_mid": 230.7,
+      "len_mm": 12.92
+    },
+    {
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 202.4,
+      "y_mid": 155.7,
+      "len_mm": 12.92
+    },
+    {
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 198.5,
+      "y_mid": 155.7,
+      "len_mm": 12.92
+    },
+    {
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 72.5,
+      "y_mid": 155.7,
+      "len_mm": 12.92
+    },
+    {
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 68.6,
+      "y_mid": 155.7,
+      "len_mm": 12.92
+    }
+  ],
+  "top_overhang_walls": [
+    {
+      "layer": 122,
+      "z_mm": 19.56,
+      "x_mid": 195.0,
+      "y_mid": 140.7,
+      "len_mm": 15.07
+    },
+    {
+      "layer": 122,
+      "z_mm": 19.56,
+      "x_mid": 195.0,
+      "y_mid": 140.5,
+      "len_mm": 13.97
+    },
+    {
+      "layer": 123,
+      "z_mm": 19.72,
+      "x_mid": 195.0,
+      "y_mid": 139.4,
+      "len_mm": 12.62
+    },
+    {
+      "layer": 125,
+      "z_mm": 20.04,
+      "x_mid": 195.0,
+      "y_mid": 136.3,
+      "len_mm": 12.62
+    },
+    {
+      "layer": 123,
+      "z_mm": 19.72,
+      "x_mid": 195.0,
+      "y_mid": 138.9,
+      "len_mm": 12.38
+    },
+    {
+      "layer": 124,
+      "z_mm": 19.88,
+      "x_mid": 195.0,
+      "y_mid": 137.4,
+      "len_mm": 12.38
+    }
+  ],
   "max_m620_temp": 240,
   "aux_fan_off": true,
+  "config_block_verified": {
+    "enable_support": "0",
+    "wall_loops": "5",
+    "sparse_infill_density": "20%",
+    "sparse_infill_pattern": "cubic",
+    "infill_direction": "0",
+    "top_surface_pattern": "alignedrectilinear",
+    "bottom_surface_pattern": "alignedrectilinear",
+    "internal_solid_infill_pattern": "alignedrectilinear",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "wall_sequence": "inner-outer-inner wall",
+    "precise_outer_wall": "1",
+    "xy_hole_compensation": "0.06",
+    "brim_type": "outer_only",
+    "brim_width": "4",
+    "seam_position": "aligned",
+    "seam_slope_type": "none",
+    "bridge_angle": "90",
+    "thick_bridges": "0"
+  },
   "plate_tag": "1plate",
+  "input_3mf_name": "maru60-bottomcase-3pc-1plate.3mf",
+  "input_3mf_sha256": "0b2179af534966d388d7e80766b1c317e6b5ed15da413fb41308f2dde515549a",
   "filament_recipe": "pla-matte",
   "filament_profile": "Bambu PLA Matte @BBL X2D 0.4 nozzle",
   "process_overrides": {
@@ -40,7 +153,7 @@
     "sparse_infill_line_width": "0.48",
     "top_surface_line_width": "0.45",
     "sparse_infill_density": "20%",
-    "sparse_infill_pattern": "rectilinear",
+    "sparse_infill_pattern": "cubic",
     "infill_direction": "0",
     "top_surface_pattern": "alignedrectilinear",
     "bottom_surface_pattern": "alignedrectilinear",
@@ -83,6 +196,6 @@
     "bridge_angle": "90",
     "thick_bridges": "0"
   },
-  "slice_wall_s": 49.4,
+  "slice_wall_s": 11.1,
   "warning": ""
 }
