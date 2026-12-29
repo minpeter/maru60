@@ -7,6 +7,7 @@ Rule 60 V3 wrist rest and an unfinished RP2350A PCB design.
 | Start here | Contents |
 | --- | --- |
 | [Housing](docs/housing.md) | Build and verify matching top/bottom variants; print files, fit and assembly |
+| [NG1 Zero-Glue Bottom Case (`3pc-Core208-TripleSpar`)](docs/bottomcase-ng1-triplespar.md) | Zero-glue, 1-plate X2D PET-CF bottom case with dry-clamped steel skeleton ([3MF downloads](models/bottomcase-ng1-triplespar-petcf/README.md)) |
 | [Final LUBAN / insert housing set — 2026-11-17](models/final-6095-luban32-inserts-20261117/README.md) | Verified 6095 wired top/bottom print files, corrected strike pockets, coupon fit report and final renders |
 | [Physical build 02 — v7.15](docs/print-history.md) | Owner-designated second physical build: 6095, stock catches, inserts; final print pair and change record |
 | [Standalone wrist rest](docs/wrist-rest.md) | Current tight-fit downloads, reproduction and print guidance |
