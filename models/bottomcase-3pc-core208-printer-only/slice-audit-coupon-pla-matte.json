@@ -1,0 +1,473 @@
+{
+  "layers": 139,
+  "printer_model_id": "N6",
+  "outside": "false",
+  "prediction_s": 7967,
+  "prediction_min": 132.8,
+  "prediction_h": 2.21,
+  "weight_g": 44.94,
+  "support_and_tower_g": 0.0,
+  "filaments": [
+    {
+      "id": 1,
+      "type": "PLA",
+      "used_g": 44.94
+    }
+  ],
+  "toolchanges": 0,
+  "l1_t1_e": 0.0,
+  "t0_box": [
+    30.0,
+    78.3,
+    241.8,
+    176.9
+  ],
+  "scarf_z_moves": 0,
+  "l1_true_overlaps": 0,
+  "l2_brim_overlap_mm": 0.0,
+  "l2_unbacked_overhang_mm": 0.0,
+  "max_external_bridge_mm": 12.5,
+  "max_overhang_wall_mm": 12.02,
+  "max_unsupported_any_feature_mm": 12.5,
+  "max_unsupported_by_feature_mm": {
+    "Bridge": 12.5,
+    "Overhang wall": 12.02,
+    "Outer wall": 0.25,
+    "Inner wall": 0.0,
+    "Gap infill": 0.0,
+    "Internal solid infill": 5.98,
+    "Top surface": 0.0
+  },
+  "max_continuous_unbacked_path_mm": 12.5,
+  "max_continuous_unbacked_by_feature_mm": {
+    "Bridge": 12.5,
+    "Overhang wall": 12.02,
+    "Outer wall": 6.64,
+    "Inner wall": 0.0,
+    "Gap infill": 0.0,
+    "Internal solid infill": 5.98,
+    "Top surface": 0.0
+  },
+  "fast_unbacked_gap_infill_count": 0,
+  "max_internal_bridge_mm": 0.0,
+  "top_continuous_unbacked_paths": [
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 187.5,
+      "y_start": 98.5,
+      "len_mm": 12.5,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 184.8,
+      "y_start": 110.7,
+      "len_mm": 12.47,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 186.3,
+      "y_start": 110.6,
+      "len_mm": 12.46,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 185.9,
+      "y_start": 98.4,
+      "len_mm": 12.45,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 186.7,
+      "y_start": 98.4,
+      "len_mm": 12.43,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 185.5,
+      "y_start": 110.6,
+      "len_mm": 12.42,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 187.1,
+      "y_start": 110.5,
+      "len_mm": 12.4,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 185.2,
+      "y_start": 98.4,
+      "len_mm": 12.37,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_start": 187.9,
+      "y_start": 110.7,
+      "len_mm": 12.17,
+      "speed_mm_s": 25.0
+    },
+    {
+      "features": [
+        "Bridge"
+      ],
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_start": 186.7,
+      "y_start": 87.2,
+      "len_mm": 12.16,
+      "speed_mm_s": 25.0
+    }
+  ],
+  "top_unsupported_all_features": [
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 187.5,
+      "y_mid": 104.6,
+      "len_mm": 12.5,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 184.8,
+      "y_mid": 104.6,
+      "len_mm": 12.47,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 186.3,
+      "y_mid": 104.6,
+      "len_mm": 12.46,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 185.9,
+      "y_mid": 104.6,
+      "len_mm": 12.45,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 186.7,
+      "y_mid": 104.6,
+      "len_mm": 12.43,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 185.5,
+      "y_mid": 104.6,
+      "len_mm": 12.42,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 187.1,
+      "y_mid": 104.6,
+      "len_mm": 12.4,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 185.2,
+      "y_mid": 104.6,
+      "len_mm": 12.37,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 187.9,
+      "y_mid": 104.6,
+      "len_mm": 12.17,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_mid": 180.4,
+      "y_mid": 87.2,
+      "len_mm": 12.16,
+      "speed_mm_s": 25.0
+    }
+  ],
+  "top_external_bridges": [
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 187.5,
+      "y_mid": 104.6,
+      "len_mm": 12.5,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 184.8,
+      "y_mid": 104.6,
+      "len_mm": 12.47,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 186.3,
+      "y_mid": 104.6,
+      "len_mm": 12.46,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 185.9,
+      "y_mid": 104.6,
+      "len_mm": 12.45,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 186.7,
+      "y_mid": 104.6,
+      "len_mm": 12.43,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Bridge",
+      "layer": 10,
+      "z_mm": 1.64,
+      "x_mid": 185.5,
+      "y_mid": 104.6,
+      "len_mm": 12.42,
+      "speed_mm_s": 25.0
+    }
+  ],
+  "top_overhang_walls": [
+    {
+      "feature": "Overhang wall",
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_mid": 180.7,
+      "y_mid": 87.9,
+      "len_mm": 12.02,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Overhang wall",
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_mid": 180.7,
+      "y_mid": 84.8,
+      "len_mm": 12.02,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Overhang wall",
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_mid": 180.7,
+      "y_mid": 88.4,
+      "len_mm": 12.02,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Overhang wall",
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_mid": 180.7,
+      "y_mid": 84.3,
+      "len_mm": 12.02,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Overhang wall",
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_mid": 180.7,
+      "y_mid": 88.8,
+      "len_mm": 12.02,
+      "speed_mm_s": 25.0
+    },
+    {
+      "feature": "Overhang wall",
+      "layer": 126,
+      "z_mm": 20.2,
+      "x_mid": 180.7,
+      "y_mid": 83.9,
+      "len_mm": 12.02,
+      "speed_mm_s": 25.0
+    }
+  ],
+  "max_m620_temp": 240,
+  "aux_fan_off": true,
+  "aux_fan_on_cmd_count": 0,
+  "canot_distinct_bores": 1,
+  "canot_gcode_bore_loops": 16,
+  "canot_gcode_physical_id_mm": [
+    3.193,
+    3.21
+  ],
+  "seam_audit": {
+    "seam_pairs_checked": 2,
+    "flush_mating_plane_seams": 4,
+    "flush_mating_plane_seams_core": 4,
+    "flush_mating_plane_seams_cheek": 0,
+    "opposing_seam_pairs": 0,
+    "chigiri_shoulder_seams": 0,
+    "zlock_plug_wedge_seams": 0
+  },
+  "zlock_floor_sparse_infill_layers_le_1p65mm": [],
+  "config_block_verified": {
+    "enable_support": "0",
+    "wall_loops": "5",
+    "sparse_infill_density": "20%",
+    "sparse_infill_pattern": "cubic",
+    "infill_direction": "0",
+    "top_surface_pattern": "alignedrectilinear",
+    "bottom_surface_pattern": "alignedrectilinear",
+    "internal_solid_infill_pattern": "alignedrectilinear",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "wall_sequence": "inner-outer-inner wall",
+    "precise_outer_wall": "1",
+    "xy_hole_compensation": "0",
+    "elefant_foot_compensation": "0.1",
+    "brim_type": "outer_only",
+    "brim_width": "4",
+    "brim_object_gap": "0.14",
+    "seam_position": "aligned",
+    "seam_slope_type": "none",
+    "bridge_angle": "0",
+    "top_one_wall_type": "not apply",
+    "thick_bridges": "0"
+  },
+  "plate_tag": "coupon",
+  "input_3mf_name": "maru60-bottomcase-3pc-coupon.3mf",
+  "input_3mf_sha256": "0b8cbc98077f8c0a829d548b07c317e0ffbfed3f4ccb299c755d800df2fa122c",
+  "filament_recipe": "pla-matte",
+  "filament_profile": "Bambu PLA Matte @BBL X2D 0.4 nozzle",
+  "process_overrides": {
+    "enable_support": "0",
+    "wall_loops": "5",
+    "line_width": "0.48",
+    "outer_wall_line_width": "0.46",
+    "inner_wall_line_width": "0.48",
+    "sparse_infill_line_width": "0.48",
+    "top_surface_line_width": "0.45",
+    "sparse_infill_density": "20%",
+    "sparse_infill_pattern": "cubic",
+    "infill_direction": "0",
+    "top_surface_pattern": "alignedrectilinear",
+    "bottom_surface_pattern": "alignedrectilinear",
+    "internal_solid_infill_pattern": "alignedrectilinear",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "wall_sequence": "inner-outer-inner wall",
+    "precise_outer_wall": "1",
+    "xy_hole_compensation": "0",
+    "elefant_foot_compensation": "0.1",
+    "brim_type": "outer_only",
+    "brim_width": "4",
+    "brim_object_gap": "0.14",
+    "initial_layer_speed": [
+      "20",
+      "20",
+      "20",
+      "20",
+      "20",
+      "20"
+    ],
+    "initial_layer_infill_speed": [
+      "35",
+      "35",
+      "35",
+      "35",
+      "35",
+      "35"
+    ],
+    "initial_layer_acceleration": [
+      "250",
+      "250",
+      "250",
+      "250",
+      "250",
+      "250"
+    ],
+    "seam_position": "aligned",
+    "override_filament_scarf_seam_setting": "0",
+    "seam_slope_type": "none",
+    "bridge_angle": "0",
+    "top_one_wall_type": "not apply",
+    "thick_bridges": "0"
+  },
+  "slice_wall_s": 11.0,
+  "warning": ""
+}

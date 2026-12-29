@@ -48,7 +48,10 @@ contains all four verified top/bottom print files, with the inner strike ledge r
 and no battery bay. The owner reports that the corrected local coupon engages well;
 the approximately 0.4 mm gap is between the metal catch parts only, so the geometry
 is retained. Full housing assembly remains untested. These are geometry files for
-slicing; the bottom-left USB bridge needs support.
+slicing; the bottom-left USB bridge needs support. For an experimental 100%
+3D-printer-only drop-in bottom case that removes extra hardware, glue, and print
+supports on a single X2D plate, see
+[`3pc-Core208-PrinterOnly`](bottomcase-3pc-core208-printer-only.md).
 
 For a **zero-glue, zero-support, single-plate Bambu Lab X2D** bottom case that drops
 directly onto the `v7.18` `6095-trimode / LUBAN 32 mm / CANOT insert` top case using a
